@@ -1,0 +1,6 @@
+# 1=slow walk, 2=walk, 3=run, 24=zombie
+int32 gait
+---
+bool success
+string message
+int32 selected_gait

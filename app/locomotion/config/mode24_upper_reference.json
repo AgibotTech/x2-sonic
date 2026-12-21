@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "description": "Complete upper-body base from the installed mode24 SONIC simulation reference; mirror this pose and add the gesture rotation above mode18 legs.",
+  "source": {
+    "selected_mode": 24,
+    "lower_body_mode": 1,
+    "velocity_m_s": 0.3,
+    "seed": 1234,
+    "sample_seconds": [
+      3.0,
+      5.0
+    ],
+    "sample_fps": 50.0,
+    "arm_profile": "reach",
+    "torso_policy": "mode24 upright torso compensation",
+    "aggregation": "mean joint pose and mean torso orientation relative to root heading",
+    "planner_model_sha256": "39b553e197f62f077975ba38512bc04781a3fc37c2af7c6756e04629f760edea"
+  },
+  "joint_names": [
+    "waist_yaw_joint",
+    "waist_pitch_joint",
+    "waist_roll_joint",
+    "left_shoulder_pitch_joint",
+    "left_shoulder_roll_joint",
+    "left_shoulder_yaw_joint",
+    "left_elbow_joint",
+    "left_wrist_yaw_joint",
+    "left_wrist_pitch_joint",
+    "left_wrist_roll_joint",
+    "right_shoulder_pitch_joint",
+    "right_shoulder_roll_joint",
+    "right_shoulder_yaw_joint",
+    "right_elbow_joint",
+    "right_wrist_yaw_joint",
+    "right_wrist_pitch_joint",
+    "right_wrist_roll_joint",
+    "head_yaw_joint",
+    "head_pitch_joint"
+  ],
+  "position_rad": [
+    0.0044105639814492545,
+    0.0740920606226024,
+    0.011424546578949741,
+    -0.4607461988925934,
+    0.012000001966953278,
+    -0.7011818289756775,
+    -1.1561362743377686,
+    -0.8792036771774292,
+    0.5,
+    0.0,
+    -0.9891868829727173,
+    0.05792656168341637,
+    0.887263834476471,
+    -0.907875120639801,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "torso_relative_root_heading_zyx_rad": [
+    0.0033612700182084295,
+    -2.9404109667625016e-06,
+    1.3330852168164897e-07
+  ],
+  "torso_frame": "torso world pitch/roll; yaw relative to root heading; adapt waist joints to the current pelvis rather than copying source pelvis tilt"
+}

@@ -1,0 +1,2475 @@
+{
+  "version": "1.0.2",
+  "files": {
+    ".gitattributes": {
+      "sha256": "cb5fe327bd4a4bfccb6f9c3bd6f6b3c23d2f352d2d00e0768b8342cfec9c1ea9",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    ".gitignore": {
+      "sha256": "129f699d6f77361881857c11afe5b12cee3e9490c9056564165da40f3eaca09c",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    ".pre-commit-config.yaml": {
+      "sha256": "1cb2ad7a0c18da22ea16f4fcb51e8bae0c471df8f933089f0edc4091eaca8f54",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    ".ruff.toml": {
+      "sha256": "dbf1416b59c96a3c705f66591ad1079e1ec0ace0134c1e331066e4d17619d7cf",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "ASSETS.lock.json": {
+      "sha256": "4a3483e8f72813022576a864c9018794c99de7a2a3a2452184da1310f6ff889b",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "LICENSE": {
+      "sha256": "d5777bea50dc2cd111845d8a9c51ab990d188ce343b843e5ad3e653b5fa8fdab",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "README-cn.md": {
+      "sha256": "e53a52074b97b27497b4c52ce80f9a301cdb72ed336b28ad44081e9727ded869",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "README.md": {
+      "sha256": "9a7123c2c2a2fc1ab8864470f3227883d583cabbca57066d8177dbb05b5c77f0",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "SOURCE_PROVENANCE.json": {
+      "sha256": "f4be7a3a740c25c7fdcc6c0152224059d85503467b0464fcbbcc5e599c8069ef",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "THIRD_PARTY_NOTICES-cn.md": {
+      "sha256": "22490ebda9e59a07e20499621711688b607761aa81c578f50c7821c647784991",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "THIRD_PARTY_NOTICES.md": {
+      "sha256": "501cdbebac2efe27ce199a7874cd983f4707bbe092edb39ee8dbc3f59af3b12b",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/data/idle_stand.x2m2": {
+      "sha256": "dff63c5262ccc78d9f5aa773d69c8f2834cc6dcf607abf91b839258034e39070",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic/config/robot_plant/x2_ultra_vendor_20260823.yaml": {
+      "sha256": "bd075139c5366a4dc90cc2ed773f8e7b6c0af3d7e902432afe5bb69744199626",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic/data/assets/robot_description/mjcf/x2_ultra.xml": {
+      "sha256": "31d954e36439f4a60a8bcd34690d9eb438b0a464e8113614a158fe46b9852187",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic/data/assets/robot_description/omnihand/README.md": {
+      "sha256": "52ad798d56ef4f0951cb962480da0e5514359a888720962be3e9e80078abbb31",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic/data/assets/robot_description/omnihand/meshes/.gitignore": {
+      "sha256": "ac38b1fc3c3244dc7da6fa5d83e8080ff237df5c2da9c6059fa7dc427b62613e",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic/data/assets/robot_description/omnihand/omnihand_left.urdf": {
+      "sha256": "720d082ac5cc1b87acffb1f3b0e384e28556eeb5c73778ecce165a620ea6798f",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic/data/assets/robot_description/omnihand/omnihand_right.urdf": {
+      "sha256": "062d49caa855e9b16707a13d51975a73827f97a37c94afd1f194e7a22e2ff59c",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/.gitignore": {
+      "sha256": "da307f3a4425787f93f55da5f2fa8b1e51e61b61281a47d1d83ed867d0cb00eb",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/README.md": {
+      "sha256": "9ba273e214c8dc62507100a418e3db18aa7cbbc419af24588efdb49aa49abd56",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic/data/assets/robot_description/urdf/x2_ultra/x2_ultra.urdf": {
+      "sha256": "3b3468a8802d70f5372eec3f277ff639d07bf8d50562474263e5c85f25bf3748",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic/data/assets/robot_description/urdf/x2_ultra/x2_ultra_sphere_feet.urdf": {
+      "sha256": "324f5fd3d6c51cda8e60fe837981ac6262e1ff08c8e1a7a51f82ab5f619bbb75",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic/data/assets/robot_description/urdf/x2_ultra/x2_ultra_sphere_feet_cams_calibrated.urdf": {
+      "sha256": "68944b25930ba3ec6dd19b73632aca2bc14bc19fd59328371029c8a045c04b9b",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic/data/human/human_joints_info.pkl": {
+      "sha256": "4de0bae69caf31e8829a2d3e8adecd887f29115af60a0b8d59237dfbfea1c975",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic/envs/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic/envs/manager_env/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic/envs/manager_env/robots/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic/envs/manager_env/robots/plant_config.py": {
+      "sha256": "a0f973107134bfccea0ec22081560ad1605c7b79a752c23ced82d5e2a8451fde",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic/install.sh": {
+      "sha256": "8a6360a1263f717b515c5bd357934aacc64dda1fcaa954f2e964c1a9196a518e",
+      "roles": [
+        "operator"
+      ],
+      "executable": true
+    },
+    "app/gear_sonic/isaac_utils/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic/isaac_utils/maths.py": {
+      "sha256": "6664aca11cf24e78d749a6c415422566a8c1c29ddd7b8221732874a423ce5bce",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic/isaac_utils/rotations.py": {
+      "sha256": "b800cc97757ea452e04c12b16b70a2847b5cb08c041b521e32e7347b05479d99",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic/scripts/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic/scripts/compose_x2_with_omnihand.py": {
+      "sha256": "29f1f468524619230e3d20783a6addf6b8b8340cb927ae50ff040ebbb460a526",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic/scripts/eval_x2_mujoco.py": {
+      "sha256": "227f9193d77e485f48a114ed0dc77322c8473d82858a8a77fc61226617233cba",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic/scripts/live_pico_smpl_teleop.py": {
+      "sha256": "e2ca6b48c9549c4b25f52bc4e72f485ae2ff88438236e145a2bea93553c0eaff",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic/scripts/pc2_kplanner_onnx.py": {
+      "sha256": "0159a5d7c70d2c233a485b6199bcb345b9947b6f5c20d89cac59ae4bb5e28bf0",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic/scripts/pico_intent_sender.py": {
+      "sha256": "b1ac89b962ac462de2c4525266931c7c835afe40879e4150b16d565f0c44cc07",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic/scripts/pico_manager_thread_server.py": {
+      "sha256": "e54aeb73c066d05f2e338b4478c9a45bd868e817b79005ca99e3038fa1445adc",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic/trl/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic/trl/utils/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic/trl/utils/kornia_transform.py": {
+      "sha256": "576c2209f8f85f38c59c182d6f504cde34899adca68fea2ad50e626c5e03a0f1",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic/trl/utils/torch_transform.py": {
+      "sha256": "826e93c6a6dd08c6bda0c637317862e074eb52a1b25b14549f36680f3b21e230",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic/utils/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic/utils/pose_pipeline/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic/utils/pose_pipeline/fallback.py": {
+      "sha256": "1349da2512f6f7be168ec9116e79d00f4577fc706485f15d1245801dc4a4eb19",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic/utils/pose_pipeline/wire.py": {
+      "sha256": "6985c6d705138362a329340bdeedff9e6e264c6df9bff0983be71345eff30f02",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic/utils/teleop/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic/utils/teleop/estop_gesture.py": {
+      "sha256": "5b8e3fb8b727be67dd5520a089d4edc45ca4fde73d3f30063c8d1df8663a00e0",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic/utils/teleop/pico_tape.py": {
+      "sha256": "4c7603707b5c26c75f390cee88d57210381e3ef510200de61861b831784ff190",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic/utils/teleop/vr/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic/utils/teleop/vr/button_state_machine.py": {
+      "sha256": "807b2d0a2d4302b7aa403c10f8e91dbe8154cc7812cdd1f6a621aed8ba702dc2",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic/utils/teleop/vr/intent_decoder.py": {
+      "sha256": "dd49f6cc24748f5e8f3c977282b4019999bee4074cc18d520e24f3d1756906fb",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic/utils/teleop/x2_hand_retarget.py": {
+      "sha256": "bc9105fac03b88b5038a2cbc44d604c3c6df4c09fc4bac82c27b04bdc6ff4b8f",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic/utils/teleop/x2_wrist_map.py": {
+      "sha256": "7867453edda8c571f33526234f2804a1d47db89197f63a9d2d4b166bc8637dfd",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic/utils/teleop/zmq/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic/utils/teleop/zmq/robot_pose_zmq.py": {
+      "sha256": "5028af8f9ec54035c1d6f16a8c8d6b381820f4e541a81a92c9e9b48634668799",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic/utils/teleop/zmq/scene_state_zmq.py": {
+      "sha256": "13a3f46b0460d49fefd079051f6ada7dd14437a55be79ce59b445cfa67b2cce5",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic/utils/teleop/zmq/zmq_packed_message_decoder.py": {
+      "sha256": "cef95f3e84af188f6cdacda47ac47ddb69e21f1d9ba8411927b4a50e23cea7fe",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic/utils/teleop/zmq/zmq_planner_sender.py": {
+      "sha256": "f33d7715d36cda8ae64b7ce48d4f5a4c74d73fb1eb9a6c17fe85b3456b023f63",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/configs/real_deploy_tuning/kp22_baseline.yaml": {
+      "sha256": "71a125b6777bd02dd189eba2d746f6f984ab406efbdd287017d04617ea6f7a4a",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/configs/sim_init_poses.yaml": {
+      "sha256": "2c16d55cf3c878037f83318162169b9b44b4790acf8ff99be721f5ae412c0209",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/configs/x2_stand_default_pose.yaml": {
+      "sha256": "a4b2890eb6c7d028b382f14a20d073eb27da95da67c35fbb70dd1076f76701a5",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/container/Containerfile": {
+      "sha256": "cf9938f57aaf442a8c02410a6fd74e7eb0882d35da3c06b388249b04b25b8f80",
+      "roles": [
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/container/build.sh": {
+      "sha256": "9eaf3507c71f7ca257252f17db42d93931080ea161f2e1061bd2b16809840318",
+      "roles": [
+        "pc2"
+      ],
+      "executable": true
+    },
+    "app/gear_sonic_deploy/container/build_image.sh": {
+      "sha256": "7e565f927fc6e27ba30dbceff0a2be1f58b6f7287d2a01d3ffb3413a6d77ed6f",
+      "roles": [
+        "pc2"
+      ],
+      "executable": true
+    },
+    "app/gear_sonic_deploy/container/prepare-ort.sh": {
+      "sha256": "74ac471e936f3712e9365ba16c06965ece44e347a365f5e621abfc4cfddca5ae",
+      "roles": [
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/container/run.sh": {
+      "sha256": "82ed11385ceff9ff2a72591d2fce22750a8847b4ecca4ccc3e70556f2ec77e04",
+      "roles": [
+        "pc2"
+      ],
+      "executable": true
+    },
+    "app/gear_sonic_deploy/deploy_x2.sh": {
+      "sha256": "6e39eeb7e7880bfa0ae0847743de035dd2f0184063614931d656d8e44bcad362",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": true
+    },
+    "app/gear_sonic_deploy/scripts/analyze_x2_runtime_timing.py": {
+      "sha256": "1fd95beb00a64029d1efea13ae006e7f099fca8ace5af68df473db3b31de2679",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/scripts/export_motion_for_deploy.py": {
+      "sha256": "eb2a9c5e6dbaab8fa944a45944d01ebabe1133c03bf270454b42e356c87c9cb9",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/scripts/tuning_config_to_args.py": {
+      "sha256": "190bff25d402b6b7a0f743460eb184051285f38652419eaf9f1a3659671d56a0",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/scripts/x2_hand_zmq_to_aimdk_bridge.py": {
+      "sha256": "995186190d883e47a7757d6a65e363b50366a0c10a52e865dfa12be51ad8a07e",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/scripts/x2_mc_escalator.py": {
+      "sha256": "69d2ab6099502ce09e6b1ab57780803c1e4f01defab142d84974595d435e2b2d",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/scripts/x2_motor_monitor.py": {
+      "sha256": "a0766de36c3c461f7828c331f23a7374eb11ee8e7810c5af2755d911fe6ca281",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/scripts/x2_mujoco_ros_bridge.py": {
+      "sha256": "fe0d7bc93be7686eb45e598983f0eec1e232cda47a97215f6ee9c59481744294",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/scripts/x2_pose_watchdog.py": {
+      "sha256": "69b8b3ddf77d044f5528f50bb6f77d56affe90dc923befc0f0e50c15ab761375",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/scripts/x2_preflight.py": {
+      "sha256": "8bf11bb0eef0d2d421d278cda1b62984937cebbb70e382450bdc5633ba6554f5",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/common/CMakeLists.txt": {
+      "sha256": "5ceacb80ecba4a5494e1397d102081ef5f7ad96106e9e8cc841bc43780d51f54",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/common/README.md": {
+      "sha256": "000d4ed7a4db14f25dc1d1232fa6f67efec34dc0735e4a3dc814ad4ef8709448",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/include/cnpy.h": {
+      "sha256": "68a34a847cfed2dfcc1dc8bcd495cdb51477061536d670161a62c5103547ae93",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/include/control_policy.hpp": {
+      "sha256": "b172519645540766b26903c75202ce074fdab3ec93e006b682ff1605508d5cfa",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/include/dex3_hands.hpp": {
+      "sha256": "cba9e3317ab7aca24e71f70abcd641377ed91a1612ac387c29d55192bb27ab47",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/include/encoder.hpp": {
+      "sha256": "0a541398b0e0e91e69f95de85fd8a141c3a7c46be8de8331440849bc85066f3b",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/include/error_monitor.hpp": {
+      "sha256": "95c57f85958ffa407b3502c218e18b924ae504d09a6528cd780a6bb6ec700cc8",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/include/file_sink.hpp": {
+      "sha256": "37c39dfb7406dd81a5c02d38459488d59377b62144d9222a9cde8d4153ff91bd",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/include/fk.hpp": {
+      "sha256": "ec500585ccfb84ec588191c1b6a975b5c3bade2afd85c095b25091ba073eeb36",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/include/input_interface/gamepad.hpp": {
+      "sha256": "6e49b1faa4bcb63d5deadc319139eb2f9b3b6f366499f139fc070fbfc939d21b",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/include/input_interface/gamepad_manager.hpp": {
+      "sha256": "97bfda596b897b85c7e3c91690d5371b147d0fdeb48a31f539b5885998a5fa3e",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/include/input_interface/input_command.hpp": {
+      "sha256": "9cf158de8f65f16a0b7de6e32c55969d019126a75f4006a40f1a70bf0b68803d",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/include/input_interface/input_interface.hpp": {
+      "sha256": "f6e51c33c2f140b50d946b0a422b3b527b3f9a4e29a5afce0b775c7a3c09c3c4",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/include/input_interface/interface_manager.hpp": {
+      "sha256": "9612cf9280de7ddf7b080f9b3584b989cdbb4cb1ecaec1a8efc65c72947314d2",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/include/input_interface/keyboard_handler.hpp": {
+      "sha256": "e6067e5717c8bc7f92080ce045546d48f6eeb1b157fa5e446ca78c25bc8f5930",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/include/input_interface/ros2_input_handler.hpp": {
+      "sha256": "f70260704225f5607ddb3790a03e86665e8dda3bd26b72cffbfd7b822e809a28",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/include/input_interface/streamed_motion_merger.hpp": {
+      "sha256": "35f95a51e12910b7fd4a77c6ae12677181030526e393ee365509359ebbf79287",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/include/input_interface/zmq_endpoint_interface.hpp": {
+      "sha256": "0c182fa3dfe1310a07e07860b4653f56c24ef725eb4695a4e991f499ff03a39f",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/include/input_interface/zmq_manager.hpp": {
+      "sha256": "327723b44dcb3cc38c4ca65f9bcb2aebce06c062224f7d1a28738b8fc15e934b",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/include/input_interface/zmq_packed_message_subscriber.hpp": {
+      "sha256": "35d5142bfce39c0632e96dbb6f17316a0d200f044c62f1f7e9edabfa351452c4",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/include/localmotion_kplanner.hpp": {
+      "sha256": "2cd8fcd975e01017f3b3d9a32a2d0e6abc9bf4bdf4a0a9503f9bf4a9f080b34b",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/include/localmotion_kplanner_onnx.hpp": {
+      "sha256": "c9b70e04c6a1ddff3be83700342c48810b641907aa26847ec15bcc5034fcd9ba",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/include/localmotion_kplanner_tensorrt.hpp": {
+      "sha256": "969439193b8db5c352cd13efaba4cf6478fac69dc1305f93d22f1beb41d25c1a",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/include/math_utils.hpp": {
+      "sha256": "d85de60b9f2c6a4d26b1380264b172b3380200138173998f2a64660310f3c4d5",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/include/motion_data_reader.hpp": {
+      "sha256": "0fa19bc0fff66087e0eb47e41a8f0dbd0913fbb76e9409d4d57e84a04a7572b3",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/include/observation_config.hpp": {
+      "sha256": "8085f7dcdd0f265001ab18663ace0353e7f07bfa2fa5f6c005b9c0c8e9c5c9d6",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/include/ort_session.hpp": {
+      "sha256": "9ceb0d2c8230c90f74703fe8c477cce2e9e0ee87ebbf8b5a21d0995ec03acdbe",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/include/output_interface/output_interface.hpp": {
+      "sha256": "6e3d2434d7988c42e5b420dc49832c36c01d3e3c1f606cc9ab033f752ac09d08",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/include/output_interface/ros2_output_handler.hpp": {
+      "sha256": "c84de8865a77c4a013eb57b191cdff0ba2b04756b626781f94651c3db4fbe270",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/include/output_interface/zmq_output_handler.hpp": {
+      "sha256": "50c39ae3d7f10eb1ce8e9ef328615f0c8baf6b45851c89beb9d8c105d91f1ccf",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/include/policy_parameters.hpp": {
+      "sha256": "b9332adf07c2c9b75c9b1e0756e57c7a1c2a890d8bb0aa53c3f1905fb739b791",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/include/robot_parameters.hpp": {
+      "sha256": "073f8d04f292473851b6f0b923e6af7b2dc0686658eba19a8deab08c839e4fb1",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/include/state_logger.hpp": {
+      "sha256": "d09a94c935a5deeede9f02d8569eb6c067ed29e02a5eba5e7432fc5040e11f99",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/include/utils.hpp": {
+      "sha256": "bf35c0c3160bd9c8eea53e85ee1a9a64ebad689d8ece5c6b2e0da97905a6b39b",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/include/xml.h": {
+      "sha256": "e26372b3ddc6c2950ee33fdb85922501a6387c3f126e2f193adf17cc96febcfc",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/x2/agi_x2_deploy_onnx_ref/CMakeLists.txt": {
+      "sha256": "9a90d91ee1e81ee5450b9d5cac17b9f197f435050d793dc876105d64bcc5a218",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/x2/agi_x2_deploy_onnx_ref/README.md": {
+      "sha256": "44790bf983b717ffb712b5fa9dda23c7a75dd75cc235b83806cf89be99df5b15",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/x2/agi_x2_deploy_onnx_ref/config/obs_config_x2_ultra.yaml": {
+      "sha256": "244ee8eae793242190e21510f1b59e0886e9de78a2da5ef6537ef823f0802d08",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/x2/agi_x2_deploy_onnx_ref/include/aimdk_io.hpp": {
+      "sha256": "2430b3f18e2e8d91832eb5c5c7568c1337907de01e7259d647f88d358e21ebf6",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/x2/agi_x2_deploy_onnx_ref/include/deploy_logger.hpp": {
+      "sha256": "d30b95559dacdb2aa7451cdaffb53d3cff2a0c3360f4d3b36e22bd9bc21cadc1",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/x2/agi_x2_deploy_onnx_ref/include/flight_recorder.hpp": {
+      "sha256": "a6980b572b48e37a64d857bf84835f7ea5b31828782cc9ace0c9b0c2ac0dc938",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/x2/agi_x2_deploy_onnx_ref/include/head_bypass.hpp": {
+      "sha256": "a3d1c4f7c454065b2cdc5d9d6a6399c7689f570b1d452c0e53de89c27a437a0d",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/x2/agi_x2_deploy_onnx_ref/include/isolated_writer_executor.hpp": {
+      "sha256": "328a21ed7d8d853ccf7305ffc686709e2ed7226398bcc1f26abbad5c4eebe17f",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/x2/agi_x2_deploy_onnx_ref/include/math_utils.hpp": {
+      "sha256": "1ef40201f11fa2e36639da6aa1b5a6ecb7b59cd986b465748d3c31e67cf12a08",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/x2/agi_x2_deploy_onnx_ref/include/onnx_actor.hpp": {
+      "sha256": "4a2af87b047c773d98e705099d64342c55094d659bde5fa4c0886cfcb3824f31",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/x2/agi_x2_deploy_onnx_ref/include/plant_loader.hpp": {
+      "sha256": "4f27d498e1fbcb3603643344866244cc5b097d3625dca50d0f21b21247b4d71c",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/x2/agi_x2_deploy_onnx_ref/include/policy_parameters.hpp": {
+      "sha256": "8c0849ea9df55f16c7128ac0eb826eb18e4f56379f8a428a540ee80ff57bca6c",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/x2/agi_x2_deploy_onnx_ref/include/pose_target_limits.hpp": {
+      "sha256": "0a43152996510d841717cc79e35be0bb0221acad9af97d723820021be12e4567",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/x2/agi_x2_deploy_onnx_ref/include/proprioception_buffer.hpp": {
+      "sha256": "abda76c46812e0888640ecdc84d259b676178317f51618483717012c391a7231",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/x2/agi_x2_deploy_onnx_ref/include/reference_motion.hpp": {
+      "sha256": "de6342f24ad5d4232d9b0897ea2abba5cbaf7c2839ff4786364514cfe59d89fc",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/x2/agi_x2_deploy_onnx_ref/include/runtime_timing.hpp": {
+      "sha256": "49b80f3f2e8d39231d14e3b0189474ced9942055428087a4c5d16abf30704f86",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/x2/agi_x2_deploy_onnx_ref/include/safety.hpp": {
+      "sha256": "5b3a9d78e02371ef31b4217710259a0699c2876874ef373bffca2dd9bfeb0cb2",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/x2/agi_x2_deploy_onnx_ref/include/simulation_operator_fsm.hpp": {
+      "sha256": "3ab9fd491984279637ca9022098dc6cbb0ce1c57329f0193c47180e27376f6c6",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/x2/agi_x2_deploy_onnx_ref/include/smpl_obs.hpp": {
+      "sha256": "f4fd5f5676adcf4bfbb3b50e599f54bd596c83f3938ffa128aced4ff8877e788",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/x2/agi_x2_deploy_onnx_ref/include/stand_pose_loader.hpp": {
+      "sha256": "577daec27c8785fa552a3b7a45e033a3bfabd3da8af475e442552be573948c5c",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/x2/agi_x2_deploy_onnx_ref/include/tokenizer_obs.hpp": {
+      "sha256": "44e79824f346f083ff2e1a852c02d74b7e516cddafa8e861c10a58feda647ace",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/x2/agi_x2_deploy_onnx_ref/include/wrist_bypass.hpp": {
+      "sha256": "c34bc2fc10104ec2ce48a406ce830bf4de788c67151a9479779402a23a10b0b1",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/x2/agi_x2_deploy_onnx_ref/include/writer_identity.hpp": {
+      "sha256": "0174437c6afa4d977bda482900855c1c43439875b90d88aa5585f6d7328dccc5",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/x2/agi_x2_deploy_onnx_ref/include/zmq/smpl_intent_source.hpp": {
+      "sha256": "0559c845a022f0a8e802b380a7d25727896af4598b457c82e9e3e1becf4943e2",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/x2/agi_x2_deploy_onnx_ref/include/zmq/zmq_debug_publisher.hpp": {
+      "sha256": "e963d8d11e67cd08aa04493e1ef9da3b7b9176911b82f8eff702bc5cec9850cb",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/x2/agi_x2_deploy_onnx_ref/include/zmq/zmq_packed_message_subscriber.hpp": {
+      "sha256": "50ab4d2776db40893f70ab4701a1b9e3ddd783ab80612a6fe0a62cf4bf66e1f9",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/x2/agi_x2_deploy_onnx_ref/include/zmq/zmq_pose_input_source.hpp": {
+      "sha256": "b759c95696e9ec81205c8f5a7f271e69f90d5fca69854199390b17a71515325a",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/x2/agi_x2_deploy_onnx_ref/include/zmq/zmq_resume_subscriber.hpp": {
+      "sha256": "e81bb4bb765fabe8b2976d154d26b7b57a680b718cda98f69d5da5363f24de46",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/x2/agi_x2_deploy_onnx_ref/package.xml": {
+      "sha256": "0c465f889ad865efa4c62d6702622f6d2427be44de55f6b696a9d1297c2a477c",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/x2/agi_x2_deploy_onnx_ref/scripts/x2_hand_zmq_to_aimdk_bridge.py": {
+      "sha256": "995186190d883e47a7757d6a65e363b50366a0c10a52e865dfa12be51ad8a07e",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": true
+    },
+    "app/gear_sonic_deploy/src/x2/agi_x2_deploy_onnx_ref/scripts/x2_motor_monitor.py": {
+      "sha256": "a0766de36c3c461f7828c331f23a7374eb11ee8e7810c5af2755d911fe6ca281",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": true
+    },
+    "app/gear_sonic_deploy/src/x2/agi_x2_deploy_onnx_ref/src/aimdk_io.cpp": {
+      "sha256": "cf1975679e74ffcad91c179257002e2e2b59078decc51e29081368c677db8a94",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/x2/agi_x2_deploy_onnx_ref/src/deploy_logger.cpp": {
+      "sha256": "3c6d5c87d351aeea6173fb879b793991f355fccfb2f26ad293232e0e2b25e7f4",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/x2/agi_x2_deploy_onnx_ref/src/mc_command_observer.cpp": {
+      "sha256": "8c36aee0b2797bacf45c0ddad3e0edbf91304c599e10e9eb5fc9a8761828b25a",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/x2/agi_x2_deploy_onnx_ref/src/onnx_actor.cpp": {
+      "sha256": "f4092ffa39df1b478867b0fc153aef192d2881b0f43fbc4000f379f263ae6106",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/x2/agi_x2_deploy_onnx_ref/src/proprioception_buffer.cpp": {
+      "sha256": "c24fa241e5fd13df649fc408fab3c336f3012a947f92f4e17c72c573dbe69656",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/x2/agi_x2_deploy_onnx_ref/src/reference_motion.cpp": {
+      "sha256": "add2ee0e2fab7ed2c2780ddfd4211b13550692c58b1af71d412307ebf52f964f",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/x2/agi_x2_deploy_onnx_ref/src/safety.cpp": {
+      "sha256": "c5f290cdb2c9448fb42a97e4e74dbcc5dd23f6e268875a1df3a29dcd7a844daa",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/x2/agi_x2_deploy_onnx_ref/src/smpl_intent_source.cpp": {
+      "sha256": "b923572353c472cacc686dccc1d4a61f8e7cddb6e1cd119ccdfd3e167052b4be",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/x2/agi_x2_deploy_onnx_ref/src/smpl_obs.cpp": {
+      "sha256": "bcc47cfc050aa962b09990947be8e66556989f7b6533fb417c9aa54d2b6ce7f7",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/x2/agi_x2_deploy_onnx_ref/src/tokenizer_obs.cpp": {
+      "sha256": "f01756512892a4fce191d35e9432f0b32a45ff4c0b284a6a74adc485e4765b26",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/x2/agi_x2_deploy_onnx_ref/src/x2_deploy_onnx_ref.cpp": {
+      "sha256": "c1197a8e206b2273841dd0bbd65f8a3ddc87d5efafb0d3a5025c737424315645",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/x2/agi_x2_deploy_onnx_ref/src/zmq_pose_input_source.cpp": {
+      "sha256": "aad2f6b0f89fe17ed2f5e110eef3914d741692a826e1b47d4b531c0b6922e64b",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/x2/agi_x2_deploy_onnx_ref/test/test_mc_operator.cpp": {
+      "sha256": "d3bc9694773172af465181179e3008ae23ff58edf330a7d672892e2761fdec40",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/x2/agi_x2_deploy_onnx_ref/test/test_obs_builder.cpp": {
+      "sha256": "7285f3619b1f07f3771491f7e6e30b6e0c8ed697f34ae0f0fab280e434c29768",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/x2/agi_x2_deploy_onnx_ref/test/test_onnx_provider.cpp": {
+      "sha256": "9b3d506d1fa70f895af004209af8c28b4b90cecce54da76edbff0ec49d47efb2",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/x2/agi_x2_deploy_onnx_ref/test/test_pose_leg_limit_wire.cpp": {
+      "sha256": "f2c5fede358ad9f96af5d9da24532954ca66f00a4f32175a3ab4220052338302",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/x2/agi_x2_deploy_onnx_ref/test/test_pose_target_limits.cpp": {
+      "sha256": "e4c38285ed2968ff4d0c52b65f1445c30050c1cce607820da5302d9deb166b7a",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/x2/agi_x2_deploy_onnx_ref/test/test_simulation_operator.cpp": {
+      "sha256": "192af3f9bba863fec5a2bb9cfa6418a80925d616b43c96606a018c398aeddfc8",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/src/x2/agi_x2_deploy_onnx_ref/test/test_writer_executor.cpp": {
+      "sha256": "62a4715d91b333ebec8a4f2fe1a2ebb5dcdc21f3ada9fdbe11952f9bb5a399ee",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/gear_sonic_deploy/start_x2_deploy_ritual.sh": {
+      "sha256": "d2c7b527fd3ca64b301bc4c0ff0241a3dae212bfdbf520b48ff6f1775cff7c1c",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/LICENSE": {
+      "sha256": "b9a91ff576020f8cd975936bf44148997a44564cf535e725ebc9c74be0c2e206",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/LICENSE-cn.md": {
+      "sha256": "6a54d812499feff658295f422b118074f9f9838e826b2c74dff8d708147e74ec",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/THIRD_PARTY_NOTICES-cn.md": {
+      "sha256": "8b64ce26759e3b58eb28faa2f8c996103f009f5f84ac9815ac1cfe290c2af6ca",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/THIRD_PARTY_NOTICES.md": {
+      "sha256": "89d50f28bbe64f354c99dd9a37e6dd09bce54a5376e4ff6b42a7b6d2a84c6386",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/config/mode24_upper_reference.json": {
+      "sha256": "6b219fe7d562ebafb9dfb0e1b4cc117b7e7e819f3eb687274c31f66c6904f73a",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/config/standing_reference.json": {
+      "sha256": "3e49f128953fe0d085ff30f563f08cab5a0ec6116e63f8d78c97c9af29fd03b8",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/config/tracker_tuning.yaml": {
+      "sha256": "0736d9e16eb6ee232c9bd8cace050c12fd51bb989bcec359a08e8cc31eb8c74f",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/config/zero_speed_reference.json": {
+      "sha256": "b281bd367dd69cede8cca2295e8cecfe8e256ab09df0535f8b9b90a0b9f502a5",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/config/zombie_zero_reference.json": {
+      "sha256": "cff79bf45e8efeddc5dda529284bb661d1e7d277df21c5237aa99bcb00aad6a5",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/licenses/upstream-sonic-LICENSE.txt": {
+      "sha256": "24ab66be50d1aca4fc5e029ef76ce4ceaac6557ea21665caf4b140695a76ffee",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/release-status.json": {
+      "sha256": "84db6c303de052bf4d8d65637469f507d8112b33ded03a5fe95fb2677e153719",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/requirements.txt": {
+      "sha256": "f0ced78cb5d38824bc80b84f17218fc28e833c9803b4ea52de01cc166506a6f6",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/resources.lock.json": {
+      "sha256": "f2b8e9ce11ce8206617354fbee80578fca9f2a5716f3c72f38604d6129cf465d",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/scripts/blocked_step.py": {
+      "sha256": "6ab0778859ed55c85c2662b6a76ec5589cbb849321b7349169cad20d98ba61a6",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/scripts/brief_stop.py": {
+      "sha256": "cde9e869b0b5ad2724db571622255c669de761ababdb7b58a6fc9dd01888c26a",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/scripts/g1_modes.py": {
+      "sha256": "69d6607b63d0a34883c7455ee4ce621effcd9fed2e9ac3b355d14ffc06409a51",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/scripts/g1_reference_stream.py": {
+      "sha256": "a2988b7f9c7eb817050305796ba3efa079cc9ed344e38e6408c7b2dccca219e3",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/scripts/import_assets.py": {
+      "sha256": "da43b02526d0372f716725690fc8e9d077a144027af01333a2e577113cefb8cf",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/scripts/operator_session.py": {
+      "sha256": "b856a89085c2bce2bef782555896a97315a10b67254b71b5a3401dad8d9bb588",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/scripts/planner_command_ros.py": {
+      "sha256": "b23cb4c73ae10aac392913ba9b289f85a2a91f7e365a5c03aa177acb361219e5",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/scripts/planner_pause_test.py": {
+      "sha256": "d77c1b39d2e77e4040313161dc328324379f201efe1dcbd1764300e203e688a5",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/scripts/planner_recovery.py": {
+      "sha256": "a2e90f38bbbf4c13510053ae8f89059ed0739626fd17f76c6dbdaa52b071051d",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/scripts/planner_ros_service.py": {
+      "sha256": "cf2b0ba04b501a87037ec5df1944ea18560de8ddaeb2a68dbf61ad9fb6df8f89",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/scripts/planner_ros_session.py": {
+      "sha256": "5dc0c2322ee7ec866332c3e89d4b38d95fe2f428b2309cfb544fe203075b808d",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/scripts/planner_session.py": {
+      "sha256": "22789ee543fc9d789a9f22102b24595e10b89b90cc06323ef8241b42ecaf3ee7",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/scripts/prepare_reference.py": {
+      "sha256": "f713265c5c1bfe2e3564855138d61d235314b047221baa7270cc89e04589d741",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/scripts/publisher_io.py": {
+      "sha256": "220ec500620a59f64f0a4d043626b836c556bf3adc631a45d0bcf2ca5ffc1ac8",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/scripts/reference_clock.py": {
+      "sha256": "7997245570c3f93cfe11d18673f0693c908fcf4dea05347c90584aed7b7bda5e",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/scripts/reference_pose_ros.py": {
+      "sha256": "e5d22abb95f8bea3397445e41530d8665036628f6ead3771001cacfdd6d3eb6e",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/scripts/robot_writer_guard.py": {
+      "sha256": "8dda66ce969515611f7a0275a87ca67375cf8ab357846f02cf022a6a3d9b53c7",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/scripts/simulation_bridge.py": {
+      "sha256": "d0b4f8a4252b32fc4934c8690a236676da8fdb7988ebd6d8964f8d9075cf0a49",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/scripts/simulation_hit.py": {
+      "sha256": "0cefff2c352a1edb67e6d4d94b9e9c568a0f39d8c9dca83797fe6dd3142e1717",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/scripts/simulation_navigation.py": {
+      "sha256": "2dfcde42f26340d884e0a597ff27e23999a0d44c95052792ad6ca2b0417a9b1a",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/scripts/simulation_stumble.py": {
+      "sha256": "0abc5865dbbfcba73449f2203928f90496dc4f761c2b5e665a217115f01e54b1",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/scripts/simulation_terrain.py": {
+      "sha256": "7355790372169c9b54704ea0c234101900322e5a4c3527832b1f53fe7f4b98db",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/scripts/sonic.py": {
+      "sha256": "63aa2aa97ff49140de35c3ed08d75c92ec90e507ca642a7bcb50aa7624531ead",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/scripts/zero_speed_reference.py": {
+      "sha256": "74d0012ee1cee1aec6d1d99df316a7dbe362cd8274688b060a7cdea91aad2603",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/tools/native/x2_retarget_native.cpp": {
+      "sha256": "8f3798f0c8df2543d2613ab98f07d161fa982a587241257dee2b1d143fc7e51f",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/tools/native/x2_retarget_native.h": {
+      "sha256": "a8c7d8ef8a4d04fcd3b921dbe802cbf61db2f2cb642df58b22bc5e3ca3a2f5ff",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/tools/sonic_authored_forward.py": {
+      "sha256": "1c1f99697b0f2923657554d251839c822f527a9e936d6ed4c582f12251bf053e",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/tools/sonic_authored_hit.py": {
+      "sha256": "a9d8e8fc19a0291a3ea4d812acb01107a0dd47c4a820abc3229fbbb150c76241",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/tools/sonic_foot_reference.py": {
+      "sha256": "785d2fc7e46be277b9d5738c3fe13d10263865c80ba8d49b73c4876ac5a36902",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/tools/sonic_g1_retarget_x2_planner.py": {
+      "sha256": "1935e92bd11048b519d026be2dbe73cbf5a5131e00f23b7efc62e5dff12203f6",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/tools/sonic_idle_reference.py": {
+      "sha256": "eef6f39f75a2a458a35aedcd34a72686f2a9e5abc8f819efe8281fa1daf4e0fa",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/tools/sonic_init_memory.py": {
+      "sha256": "80fd56a4593559fb82ae7dc15a5a90e2e50bdc6b76d2308d23b8580562905ef6",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/tools/sonic_planner_probe.py": {
+      "sha256": "bf5a0180895c851bdc356573fc1bc31dfd3a34f53f8490250ddb98b0e69a34dc",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/tools/sonic_reference_constraints.py": {
+      "sha256": "950fa9ac6f9bdad899c9b8c54b5cf6570af32fe6da2f949d0784d5ef816f73ea",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/tools/sonic_stealth_arms.py": {
+      "sha256": "ea758541aa4938985ed1e556440092400838f83a705df44481c08ca91eb20222",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/tools/sonic_stealth_stance.py": {
+      "sha256": "2b72a6873cf03b8cb8eadad7e44cad09d03a97a7fb2f67e306480a6a3518f714",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/tools/sonic_step_rhythm.py": {
+      "sha256": "1b552288062b7794940f4fe9b271bc82d5f5425b486a330cde0d28b569800ba7",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/tools/sonic_x2_planner.py": {
+      "sha256": "78d97c7b5e4134cc2a543c82f570eb7a0e123e5b66ad784abcdabfa75e1f42c2",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/tools/sonic_x2_policy.py": {
+      "sha256": "96729cd71b2a7eaf81afc0c94144a08676fc01d6dccb11b0f221df8d4020b2a8",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/tools/sonic_zombie_arms.py": {
+      "sha256": "d9c7fabd52327916bd032518f3aaf03bd768bddb296343e36254f6e22b5db2b4",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/tools/sonic_zombie_stance.py": {
+      "sha256": "62fd33efb09a82d4580aad7e4bf6c75843f7363c4f1481e24e6ff2c6eb5b1d1a",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/tools/sonic_zombie_torso.py": {
+      "sha256": "0c4390fb63e5d169e271236e4d0e9ba983738b4f2e82d89ca19f52e8dde97f3d",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/tools/sonic_zombie_walk.py": {
+      "sha256": "eda278403c5a0dec5d9bc8c96f0c0ce0c052ff00231e9e7b752a18bc699f306b",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/tools/x2_retarget.py": {
+      "sha256": "d9c8a280d52a537dfb1197a736b567c16aeee6f2161bab8aaf072796ef9b722a",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/tools/x2_retarget_native.py": {
+      "sha256": "7d41dabeae22f8c91eda5e8b0722e51c12bbd7ee17da61182ff1ea65d4f09481",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/x2_config/deploy/deploy_config.py": {
+      "sha256": "1d79e77291c9e643692d0443a19c03b767d797a83df74877541ad2b6631cd7dd",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/x2_config/deploy/rc_control_proxy.py": {
+      "sha256": "15c335213a627182c407ce0d42f2fb59fb2506404b7174ec360cc136fc044649",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/x2_config/deploy/sonic_gains.py": {
+      "sha256": "46cd1f0678e9828238c2e6a07c13370cdfffc1c5e639c49da58c8afb431e41c9",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/x2_config/joint_gains.py": {
+      "sha256": "8a17ad0e3dd60f13fcb06fabfe679de171fcec6863a25d9508c6a4bbb6aa849b",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/x2_config/joint_gains.yaml": {
+      "sha256": "c726d83daeba634c67b17d921e4e696dcfe5b34ce5376535f4dff1ba934f6c17",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/x2_config/qos_override.yaml": {
+      "sha256": "3ebd3b9b9ebd8bfc4f7b9436767eb6e7f659405a2babab8cf454946c2e3ee713",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/x2_config/shared/keyboard.py": {
+      "sha256": "00513d22040cc8e1016898519ed608f899cdbc97b797738756cda3af5186f1fe",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/x2_config/shared/policy_defs.py": {
+      "sha256": "d3740407548038a15f9326254a8cba047e4ad4868d219b97846d80e7dc6fa0e4",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/x2_config/shared/sonic_reference_left_ankle_p002.yaml": {
+      "sha256": "952cbbc7c216166c5eac730d0f8d389fca99abd6b74077d2f0be813c124782e2",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/x2_config/sim/sim_config.py": {
+      "sha256": "0727c4aa4ca88c37d076d3e240e0abfa8f46aa71672176a252601a9c568466ac",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/x2_deploy_pkg/build_sonic_retarget_native.py": {
+      "sha256": "ba80af92745c4f2520686a61ebde4382f522d0403cfd870328be9bc96f8c6476",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/x2_deploy_pkg/sonic_deploy_planner.py": {
+      "sha256": "135d92986076830548704c3a1cb56f6fdae7002a4204e80ee4878afd68076ec4",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/x2_deploy_pkg/sonic_parent_cpu.py": {
+      "sha256": "adfdf2534d40ed91a770fee9c58ac68891930ae07973bb710a6cb3226a3bfc79",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/x2_deploy_pkg/sonic_planner_cpu.py": {
+      "sha256": "a558826adc36be54b349b465cbcde1d5b7a9a6be37d35137a524abffdbd7f834",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/x2_deploy_pkg/sonic_planner_scheduling.py": {
+      "sha256": "2b9d10f5102eda39583c566db1fde382ec724fa4e2d47ef87b647e63f826bf65",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/x2_deploy_pkg/sonic_planner_stages.py": {
+      "sha256": "75a837ee64566188b3588f96f089bba58e0ec6ba9432f01bd2f10840bd7b9242",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/x2_deploy_pkg/sonic_planner_worker.py": {
+      "sha256": "2cca1e2096610ddfa75d44b523ab8e03b90de933547b5491064e4aed1a6cf47c",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/x2_deploy_pkg/sonic_real_core.py": {
+      "sha256": "954dc49eab9b93856dacfd93057cdeca31b05e642f248d986463a21927df07ca",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/x2_deploy_pkg/sonic_retarget_diagnostics.py": {
+      "sha256": "6170d84a86801714f6d3686e08fbbfd9de057e6df5c7d16ce2aec26770d4ea81",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/locomotion/x2_deploy_pkg/sonic_standing_pose.py": {
+      "sha256": "5c244f6a9f40374ac5a694500a0a6ca72cabe91ec48c24e37d19c64d610e16f9",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/planner_stack/models/kplanner_idle_anchor_g1teleop_v3_roll0.pkl": {
+      "sha256": "9a78cec8101496c634f0e0d798a64253adc6bb0eac3c68ae708eb73cadbc0fe6",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/planner_stack/models/x2_planner_primitives.pkl": {
+      "sha256": "2b96f880b8e73ccea4e835331af6f383abb922b689d0ef252b09db2bb2fb2c57",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "app/sonic_session_lock.py": {
+      "sha256": "fe6b44b9e7bc00c64077eae098d0991a0befde5545bafa0e06884f051a528993",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "assets/operator/onnxruntime-cpu/onnxruntime-linux-x64-1.23.2.tgz": {
+      "sha256": "1fa4dcaef22f6f7d5cd81b28c2800414350c10116f5fdd46a2160082551c5f9b",
+      "roles": [
+        "operator"
+      ],
+      "executable": false
+    },
+    "assets/pc2/onnxruntime-cpu/SHA256SUMS": {
+      "sha256": "acf7547c61c92078bb71aa05414f76335c06fe1c9aa5534cf80aa00df3ab0656",
+      "roles": [
+        "pc2"
+      ],
+      "executable": false
+    },
+    "assets/pc2/onnxruntime-cpu/onnxruntime-1.23.2-cp310-cp310-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl": {
+      "sha256": "8f7d1fe034090a1e371b7f3ca9d3ccae2fabae8c1d8844fb7371d1ea38e8e8d2",
+      "roles": [
+        "pc2"
+      ],
+      "executable": false
+    },
+    "assets/pc2/onnxruntime-cpu/onnxruntime-linux-aarch64-1.16.3.tgz": {
+      "sha256": "784dbef93b40196aa668d29d78294a81c0d21361d36530b817bb24d87e8730e8",
+      "roles": [
+        "pc2"
+      ],
+      "executable": false
+    },
+    "assets/pc2/onnxruntime-gpu/SHA256SUMS": {
+      "sha256": "431106c29aeff5ada570aa473f9865ee64f90d376a1fff7094cfedafe6d21c23",
+      "roles": [
+        "pc2"
+      ],
+      "executable": false
+    },
+    "assets/pc2/onnxruntime-gpu/onnxruntime-linux-x64-1.23.0-headers-source.tgz": {
+      "sha256": "b6deea7f2e22c10c043019f294a0ea4d2a6c0ae52a009c34847640db75ec5580",
+      "roles": [
+        "pc2"
+      ],
+      "executable": false
+    },
+    "assets/pc2/onnxruntime-gpu/pc2-1.0.1.json.xz": {
+      "sha256": "421bb6edce392f18e13e90aa780c25a65d9ad0c2a0d4ebed534af1ba6a15203c",
+      "roles": [
+        "pc2"
+      ],
+      "executable": false
+    },
+    "assets/pc2/onnxruntime-gpu/sonic-x2-runtime-pc2-1.0.1.tar.xz": {
+      "sha256": "743b70245892fb820661153348e3fb082dc0dfe5ca01752d479e114439fdef0c",
+      "roles": [
+        "pc2"
+      ],
+      "executable": false
+    },
+    "assets/sonic-x2-locomotion-resources-1.0.2.tar.xz": {
+      "sha256": "6743d3fe7ebc1b77b3c2ecda0c2393c774dfb58ca989b4f4a4d36a75434bed2c",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "assets/sonic-x2-operator-resources-1.0.2.tar.xz": {
+      "sha256": "d8270e3753ce64bda85e4eb6ecad9881ed876edb7231783de99908c3e6f3bff0",
+      "roles": [
+        "operator"
+      ],
+      "executable": false
+    },
+    "baseline/XRoboToolkit-SDK-LICENSE": {
+      "sha256": "d5f3ff3a0bfd3d623c27003f3b9280fab5516365d7347f648f8046847b768edb",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "bin/assets.py": {
+      "sha256": "9bdb27b3a9dc757a6a6b7eb9b1357b19577159cdadba869197d4f7b91d9dadc4",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "bin/prepare_runtime.py": {
+      "sha256": "48cce545f48c1de7f927f93258c15fbfa5bcbf023dd4d6d6b90ecc6d410edf05",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "bin/python": {
+      "sha256": "df5f7823287a0678438db41b2f79d763e78adb239d2b28dc2691f197fd894443",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": true
+    },
+    "bin/sonic": {
+      "sha256": "16324eb9d4a5b436bdd519d162c65de97ac25a0645ee6818b2f7bd0ec6065ae1",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": true
+    },
+    "bin/sonic.py": {
+      "sha256": "b8b8728ee61f0a658e43481b97578b780d06c1d7489336577b48eecec1273abd",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "config/effective_env.json": {
+      "sha256": "5f570b108987801c43d31eff7c694a5db221c8563d1932d1099bb852e28fa476",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "docs/cn/architecture.md": {
+      "sha256": "2c3db78fb3378f1eeefadf2de0c213851431e551f195e8a4402e43104edba613",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "docs/cn/faq.md": {
+      "sha256": "384d5e1b3c23322961140b5da6904e7d389a9cabf14c0c0b119a8d688f5004db",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "docs/cn/getting-started.md": {
+      "sha256": "e9f89fe64d7d8c81e7d12e59f5be9e1d022bb88b394f88b8d99a86722bfb0d30",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "docs/cn/interfaces.md": {
+      "sha256": "31b88e97ad5b6c480e1d277a66784c795e3fa0e7513c4477349a6b93c9ae1a52",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "docs/cn/usage-examples.md": {
+      "sha256": "5ba38319b8d4cf804fd33decc8f9f698967a47f63da7d267c409980ebd2e8132",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "docs/en/architecture.md": {
+      "sha256": "3fb01cac1e8c7f214214f81150215c2690d16247b0a3a77adfcee212e04246ca",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "docs/en/faq.md": {
+      "sha256": "4a937d59a7ec573ef494e47d77ab24d1b468424d7ebe65311f4e34b456f67f32",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "docs/en/getting-started.md": {
+      "sha256": "7838db0097bf3a8958464d3e3087dc4caa7a599e789f77097d0e0702f8344b9a",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "docs/en/interfaces.md": {
+      "sha256": "38b2bbdbb99a87346328cd294c81166c2298dc0ef1e8acc1821fe1b08d2c143e",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "docs/en/usage-examples.md": {
+      "sha256": "ddc585c91603935ccf41c03b196927b35376136e0417e7efda07bb413cd86f69",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "runtime/AIMDK_MSGS.lock.json": {
+      "sha256": "babedf29d2f1b5833ffeb9ea92dd62e89d1efa138e4df88187f70ba4b428b8bf",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "runtime/LICENSE": {
+      "sha256": "d5777bea50dc2cd111845d8a9c51ab990d188ce343b843e5ad3e653b5fa8fdab",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "runtime/scripts/build.sh": {
+      "sha256": "430d4c77a6af605c7ae867db57f181eb0b4d9e9dfde8092c0cebb54181a3ff4e",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": true
+    },
+    "runtime/scripts/build_aimdk_msgs.sh": {
+      "sha256": "eb9150c941ca6a71d40830fb93e58d0e39a1f129602a6bb2c68165eff7765e57",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": true
+    },
+    "runtime/src/aimdk_msgs/CMakeLists.txt": {
+      "sha256": "d67caffbbda52b86383ec5e620b5af15958988f559dfb05a65dd00a529b2fa74",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "runtime/src/aimdk_msgs/README.md": {
+      "sha256": "ba99e59127176da3a3caf31ec58ab21549dafd18f5c916afa3dc13e393530ffb",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "runtime/src/aimdk_msgs/msg/CommonRequest.msg": {
+      "sha256": "4a6cb4e09e314c68a8daccfd82eae36ad85c30b366061ff1b5fd5ebba44340e5",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "runtime/src/aimdk_msgs/msg/CommonResponse.msg": {
+      "sha256": "bb33cf169353fa4ac412d85e54785fcf0e6d91d53dfe658f0ca728d555ff8382",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "runtime/src/aimdk_msgs/msg/CommonState.msg": {
+      "sha256": "2dfa028420c9906499bd489dc3761f36503f33920302ae14b112c9bf457489d7",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "runtime/src/aimdk_msgs/msg/DomainErrorState.msg": {
+      "sha256": "54b50ae6495a37aafc145eb14554948afc323eb4c49ac0c3d9514744727deabe",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "runtime/src/aimdk_msgs/msg/HandCommand.msg": {
+      "sha256": "61af3b2d7a3e6cde52a24dbd9894e76ac3e014a3b07c3e3121c0ffcdfebfaeba",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "runtime/src/aimdk_msgs/msg/HandCommandArray.msg": {
+      "sha256": "1a2285fa12644f28839856699aab60c3c6fe419a6f81340b6a6a9c6dd37d91b6",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "runtime/src/aimdk_msgs/msg/HandState.msg": {
+      "sha256": "e4ba0630264b7f3ccc8f343c3633310e6431e338671e18829c074ae261936cdc",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "runtime/src/aimdk_msgs/msg/HandStateArray.msg": {
+      "sha256": "f55ecac562c517debd878f7a8b7b81828d5452fe0ee7ee46a46b22e8bcc06809",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "runtime/src/aimdk_msgs/msg/HandTouchSensorData.msg": {
+      "sha256": "7b31fc037d15160986edbab64d23ed406d057f5098552d6b1f2e66e29ba31df8",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "runtime/src/aimdk_msgs/msg/HandType.msg": {
+      "sha256": "60b6a5352f23b2269a2b9d8ba61b834da31f8659270d6aa6689e37f11c67f5cb",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "runtime/src/aimdk_msgs/msg/JointCommand.msg": {
+      "sha256": "e67628ead94c983314414850c5d500ab4bcade22285a4d431544035be067c3f2",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "runtime/src/aimdk_msgs/msg/JointCommandArray.msg": {
+      "sha256": "53b5958d611e44a2d69c642799433504dda6b88457d46a882a6e1e877ad1a8c3",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "runtime/src/aimdk_msgs/msg/JointState.msg": {
+      "sha256": "bdc131e7aa452b5ccc22e5f22cd5d28dcee5929c7794ff2fed0625ae910c9e72",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "runtime/src/aimdk_msgs/msg/JointStateArray.msg": {
+      "sha256": "8a76764eaa243b52673adb1a1aeb27ddc97ec114f3a2ee9b7a2ca4f9afa84ef1",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "runtime/src/aimdk_msgs/msg/McAction.msg": {
+      "sha256": "6e7c7e279a2d94c435044678e9e3bd93e5ced61cd1d6ba9eb50fbedea9c5d7ad",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "runtime/src/aimdk_msgs/msg/McActionCommand.msg": {
+      "sha256": "554c0cf5e3f4e055a95a57ad2b47e0b4528a3a3f6b31d2acacb658e9ec225cf6",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "runtime/src/aimdk_msgs/msg/McActionInfo.msg": {
+      "sha256": "6b88f462a8743b7f583caac8f118c42d7ce58e7f80b59a0e99f38edca5aae81d",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "runtime/src/aimdk_msgs/msg/McActionStatus.msg": {
+      "sha256": "9acc3e2128343599d7bcf75f10d06346b422ef589cd14b7ba5f78ade0a5492eb",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "runtime/src/aimdk_msgs/msg/McLocomotionVelocity.msg": {
+      "sha256": "8c32d5ef2ea31422c4657db5ad7dea41be3ef144accb69707d07aac88bb56e21",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "runtime/src/aimdk_msgs/msg/McSonicPoseRef.msg": {
+      "sha256": "d7cd1496364363cb6657e7698bbc3dbb2d7f1650afd763fb4c52e29f03289236",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "runtime/src/aimdk_msgs/msg/MessageHeader.msg": {
+      "sha256": "ea70387167120925f14373d1ac9030ac529b1c44c49503db6c2ac012d5a3efb4",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "runtime/src/aimdk_msgs/msg/RequestHeader.msg": {
+      "sha256": "48a9467857fa698ba1de18236f9f80741406e5d4bfedfffd36be6fa50fb10664",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "runtime/src/aimdk_msgs/msg/ResponseHeader.msg": {
+      "sha256": "d5d78dddcee2ab78e32c4ad81cac5d69b078a99fc637ba4a08fb9a03ba52d87f",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "runtime/src/aimdk_msgs/package.xml": {
+      "sha256": "8d34eaa6d6b70dfa1924d6a03c80c1bdc735e16f875cb8863145a8034077b102",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "runtime/src/aimdk_msgs/srv/GetMcAction.srv": {
+      "sha256": "a3bd4cc6e0eb2dcdafdccf1aef0dae0162de4e64f6dc8687812aadf7e447d222",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "runtime/src/aimdk_msgs/srv/SetGait.srv": {
+      "sha256": "99f7fcfda342a87d774a000a86889ae3b10420b53aa2fe41a392267e38999ccf",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "runtime/src/aimdk_msgs/srv/SetMcAction.srv": {
+      "sha256": "3deb19a6a18851065d527413191cc5dd6a0819f93bc23ffcceb34be21b7ba8aa",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "runtime/tools/aimdk.py": {
+      "sha256": "d5470253e55bb70be73418ea50b7c17ecdf0871058bea23a3bcd1382c9627c68",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
+    "tools/build-pc.sh": {
+      "sha256": "f958f96ec75a6d38c9c6b448ef560c8a878f7ac5dc0c26c728fb2d6c74e14688",
+      "roles": [
+        "operator"
+      ],
+      "executable": true
+    },
+    "tools/check-pico-body.py": {
+      "sha256": "bb527399ea59c4ddd5032f407ee656bf2429a8ec8feb3f2f9f22d9bff9edcdb4",
+      "roles": [
+        "operator"
+      ],
+      "executable": false
+    },
+    "tools/copy-robot.sh": {
+      "sha256": "7e8f2af3f9cbea171d765cd01689d4aae218d548ae8e96887ace03327aeeb968",
+      "roles": [
+        "operator"
+      ],
+      "executable": true
+    },
+    "tools/install-python.sh": {
+      "sha256": "473d28a8ce1ae05b028cccc82be3d0e54fba5b257e4695be786b3dcc6e96d927",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": true
+    }
+  }
+}

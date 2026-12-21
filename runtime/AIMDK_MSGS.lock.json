@@ -1,0 +1,172 @@
+{
+  "schema_version": 2,
+  "sdk": {
+
+    "ref": "dev-v1.2.0",
+    "commit": "1903204044ae8cfaa18571426927218b28f9d9e9",
+    "interface_path": "src/aimdk_msgs/src/interface"
+  },
+  "interface": {
+
+    "commit": "9c56eb979dd8d402a1e6328fd47de07e48dd23a0"
+  },
+  "extensions": {
+    "x2-locomotion": {
+      "version": "0.1.0-dev",
+      "source_inventory": "SOURCE_INVENTORY.json",
+      "license_status": "pending_owner_decision"
+    }
+  },
+  "model": "X2",
+  "roots": [
+    "msg/CommonRequest",
+    "msg/HandCommand",
+    "msg/HandCommandArray",
+    "msg/HandStateArray",
+    "msg/JointCommandArray",
+    "msg/JointState",
+    "msg/JointStateArray",
+    "msg/McLocomotionVelocity",
+    "msg/McSonicPoseRef",
+    "srv/GetMcAction",
+    "srv/SetGait",
+    "srv/SetMcAction"
+  ],
+  "external_dependencies": [
+    "builtin_interfaces"
+  ],
+  "interfaces": {
+    "msg/CommonRequest": {
+      "path": "msg/CommonRequest.msg",
+      "upstream_path": "robot/common/msg/CommonRequest.msg",
+      "sha256": "4a6cb4e09e314c68a8daccfd82eae36ad85c30b366061ff1b5fd5ebba44340e5"
+    },
+    "msg/CommonResponse": {
+      "path": "msg/CommonResponse.msg",
+      "upstream_path": "robot/common/msg/CommonResponse.msg",
+      "sha256": "bb33cf169353fa4ac412d85e54785fcf0e6d91d53dfe658f0ca728d555ff8382"
+    },
+    "msg/CommonState": {
+      "path": "msg/CommonState.msg",
+      "upstream_path": "robot/common/msg/CommonState.msg",
+      "sha256": "2dfa028420c9906499bd489dc3761f36503f33920302ae14b112c9bf457489d7"
+    },
+    "msg/DomainErrorState": {
+      "path": "msg/DomainErrorState.msg",
+      "upstream_path": "robot/hal/msg/DomainErrorState.msg",
+      "sha256": "54b50ae6495a37aafc145eb14554948afc323eb4c49ac0c3d9514744727deabe"
+    },
+    "msg/HandCommand": {
+      "path": "msg/HandCommand.msg",
+      "upstream_path": "robot/hal/msg/HandCommand.msg",
+      "sha256": "61af3b2d7a3e6cde52a24dbd9894e76ac3e014a3b07c3e3121c0ffcdfebfaeba"
+    },
+    "msg/HandCommandArray": {
+      "path": "msg/HandCommandArray.msg",
+      "upstream_path": "robot/hal/msg/HandCommandArray.msg",
+      "sha256": "1a2285fa12644f28839856699aab60c3c6fe419a6f81340b6a6a9c6dd37d91b6"
+    },
+    "msg/HandState": {
+      "path": "msg/HandState.msg",
+      "upstream_path": "robot/hal/msg/HandState.msg",
+      "sha256": "e4ba0630264b7f3ccc8f343c3633310e6431e338671e18829c074ae261936cdc"
+    },
+    "msg/HandStateArray": {
+      "path": "msg/HandStateArray.msg",
+      "upstream_path": "robot/hal/msg/HandStateArray.msg",
+      "sha256": "f55ecac562c517debd878f7a8b7b81828d5452fe0ee7ee46a46b22e8bcc06809"
+    },
+    "msg/HandTouchSensorData": {
+      "path": "msg/HandTouchSensorData.msg",
+      "upstream_path": "robot/hal/msg/HandTouchSensorData.msg",
+      "sha256": "7b31fc037d15160986edbab64d23ed406d057f5098552d6b1f2e66e29ba31df8"
+    },
+    "msg/HandType": {
+      "path": "msg/HandType.msg",
+      "upstream_path": "robot/hal/msg/HandType.msg",
+      "sha256": "60b6a5352f23b2269a2b9d8ba61b834da31f8659270d6aa6689e37f11c67f5cb"
+    },
+    "msg/JointCommand": {
+      "path": "msg/JointCommand.msg",
+      "upstream_path": "robot/hal/msg/JointCommand.msg",
+      "sha256": "e67628ead94c983314414850c5d500ab4bcade22285a4d431544035be067c3f2"
+    },
+    "msg/JointCommandArray": {
+      "path": "msg/JointCommandArray.msg",
+      "upstream_path": "robot/hal/msg/JointCommandArray.msg",
+      "sha256": "53b5958d611e44a2d69c642799433504dda6b88457d46a882a6e1e877ad1a8c3"
+    },
+    "msg/JointState": {
+      "path": "msg/JointState.msg",
+      "upstream_path": "robot/hal/msg/JointState.msg",
+      "sha256": "bdc131e7aa452b5ccc22e5f22cd5d28dcee5929c7794ff2fed0625ae910c9e72"
+    },
+    "msg/JointStateArray": {
+      "path": "msg/JointStateArray.msg",
+      "upstream_path": "robot/hal/msg/JointStateArray.msg",
+      "sha256": "8a76764eaa243b52673adb1a1aeb27ddc97ec114f3a2ee9b7a2ca4f9afa84ef1"
+    },
+    "msg/McAction": {
+      "path": "msg/McAction.msg",
+      "upstream_path": "robot/mc/action/McAction.msg",
+      "sha256": "6e7c7e279a2d94c435044678e9e3bd93e5ced61cd1d6ba9eb50fbedea9c5d7ad"
+    },
+    "msg/McActionCommand": {
+      "path": "msg/McActionCommand.msg",
+      "upstream_path": "robot/mc/action/McActionCommand.msg",
+      "sha256": "554c0cf5e3f4e055a95a57ad2b47e0b4528a3a3f6b31d2acacb658e9ec225cf6"
+    },
+    "msg/McActionInfo": {
+      "path": "msg/McActionInfo.msg",
+      "upstream_path": "robot/mc/action/McActionInfo.msg",
+      "sha256": "6b88f462a8743b7f583caac8f118c42d7ce58e7f80b59a0e99f38edca5aae81d"
+    },
+    "msg/McActionStatus": {
+      "path": "msg/McActionStatus.msg",
+      "upstream_path": "robot/mc/action/McActionStatus.msg",
+      "sha256": "9acc3e2128343599d7bcf75f10d06346b422ef589cd14b7ba5f78ade0a5492eb"
+    },
+    "msg/McLocomotionVelocity": {
+      "path": "msg/McLocomotionVelocity.msg",
+      "upstream_path": "robot/mc/motion/msg/McLocomotionVelocity.msg",
+      "sha256": "8c32d5ef2ea31422c4657db5ad7dea41be3ef144accb69707d07aac88bb56e21"
+    },
+    "msg/McSonicPoseRef": {
+      "path": "msg/McSonicPoseRef.msg",
+      "source": "x2-locomotion",
+      "upstream_path": "interfaces/aimdk_msgs/msg/McSonicPoseRef.msg",
+      "sha256": "d7cd1496364363cb6657e7698bbc3dbb2d7f1650afd763fb4c52e29f03289236"
+    },
+    "msg/MessageHeader": {
+      "path": "msg/MessageHeader.msg",
+      "upstream_path": "robot/common/msg/MessageHeader.msg",
+      "sha256": "ea70387167120925f14373d1ac9030ac529b1c44c49503db6c2ac012d5a3efb4"
+    },
+    "msg/RequestHeader": {
+      "path": "msg/RequestHeader.msg",
+      "upstream_path": "robot/common/msg/RequestHeader.msg",
+      "sha256": "48a9467857fa698ba1de18236f9f80741406e5d4bfedfffd36be6fa50fb10664"
+    },
+    "msg/ResponseHeader": {
+      "path": "msg/ResponseHeader.msg",
+      "upstream_path": "robot/common/msg/ResponseHeader.msg",
+      "sha256": "d5d78dddcee2ab78e32c4ad81cac5d69b078a99fc637ba4a08fb9a03ba52d87f"
+    },
+    "srv/GetMcAction": {
+      "path": "srv/GetMcAction.srv",
+      "upstream_path": "robot/mc/action/srv/GetMcAction.srv",
+      "sha256": "a3bd4cc6e0eb2dcdafdccf1aef0dae0162de4e64f6dc8687812aadf7e447d222"
+    },
+    "srv/SetGait": {
+      "path": "srv/SetGait.srv",
+      "source": "x2-locomotion",
+      "upstream_path": "interfaces/aimdk_msgs/srv/SetGait.srv",
+      "sha256": "99f7fcfda342a87d774a000a86889ae3b10420b53aa2fe41a392267e38999ccf"
+    },
+    "srv/SetMcAction": {
+      "path": "srv/SetMcAction.srv",
+      "upstream_path": "robot/mc/action/srv/SetMcAction.srv",
+      "sha256": "3deb19a6a18851065d527413191cc5dd6a0819f93bc23ffcceb34be21b7ba8aa"
+    }
+  }
+}

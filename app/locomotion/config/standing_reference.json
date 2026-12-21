@@ -1,0 +1,162 @@
+{
+  "description": "User-specified real-robot standing joint reference, 2026-11-03",
+  "unit": "rad",
+  "joint_order": "MuJoCo",
+  "joints": [
+    {
+      "name": "left_hip_pitch_joint",
+      "position_rad": -0.235,
+      "source": "user specified"
+    },
+    {
+      "name": "left_hip_roll_joint",
+      "position_rad": 0.0,
+      "source": "user specified"
+    },
+    {
+      "name": "left_hip_yaw_joint",
+      "position_rad": 0.0,
+      "source": "user specified"
+    },
+    {
+      "name": "left_knee_joint",
+      "position_rad": 0.5,
+      "source": "user specified"
+    },
+    {
+      "name": "left_ankle_pitch_joint",
+      "position_rad": -0.265,
+      "source": "user specified"
+    },
+    {
+      "name": "left_ankle_roll_joint",
+      "position_rad": 0.0,
+      "source": "user specified"
+    },
+    {
+      "name": "right_hip_pitch_joint",
+      "position_rad": -0.235,
+      "source": "user specified"
+    },
+    {
+      "name": "right_hip_roll_joint",
+      "position_rad": 0.0,
+      "source": "user specified"
+    },
+    {
+      "name": "right_hip_yaw_joint",
+      "position_rad": 0.0,
+      "source": "user specified"
+    },
+    {
+      "name": "right_knee_joint",
+      "position_rad": 0.5,
+      "source": "user specified"
+    },
+    {
+      "name": "right_ankle_pitch_joint",
+      "position_rad": -0.265,
+      "source": "user specified"
+    },
+    {
+      "name": "right_ankle_roll_joint",
+      "position_rad": 0.0,
+      "source": "user specified"
+    },
+    {
+      "name": "waist_yaw_joint",
+      "position_rad": 0.0,
+      "source": "user specified"
+    },
+    {
+      "name": "waist_pitch_joint",
+      "position_rad": 0.0,
+      "source": "user specified"
+    },
+    {
+      "name": "waist_roll_joint",
+      "position_rad": 0.0,
+      "source": "user specified"
+    },
+    {
+      "name": "left_shoulder_pitch_joint",
+      "position_rad": 0.4,
+      "source": "user specified"
+    },
+    {
+      "name": "left_shoulder_roll_joint",
+      "position_rad": 0.0,
+      "source": "user specified"
+    },
+    {
+      "name": "left_shoulder_yaw_joint",
+      "position_rad": 0.0,
+      "source": "user specified"
+    },
+    {
+      "name": "left_elbow_joint",
+      "position_rad": -1.2,
+      "source": "user specified"
+    },
+    {
+      "name": "left_wrist_yaw_joint",
+      "position_rad": 0.0,
+      "source": "user specified"
+    },
+    {
+      "name": "left_wrist_pitch_joint",
+      "position_rad": 0.0,
+      "source": "user specified"
+    },
+    {
+      "name": "left_wrist_roll_joint",
+      "position_rad": 0.0,
+      "source": "user specified"
+    },
+    {
+      "name": "right_shoulder_pitch_joint",
+      "position_rad": 0.4,
+      "source": "user specified"
+    },
+    {
+      "name": "right_shoulder_roll_joint",
+      "position_rad": 0.0,
+      "source": "user specified"
+    },
+    {
+      "name": "right_shoulder_yaw_joint",
+      "position_rad": 0.0,
+      "source": "user specified"
+    },
+    {
+      "name": "right_elbow_joint",
+      "position_rad": -1.2,
+      "source": "user specified"
+    },
+    {
+      "name": "right_wrist_yaw_joint",
+      "position_rad": 0.0,
+      "source": "user specified"
+    },
+    {
+      "name": "right_wrist_pitch_joint",
+      "position_rad": 0.0,
+      "source": "user specified"
+    },
+    {
+      "name": "right_wrist_roll_joint",
+      "position_rad": 0.0,
+      "source": "user specified"
+    },
+    {
+      "name": "head_yaw_joint",
+      "position_rad": 4.792213439941406e-05,
+      "source": "retained previous zero reference"
+    },
+    {
+      "name": "head_pitch_joint",
+      "position_rad": 0.0,
+      "source": "retained previous zero reference"
+    }
+  ]
+}

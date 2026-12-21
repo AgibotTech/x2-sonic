@@ -1,0 +1,9 @@
+# Versions observed in the existing CPU locomotion environment.
+numpy==1.26.4
+scipy==1.15.3
+mujoco==3.15.0
+onnxruntime==1.23.2
+PyYAML==6.0.3
+pyzmq==27.2.0
+threadpoolctl>=3.1,<4
+joblib>=1.3,<2

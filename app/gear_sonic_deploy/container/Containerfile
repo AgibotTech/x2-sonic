@@ -1,0 +1,49 @@
+ARG BASE_IMAGE=localhost/agi/aimdk-dev:dev
+FROM ${BASE_IMAGE}
+
+LABEL org.opencontainers.image.title="SONIC X2 PC2"
+USER root
+
+# ROS Humble is mounted from the PC2 host. The default CPU build needs no CUDA development packages.
+ARG UBUNTU_PORTS_MIRROR
+RUN set -eu; \
+    if [ -n "${UBUNTU_PORTS_MIRROR:-}" ]; then \
+        sources=$(mktemp -d); \
+        trap 'rm -rf "$sources"' EXIT; \
+        mkdir "$sources/sources.list.d"; \
+        : > "$sources/sources.list"; \
+        for file in /etc/apt/sources.list /etc/apt/sources.list.d/*.list /etc/apt/sources.list.d/*.sources; do \
+            [ -f "$file" ] || continue; \
+            sed -E "s|https?://ports\.ubuntu\.com/ubuntu-ports|${UBUNTU_PORTS_MIRROR}|g" \
+                "$file" > "$sources/${file#/etc/apt/}"; \
+        done; \
+        if ! grep -Frq -- "$UBUNTU_PORTS_MIRROR" "$sources"; then \
+            . /etc/os-release; \
+            if [ "${ID:-}" != ubuntu ] || [ "${VERSION_CODENAME:-}" != jammy ]; then \
+                printf '%s\n' 'The Ubuntu Ports fallback requires Ubuntu 22.04 (jammy).' >&2; exit 1; \
+            fi; \
+            keyring=/usr/share/keyrings/ubuntu-archive-keyring.gpg; \
+            test -r "$keyring"; \
+            for suite in jammy jammy-updates jammy-security; do \
+                printf 'deb [arch=arm64 signed-by=%s] %s %s main restricted universe multiverse\n' \
+                    "$keyring" "$UBUNTU_PORTS_MIRROR" "$suite"; \
+            done > "$sources/sources.list.d/sonic-ubuntu-ports.list"; \
+        fi; \
+        printf 'Ubuntu Ports mirror: %s\n' "$UBUNTU_PORTS_MIRROR"; \
+        set -- -o "Dir::Etc::sourcelist=$sources/sources.list" -o "Dir::Etc::sourceparts=$sources/sources.list.d"; \
+    fi; \
+    apt-get "$@" update; \
+    DEBIAN_FRONTEND=noninteractive apt-get "$@" install -y --no-install-recommends \
+        build-essential ca-certificates cmake curl iputils-ping libzmq3-dev nlohmann-json3-dev \
+        python3-catkin-pkg python3-colcon-common-extensions python3-dev python3-empy \
+        python3-numpy python3-yaml python3.10-venv; \
+    rm -rf /var/lib/apt/lists/*
+
+# Some host Humble installations record this absolute NumPy include path.
+RUN mkdir -p /usr/local/lib/python3.10/dist-packages \
+    && if [ ! -e /usr/local/lib/python3.10/dist-packages/numpy ]; then \
+        ln -s /usr/lib/python3/dist-packages/numpy /usr/local/lib/python3.10/dist-packages/numpy; \
+    fi
+
+WORKDIR /workspace/sonic-x2
+CMD ["sleep", "infinity"]

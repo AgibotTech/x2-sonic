@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "application": {
+    "path": "app",
+    "commit": "03f65fe5ef248073b4da6e7d3a0f81c0c9e1b1db"
+  },
+  "runtime": {
+    "ref": "runtime-v1.0.0",
+    "commit": "6b5f0a363d7a43d9c9c365d5c4a5fd275eab3e55",
+    "layout": "vendored source"
+  },
+  "migration": {
+    "history": "current source snapshot; original VLA and runtime history excluded",
+    "binary_dependencies": "downloaded separately according to existing lockfiles",
+    "excluded_records": [
+      "app/log/runtime_timing/planner_timing_20261026_115644_2555592.csv",
+      "app/log/runtime_timing/planner_timing_20261026_115644_2555592.json",
+      "baseline/capture_metadata.json",
+      "baseline/tracker_graph_build.json",
+      "baseline/tracker_graph_install.json",
+      "baseline/validation.json",
+      "baseline/verification.json"
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "module": "x2-locomotion",
+  "version": "0.1.0-dev",
+  "stage": "private_release_candidate",
+  "aimdk": {
+    "target_version": "1.2",
+    "compatibility_verified": false
+  },
+  "public_release_ready": false,
+  "gates": {
+    "original_source_license": "pending_owner_decision",
+    "third_party_and_model_redistribution": "pending_review",
+    "approved_resource_download": "pending_public_distribution_channel",
+    "aimdk_1_2_full_build": "not_verified",
+    "container_image_build": "not_verified",
+    "link_check": "network_unavailable",
+    "demo_video": "passed",
+    "linksec_security_ticket": "not_submitted",
+    "linksec_whitebox_audit": "not_submitted",
+    "core_tests": "passed",
+    "maintainer_contact": "pending_real_maintainer"
+  },
+  "control_logic": "original locomotion modules retained; packaging entry and paths adapted",
+  "hardware_test_performed": false,
+  "checks": {
+    "source_audit": "passed",
+    "core_cpp": "1/1 existing ctest passed",
+    "shell_syntax": "passed",
+    "launch_plan": "sim/real/planner/planner-ros passed with existing local Python dependencies",
+    "native_ik_build": "passed in a private local validation assembly",
+    "offline_planner": "passed: G1 CPU -> X2 native IK -> 101 poses -> v5 wire, no ROS/control",
+    "container_build": "not_run",
+    "full_sdk_build": "not_run",
+    "robot_control": "not_started",
+    "reference_preview": "4-second H.264 960x640; inspected; kinematic only"
+  }
+}

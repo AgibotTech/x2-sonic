@@ -1,0 +1,23 @@
+{
+  "source": "config/standing_reference.json",
+  "source_sha256": "3e49f128953fe0d085ff30f563f08cab5a0ec6116e63f8d78c97c9af29fd03b8",
+  "source_frame": 0,
+  "joint_source": "User-specified real-robot standing reference (29 body joints); previous head reference retained",
+  "quaternion": "wxyz",
+  "numeric_asset_sha256": "aa66219d178ed85edfcf7c9dc53d60098f64364a37599b7a6f0cc9fedbeee783",
+  "root_estimated": true,
+  "root_method": "two-foot lower sole plane fit; yaw=0; lowest sole at z=0",
+  "synchronized_imu_available": false,
+  "root_model_sha256": "31d954e36439f4a60a8bcd34690d9eb438b0a464e8113614a158fe46b9852187",
+  "root_roll_pitch_deg": [
+    1.320370551313205e-14,
+    0.2156430409287422
+  ],
+  "root_height_m": 0.6558173911457993,
+  "sole_fit_rms_m": 0.0004997055577153052,
+  "sole_height_range_m": [
+    0.0,
+    0.0018908393412807312
+  ],
+  "physical_robot_verified": false
+}

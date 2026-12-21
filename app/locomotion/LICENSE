@@ -1,0 +1,14 @@
+PRE-RELEASE LICENSE STATUS — NOT A PUBLIC RELEASE
+
+The license for original X2 locomotion contributions has not been selected by
+the rights holder. This file grants no new permission for those contributions.
+The source package's existing Proprietary declaration is retained for review.
+
+Third-party rights and existing per-file license grants remain in force.
+See THIRD_PARTY_NOTICES.md and licenses/upstream-sonic-LICENSE.txt for the
+license notice inherited from the Sonic workspace. That upstream notice does
+not establish the licensing status of every X2-specific contribution.
+
+Before public release, the rights holder must replace this status file with
+the approved license text, reconcile package.xml, preserve required upstream
+attributions, and record the decision in release-status.json.

@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+set -euo pipefail
+ROOT=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)
+export PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1
+export PYTHONPATH="$ROOT/app:$ROOT/app/gear_sonic/scripts${PYTHONPATH:+:$PYTHONPATH}"
+if [[ $(uname -m) == aarch64 && ${SONIC_PC2_BACKEND:-gpu} == gpu ]]; then
+    gpu_root="$ROOT/.deps/pc2-gpu-runtime-1.0.1/aarch64"
+    [[ -d $gpu_root/python/onnxruntime ]] || { printf '%s\n' '缺少预编译 GPU Runtime，请先运行 PC2 build.sh。' >&2; exit 1; }
+    export PYTHONPATH="$gpu_root/python:$PYTHONPATH"
+    export LD_LIBRARY_PATH="${SONIC_ORT_ROOT:-$gpu_root/onnxruntime}/lib:/usr/local/cuda/lib64:/usr/lib/aarch64-linux-gnu:$gpu_root/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+fi
+if [[ ${SONIC_PC2_BACKEND:-gpu} == cpu && $(uname -m) == aarch64 ]]; then
+    python="$ROOT/.deps/venv-pc2-cpu/bin/python3"
+    if [[ ! -x $python ]]; then
+        printf '%s\n' 'Missing CPU Python environment. Run the PC2 CPU build first.' >&2
+        exit 1
+    fi
+    exec "$python" "$@"
+fi
+if [[ -x "$ROOT/.venv/bin/python3" ]]; then
+    exec "$ROOT/.venv/bin/python3" "$@"
+fi
+exec python3.10 "$@"

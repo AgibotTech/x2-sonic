@@ -1,0 +1,239 @@
+# X2 (lx2501/T2.5) joint PD gains.
+# rl_gains: RL walking gains   standup_gains: stand-up phase gains   damping_kd: damping coefficient
+# Shared by training / sim2sim / deployment.
+# G1 planner -> X2 reference conditioning only. Does not change tracker PD gains.
+# Acceleration is a SIMULATION TUNING DEFAULT, not a measured hardware limit
+# and not derived from kp/kd. Bounds apply to differences at 50 Hz.
+planner_reference_limits:
+  velocity_fraction: 0.9  # fraction of each joint's URDF velocity limit
+  joint_margin_rad: 0.003  # inset from the intersected retarget/tracker MJCF limits
+  acceleration_rad_s2: 30.0
+  # Keys are X2 MJCF joint names; override quantities independently.
+  # Example: left_knee_joint: {velocity_rad_s: 8.0, acceleration_rad_s2: 40.0}
+  # Optional ankle-roll reference bias, before blending/final bounds; zero by default.
+  # Example: left_ankle_roll_joint: {reference_offset_rad: 0.02}
+  # This changes the reference, not encoder zero, model limits or PD targets directly.
+  overrides: {}
+
+rl_gains:
+  left_hip_pitch_joint:
+    kp: 120.0
+    kd: 5.0
+  left_hip_roll_joint:
+    kp: 100.0
+    kd: 4.0
+  left_hip_yaw_joint:
+    kp: 100.0
+    kd: 4.0
+  left_knee_joint:
+    kp: 150.0
+    kd: 5.0
+  left_ankle_pitch_joint:
+    kp: 40.0
+    kd: 2.0
+  left_ankle_roll_joint:
+    kp: 40.0
+    kd: 2.0
+  right_hip_pitch_joint:
+    kp: 120.0
+    kd: 5.0
+  right_hip_roll_joint:
+    kp: 100.0
+    kd: 4.0
+  right_hip_yaw_joint:
+    kp: 100.0
+    kd: 4.0
+  right_knee_joint:
+    kp: 150.0
+    kd: 5.0
+  right_ankle_pitch_joint:
+    kp: 40.0
+    kd: 2.0
+  right_ankle_roll_joint:
+    kp: 40.0
+    kd: 2.0
+  waist_yaw_joint:
+    kp: 40.18
+    kd: 2.56
+  waist_pitch_joint:
+    kp: 200.0
+    kd: 2.0
+  waist_roll_joint:
+    kp: 200.0
+    kd: 2.0
+  left_shoulder_pitch_joint:
+    kp: 50.0
+    kd: 3.0
+  left_shoulder_roll_joint:
+    kp: 50.0
+    kd: 3.0
+  left_shoulder_yaw_joint:
+    kp: 50.0
+    kd: 3.0
+  left_elbow_joint:
+    kp: 50.0
+    kd: 3.0
+  left_wrist_yaw_joint:
+    kp: 20.0
+    kd: 2.0
+  left_wrist_pitch_joint:
+    kp: 20.0
+    kd: 2.0
+  left_wrist_roll_joint:
+    kp: 20.0
+    kd: 2.0
+  right_shoulder_pitch_joint:
+    kp: 50.0
+    kd: 3.0
+  right_shoulder_roll_joint:
+    kp: 50.0
+    kd: 3.0
+  right_shoulder_yaw_joint:
+    kp: 50.0
+    kd: 3.0
+  right_elbow_joint:
+    kp: 50.0
+    kd: 3.0
+  right_wrist_yaw_joint:
+    kp: 20.0
+    kd: 2.0
+  right_wrist_pitch_joint:
+    kp: 20.0
+    kd: 2.0
+  right_wrist_roll_joint:
+    kp: 20.0
+    kd: 2.0
+  head_yaw_joint:
+    kp: 0.0
+    kd: 2.0
+  head_pitch_joint:
+    kp: 0.0
+    kd: 2.0
+standup_gains:
+  left_hip_pitch_joint:
+    kp: 40.0
+    kd: 4.0
+  left_hip_roll_joint:
+    kp: 40.0
+    kd: 4.0
+  left_hip_yaw_joint:
+    kp: 30.0
+    kd: 3.0
+  left_knee_joint:
+    kp: 80.0
+    kd: 8.0
+  left_ankle_pitch_joint:
+    kp: 40.0
+    kd: 4.0
+  left_ankle_roll_joint:
+    kp: 20.0
+    kd: 2.0
+  right_hip_pitch_joint:
+    kp: 40.0
+    kd: 4.0
+  right_hip_roll_joint:
+    kp: 40.0
+    kd: 4.0
+  right_hip_yaw_joint:
+    kp: 30.0
+    kd: 3.0
+  right_knee_joint:
+    kp: 80.0
+    kd: 8.0
+  right_ankle_pitch_joint:
+    kp: 40.0
+    kd: 4.0
+  right_ankle_roll_joint:
+    kp: 20.0
+    kd: 2.0
+  waist_yaw_joint:
+    kp: 150.0
+    kd: 3.0
+  waist_pitch_joint:
+    kp: 300.0
+    kd: 3.0
+  waist_roll_joint:
+    kp: 300.0
+    kd: 3.0
+  left_shoulder_pitch_joint:
+    kp: 30.0
+    kd: 1.0
+  left_shoulder_roll_joint:
+    kp: 20.0
+    kd: 1.0
+  left_shoulder_yaw_joint:
+    kp: 20.0
+    kd: 1.0
+  left_elbow_joint:
+    kp: 50.0
+    kd: 1.0
+  left_wrist_yaw_joint:
+    kp: 50.0
+    kd: 1.0
+  left_wrist_pitch_joint:
+    kp: 20.0
+    kd: 1.0
+  left_wrist_roll_joint:
+    kp: 20.0
+    kd: 1.0
+  right_shoulder_pitch_joint:
+    kp: 30.0
+    kd: 1.0
+  right_shoulder_roll_joint:
+    kp: 20.0
+    kd: 1.0
+  right_shoulder_yaw_joint:
+    kp: 20.0
+    kd: 1.0
+  right_elbow_joint:
+    kp: 50.0
+    kd: 1.0
+  right_wrist_yaw_joint:
+    kp: 50.0
+    kd: 1.0
+  right_wrist_pitch_joint:
+    kp: 20.0
+    kd: 1.0
+  right_wrist_roll_joint:
+    kp: 20.0
+    kd: 1.0
+  head_yaw_joint:
+    kp: 20.0
+    kd: 1.0
+  head_pitch_joint:
+    kp: 20.0
+    kd: 1.0
+# damping_kd: DAMPING/ESTOP state damping. default = baseline for all joints;
+# overrides = per-joint override (mirror mc DampingController special_joints).
+# Values copied from mc official config:
+#   /agibot/software/mc_param/robot/lx2501_3_t2d5/classic/damping.yaml (default_kd=5).
+# shoulder_roll (L/R) and waist (yaw/pitch/roll) are not listed by mc -> inherit default 5.0.
+damping_kd:
+  default: 5.0
+  overrides:
+    left_hip_pitch_joint: 9.0
+    right_hip_pitch_joint: 9.0
+    left_hip_roll_joint: 8.0
+    right_hip_roll_joint: 8.0
+    left_hip_yaw_joint: 8.0
+    right_hip_yaw_joint: 8.0
+    left_knee_joint: 8.0
+    right_knee_joint: 8.0
+    left_ankle_pitch_joint: 7.5
+    right_ankle_pitch_joint: 7.5
+    left_ankle_roll_joint: 3.0
+    right_ankle_roll_joint: 3.0
+    left_shoulder_pitch_joint: 4.0
+    right_shoulder_pitch_joint: 4.0
+    left_shoulder_yaw_joint: 3.0
+    right_shoulder_yaw_joint: 3.0
+    left_elbow_joint: 3.0
+    right_elbow_joint: 3.0
+    left_wrist_yaw_joint: 3.0
+    right_wrist_yaw_joint: 3.0
+    left_wrist_pitch_joint: 1.0
+    right_wrist_pitch_joint: 1.0
+    left_wrist_roll_joint: 1.0
+    right_wrist_roll_joint: 1.0
+    head_yaw_joint: 0.01
+    head_pitch_joint: 0.5

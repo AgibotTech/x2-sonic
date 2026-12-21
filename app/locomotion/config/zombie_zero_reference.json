@@ -1,0 +1,86 @@
+{
+  "description": "Wrist-only mode24 static arms; no shoulder/elbow/waist style corrections; standing base retained",
+  "unit": "rad",
+  "source_asset": "config/zombie_zero_source_frame.npz",
+  "source_asset_sha256": "de16b8cb8c0dfebe8fc438e0f7e1396051ad9dbd07662a5e3f478fcd6cdce0e4",
+  "source_model_sha256": "39b553e197f62f077975ba38512bc04781a3fc37c2af7c6756e04629f760edea",
+  "source_adapter_sha256": "511810ea927d953fa11149cee52e02d038b74d912b4e929f0463d716df9a9a61",
+  "source_command": {
+    "vx": 0.2,
+    "vy": 0.0,
+    "yaw_rate": 0.0,
+    "height": 0.68,
+    "mode_override": null,
+    "motion_mode": 24,
+    "max_forward_speed": 1.0
+  },
+  "source_frame_index": 130,
+  "source_fps": 50,
+  "source_time_s": 2.6,
+  "source_seed": 1234,
+  "source_provider": "cpu",
+  "source_arm_profile": "reach",
+  "source_horizon_policy": "natural",
+  "style_corrections": "left wrist yaw/pitch only",
+  "selection": "nearest frame to 2.7 s with no enabled self collision in static pose and standing transition",
+  "joints": [
+    {
+      "name": "left_shoulder_pitch_joint",
+      "position_rad": -0.6203637222189847
+    },
+    {
+      "name": "left_shoulder_roll_joint",
+      "position_rad": -0.05799999833106929
+    },
+    {
+      "name": "left_shoulder_yaw_joint",
+      "position_rad": -0.7244876597687574
+    },
+    {
+      "name": "left_elbow_joint",
+      "position_rad": -1.020845911335737
+    },
+    {
+      "name": "left_wrist_yaw_joint",
+      "position_rad": -0.8792036771774179
+    },
+    {
+      "name": "left_wrist_pitch_joint",
+      "position_rad": 0.49999999999999456
+    },
+    {
+      "name": "left_wrist_roll_joint",
+      "position_rad": 0.0
+    },
+    {
+      "name": "right_shoulder_pitch_joint",
+      "position_rad": -0.5865864884043258
+    },
+    {
+      "name": "right_shoulder_roll_joint",
+      "position_rad": 0.05799999833106929
+    },
+    {
+      "name": "right_shoulder_yaw_joint",
+      "position_rad": 0.847288430072278
+    },
+    {
+      "name": "right_elbow_joint",
+      "position_rad": -1.4028460585944034
+    },
+    {
+      "name": "right_wrist_yaw_joint",
+      "position_rad": 0.0
+    },
+    {
+      "name": "right_wrist_pitch_joint",
+      "position_rad": 0.0
+    },
+    {
+      "name": "right_wrist_roll_joint",
+      "position_rad": 0.0
+    }
+  ],
+  "lower_body": "config/standing_reference.json",
+  "physical_robot_verified": false
+}

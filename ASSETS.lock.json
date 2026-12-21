@@ -1,0 +1,503 @@
+{
+  "schema_version": 1,
+  "version": "1.0.2",
+  "assets": {
+    "operator-resources": {
+      "archive_name": "sonic-x2-operator-resources-1.0.2.tar.xz",
+      "archive_sha256": "d8270e3753ce64bda85e4eb6ecad9881ed876edb7231783de99908c3e6f3bff0",
+      "archive_size": 42127396,
+      "kind": "archive",
+      "transport": "local",
+      "roles": [
+        "operator"
+      ],
+      "model": false,
+      "manifest": {
+        "architecture": "app",
+        "files": {
+          "app/gear_sonic/data/assets/robot_description/omnihand/meshes/finger_abad.STL": {
+            "mode": 420,
+            "sha256": "f4eea085b0258591f4dae906237fdc52119e05d7f3f8d30b825ca477d92fbe52",
+            "size": 201084
+          },
+          "app/gear_sonic/data/assets/robot_description/omnihand/meshes/finger_dip.STL": {
+            "mode": 420,
+            "sha256": "0089d5f21d2bbe4e2bd317620e61a11b6403a8046005c50548fd72c093d8ea05",
+            "size": 837084
+          },
+          "app/gear_sonic/data/assets/robot_description/omnihand/meshes/finger_pip.STL": {
+            "mode": 420,
+            "sha256": "d8ce8426ee47d4adc3ba75a9990e1144e4bc9e920f002fe9f6000b42ebf988a0",
+            "size": 627584
+          },
+          "app/gear_sonic/data/assets/robot_description/omnihand/meshes/l_palm.STL": {
+            "mode": 420,
+            "sha256": "a1a0b08079f55476dbeafa4fa8698160697d4c19c13ee2385652f42ac893c7eb",
+            "size": 1366284
+          },
+          "app/gear_sonic/data/assets/robot_description/omnihand/meshes/l_thumb_roll.STL": {
+            "mode": 420,
+            "sha256": "2d3e0a37ae75776d29f443bbdecb7ec005b813859374952fbb66917a2eecbeb3",
+            "size": 1835284
+          },
+          "app/gear_sonic/data/assets/robot_description/omnihand/meshes/left_wrist_roll_clipped_link.STL": {
+            "mode": 420,
+            "sha256": "d12f150ff9dcdaebd7328f6f49d713b3aced169f0aaa507ae7c3cab18a456663",
+            "size": 861034
+          },
+          "app/gear_sonic/data/assets/robot_description/omnihand/meshes/r_palm.STL": {
+            "mode": 420,
+            "sha256": "9788724443a62bc22552f4b8e9a5636a603973b6e880befba2063310a7d0c518",
+            "size": 1502984
+          },
+          "app/gear_sonic/data/assets/robot_description/omnihand/meshes/r_thumb_roll.STL": {
+            "mode": 420,
+            "sha256": "61426e6098eed1af49301fe8ed2f8af3847bdb3c09087731337d487af6bd12f1",
+            "size": 1849884
+          },
+          "app/gear_sonic/data/assets/robot_description/omnihand/meshes/right_wrist_roll_clipped_link.STL": {
+            "mode": 420,
+            "sha256": "b960972818a6a1ee5f15ee1e258c30562ecd732a8bea71e004d2be01096b269c",
+            "size": 851584
+          },
+          "app/gear_sonic/data/assets/robot_description/omnihand/meshes/thumb_abad.STL": {
+            "mode": 420,
+            "sha256": "61ec8a85dea39d81a11d8df2de7dccd4b23b4fd9e012d8ba4446aab7d92d1909",
+            "size": 334784
+          },
+          "app/gear_sonic/data/assets/robot_description/omnihand/meshes/thumb_dip.STL": {
+            "mode": 420,
+            "sha256": "c449c5cad11c8521431781ffe073f3280960935018400ec565b44842aad91dfe",
+            "size": 293784
+          },
+          "app/gear_sonic/data/assets/robot_description/omnihand/meshes/thumb_mcp.STL": {
+            "mode": 420,
+            "sha256": "e4d0325b1244ab4b7bcf1b0101fae6267a2932d96a88f36cc32e0621d3428d60",
+            "size": 454184
+          },
+          "app/gear_sonic/data/assets/robot_description/omnihand/meshes/thumb_pip.STL": {
+            "mode": 420,
+            "sha256": "f5e35eb9b346ab5ed09f25c8144de53e7ef775abadf152468bc13bf4f311c4bd",
+            "size": 249284
+          },
+          "app/gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/head_pitch_link.STL": {
+            "mode": 420,
+            "sha256": "765cd7690f861bba7bae520e7ba7be04234bc9ef423fa6679ef9fbf17de646ca",
+            "size": 3466234
+          },
+          "app/gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/head_yaw_link.STL": {
+            "mode": 420,
+            "sha256": "65fa0bb64c61e57de2f263f800500870094fec58b715f92eb89fa35c77acb578",
+            "size": 481484
+          },
+          "app/gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/imu_in_head_link.STL": {
+            "mode": 420,
+            "sha256": "6fe3dd993bec739596e58dcf2570a2c69c271692b13562491bfe412670d33f36",
+            "size": 2454684
+          },
+          "app/gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/imu_in_pelvis_link.STL": {
+            "mode": 420,
+            "sha256": "026069215f433d76235234a6d5b408db90f29570048c280d3ba5c144905ca947",
+            "size": 2454684
+          },
+          "app/gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/imu_in_torso_link.STL": {
+            "mode": 420,
+            "sha256": "58ca0996b0334f692c5357db55c66ace3cc7f315d1519867cccaf8e21efeaa0f",
+            "size": 2454684
+          },
+          "app/gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/left_ankle_pitch_link.STL": {
+            "mode": 420,
+            "sha256": "74b49844186ddf6480a6688e1b8e86ec403c5ab954ca364516c4ebb10ea62e29",
+            "size": 965884
+          },
+          "app/gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/left_ankle_roll_link.STL": {
+            "mode": 420,
+            "sha256": "47a3b755fc7c3bd4c61f7b26fd75bff2046601d64491709f6f5f62334ee310f8",
+            "size": 3574584
+          },
+          "app/gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/left_elbow_link.STL": {
+            "mode": 420,
+            "sha256": "e82bfa1184c8b769895cdd433b48a5df0e064ffce62646fee3e6f66e4cb50dd5",
+            "size": 1367484
+          },
+          "app/gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/left_hip_pitch_link.STL": {
+            "mode": 420,
+            "sha256": "579f9223f575779b697379655052ce6c9864fe976b11652844fd4a6d31be370b",
+            "size": 2171684
+          },
+          "app/gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/left_hip_roll_link.STL": {
+            "mode": 420,
+            "sha256": "02ae153f4e2e1bac9916a332b1188efe42f8aabf67de923902469422978d097c",
+            "size": 4169384
+          },
+          "app/gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/left_hip_yaw_link.STL": {
+            "mode": 420,
+            "sha256": "0734abbe510959d2dfa0616d0fa8f7d713cc572204bdf9413cddde8445b43a4f",
+            "size": 4306384
+          },
+          "app/gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/left_knee_link.STL": {
+            "mode": 420,
+            "sha256": "3bbe9bfcb7a26948748f5875f6aa79b6984f12f20eb1f76b8129de7d0ed52fc2",
+            "size": 4795984
+          },
+          "app/gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/left_shoulder_pitch_link.STL": {
+            "mode": 420,
+            "sha256": "491259031bc2894f7bc2eeea47dcff57158ddba28261ca2ec28eede34f83042f",
+            "size": 900484
+          },
+          "app/gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/left_shoulder_roll_link.STL": {
+            "mode": 420,
+            "sha256": "656348cd02ae0dafd683aabe443c23a7a5af807c28518519150fca3959380c26",
+            "size": 2411584
+          },
+          "app/gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/left_shoulder_yaw_link.STL": {
+            "mode": 420,
+            "sha256": "980ce837e785a49df41cb470351ae6124329b309fb0f05da03b992f443687fef",
+            "size": 1891984
+          },
+          "app/gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/left_wrist_fist_link.STL": {
+            "mode": 420,
+            "sha256": "e0f74bf9a1a47949926454464772fff8ac38c995e432458ce6e9d8d8834df7ce",
+            "size": 4398484
+          },
+          "app/gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/left_wrist_hand_link.STL": {
+            "mode": 420,
+            "sha256": "8ed92feadf3d48fb39aa8bb3c057a9c2dc1cc648f45029f7ef75ed814faa0cd1",
+            "size": 3052184
+          },
+          "app/gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/left_wrist_pitch_link.STL": {
+            "mode": 420,
+            "sha256": "732f2881aa05e9cef01e451193d7094ccf74cf730ec18864711b8bf8c77e8a43",
+            "size": 2256634
+          },
+          "app/gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/left_wrist_roll_link.STL": {
+            "mode": 420,
+            "sha256": "dcf18915b8874853de1086b90ffa2680582e22f84ec25820bef48d8d25290678",
+            "size": 1910184
+          },
+          "app/gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/left_wrist_yaw_link.STL": {
+            "mode": 420,
+            "sha256": "1fb206c94806f813fe26dcef7238dc458d049cd86767d11f52542ea11e09844e",
+            "size": 1840184
+          },
+          "app/gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/lidar_link.STL": {
+            "mode": 420,
+            "sha256": "39a9ad6ae4a78cbe3ea39fb74576074d57305f8ababb1197cd18c18e23c5b296",
+            "size": 84
+          },
+          "app/gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/pelvis.STL": {
+            "mode": 420,
+            "sha256": "a068b0024f2e2db4f743369184d868db5273ce37c26bdc8f44344dabb36a3595",
+            "size": 2889984
+          },
+          "app/gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/rgb_head_center_link.STL": {
+            "mode": 420,
+            "sha256": "592597458fd03133b683e13878924fa91ff8a1e84d9cc94fc38c67b34199211e",
+            "size": 1146834
+          },
+          "app/gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/rgb_head_rear_link.STL": {
+            "mode": 420,
+            "sha256": "fe6f31ce89484648c8ac4c8358eeabe417aba45891841db762055e06f72cdd83",
+            "size": 673434
+          },
+          "app/gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/rgbd_head_front_link.STL": {
+            "mode": 420,
+            "sha256": "91dd61db6d4db074502e9c50d9cd1b23f33fdbd9786a08e18328ec3ffca7fa78",
+            "size": 24084
+          },
+          "app/gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/right_ankle_pitch_link.STL": {
+            "mode": 420,
+            "sha256": "6a31d4adb16a1fb7e4bb2de1f8ffa962e9d8cc74337ff8a56f8c7fd97d8c9e37",
+            "size": 965884
+          },
+          "app/gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/right_ankle_roll_link.STL": {
+            "mode": 420,
+            "sha256": "8f5d26addecdbd6fff8bef111a9f50d1c220421096a97e9f217fa7d00c8582e3",
+            "size": 3574584
+          },
+          "app/gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/right_elbow_link.STL": {
+            "mode": 420,
+            "sha256": "07f9fac6dcd14bd349e803a266153639543d0f68c5a6d6652d5b0c093de57ac8",
+            "size": 1403184
+          },
+          "app/gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/right_hip_pitch_link.STL": {
+            "mode": 420,
+            "sha256": "5d9a7be650e73899e312c7b3e34bf65c6064bfc94e85422eb3e513c011970379",
+            "size": 2164084
+          },
+          "app/gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/right_hip_roll_link.STL": {
+            "mode": 420,
+            "sha256": "f34d70535a16aa02280dde697fdff4ad9901a57e9a1ff21f47ffb374e319b3e4",
+            "size": 4187784
+          },
+          "app/gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/right_hip_yaw_link.STL": {
+            "mode": 420,
+            "sha256": "9cde24c04b2262b77efb52a887d2991234bbef12b704026ed46b6c661b0ee0fe",
+            "size": 4296684
+          },
+          "app/gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/right_knee_link.STL": {
+            "mode": 420,
+            "sha256": "d9839e23940315f91d41f8b91e28dc979901678560ea178d153867d7dac0680e",
+            "size": 4786984
+          },
+          "app/gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/right_shoulder_pitch_link.STL": {
+            "mode": 420,
+            "sha256": "0931e176158a408171d13def0b3779f366fcf658ab9066fb6cc65061aa8bfa47",
+            "size": 904084
+          },
+          "app/gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/right_shoulder_roll_link.STL": {
+            "mode": 420,
+            "sha256": "948f9625cc09aded578f2f29a33d4e1fedbe8db2f7cd89e5c9d45c1028a8ad18",
+            "size": 2433284
+          },
+          "app/gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/right_shoulder_yaw_link.STL": {
+            "mode": 420,
+            "sha256": "e144ca3d076753122b0b27dc2d81d06fdb28294fd898f7b82fd71552bb9988f3",
+            "size": 1411684
+          },
+          "app/gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/right_wrist_fist_link.STL": {
+            "mode": 420,
+            "sha256": "55e9d81fe0fe48701eb91de4ac4e5295f67e4423f0bfe613224717cb08dd77d7",
+            "size": 4399684
+          },
+          "app/gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/right_wrist_hand_link.STL": {
+            "mode": 420,
+            "sha256": "0b053e6b4185fac00803f7176d396b5acc0010863e8a71e5e05f97aaa1feb589",
+            "size": 2933384
+          },
+          "app/gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/right_wrist_pitch_link.STL": {
+            "mode": 420,
+            "sha256": "35ec085c532cbb5e8e761625bb3efb9b121089c16fe2519933038925984ad24a",
+            "size": 2255084
+          },
+          "app/gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/right_wrist_roll_link.STL": {
+            "mode": 420,
+            "sha256": "86ff42a11fd2bb4c00f8bd652ee030042cd1ed3e35651c5e9d91dec44f2f83e6",
+            "size": 1800784
+          },
+          "app/gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/right_wrist_yaw_link.STL": {
+            "mode": 420,
+            "sha256": "3be4f79da120a73d8ecc9d1cd6d41d667024a9f8a1664765ecc424a01bcd1a01",
+            "size": 1848084
+          },
+          "app/gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/stereo_head_front_link.STL": {
+            "mode": 420,
+            "sha256": "9a6a9374416161bef4064ae891e06e7d2cef540ef328faf6de3db90d1ffbe2ad",
+            "size": 1742584
+          },
+          "app/gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/torso_link.STL": {
+            "mode": 420,
+            "sha256": "121e0976e6cca39850fd5eb17e1107d576105c116b5dbaaefe085cff547b76af",
+            "size": 8431384
+          },
+          "app/gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/torso_plus_link.STL": {
+            "mode": 420,
+            "sha256": "af1c9f2e57bb9f3e54e895ff309d8990ed54c0a6a77c5617d319304267cec0d0",
+            "size": 8530384
+          },
+          "app/gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/waist_pitch_link.STL": {
+            "mode": 420,
+            "sha256": "81b36f476a27cd6bc5aa83870ad126183292ce40e73de9fd3c556b609f5a5a2e",
+            "size": 963484
+          },
+          "app/gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/waist_yaw_link.STL": {
+            "mode": 420,
+            "sha256": "cb7c9813f358fb563b812c386cad49db12c36b569b671976a84fb6f556e594f2",
+            "size": 1395484
+          },
+          "app/gear_sonic/data/audio/cue_already_recording.wav": {
+            "mode": 420,
+            "sha256": "03d3586997082eb094dd5188fce593995a61a22d8a0504075d685ab2b03f0dae",
+            "size": 66756
+          },
+          "app/gear_sonic/data/audio/cue_b_needs_trigger.wav": {
+            "mode": 420,
+            "sha256": "5319ded056ec319cb7bcf7dfa69eb7c6f7ab693d16f4aa4b2c216d18fdaf89a3",
+            "size": 85810
+          },
+          "app/gear_sonic/data/audio/cue_captured.wav": {
+            "mode": 420,
+            "sha256": "0ea5596325cb1ce99d6b13a38f4a5206b193960fb66ee4a9c96e3cd6fd9c01fb",
+            "size": 44532
+          },
+          "app/gear_sonic/data/audio/cue_deadman_on.wav": {
+            "mode": 420,
+            "sha256": "e6defe290feade4c36face2399fa4bdb1797c4d0e65d657e5db13a4a1d0ee76b",
+            "size": 51940
+          },
+          "app/gear_sonic/data/audio/cue_estop_activating.wav": {
+            "mode": 420,
+            "sha256": "66da38c553fae1b65465d70e3d74027d8fc9543085706a8298539d13f51a2798",
+            "size": 103800
+          },
+          "app/gear_sonic/data/audio/cue_estop_damping.wav": {
+            "mode": 420,
+            "sha256": "1ff6990bfffbf0088592d27533b2d6125b0b5d1ee7d11c72bb2e490f4d191d97",
+            "size": 150372
+          },
+          "app/gear_sonic/data/audio/cue_micro_step.wav": {
+            "mode": 420,
+            "sha256": "97587f45a38f847adf6c686b7fac0b5c33a1f8047718bafd6de730377c8488ab",
+            "size": 56172
+          },
+          "app/gear_sonic/data/audio/cue_mode_arm_manipulation.wav": {
+            "mode": 420,
+            "sha256": "e24437d15764b356e143dc51238eec5e88dc7d0c6946bbedecb301ef99304f87",
+            "size": 74166
+          },
+          "app/gear_sonic/data/audio/cue_mode_locomotion.wav": {
+            "mode": 420,
+            "sha256": "b04a7af60dc99bf2da2764315d215b5f98f64a7b556363f4f3a3ebdf0792cdd7",
+            "size": 59350
+          },
+          "app/gear_sonic/data/audio/cue_mode_off.wav": {
+            "mode": 420,
+            "sha256": "7463de0bd8ee1f9638df139c56569a98cb93f5f9125b44f80df151bcead939d1",
+            "size": 37122
+          },
+          "app/gear_sonic/data/audio/cue_mode_whole_body.wav": {
+            "mode": 420,
+            "sha256": "a918745145e9b0918b70dac6134f22a14abf9c89df781c366cc1c1c1f71d98b0",
+            "size": 74166
+          },
+          "app/gear_sonic/data/audio/cue_not_recording.wav": {
+            "mode": 420,
+            "sha256": "0bbd17d7d52f6ce778a583e5346895af7cfeb4006e0072e8b3a030aad3d97851",
+            "size": 57232
+          },
+          "app/gear_sonic/data/audio/cue_record_save.wav": {
+            "mode": 420,
+            "sha256": "bc4ab1a6d4d7620673ec1af7e9f66d2608c3b405b396efe07874ada8722463ab",
+            "size": 41356
+          },
+          "app/gear_sonic/data/audio/cue_record_started.wav": {
+            "mode": 420,
+            "sha256": "b763d9b54392c73d9a0ceca2ebf6a026dcb6ad91eacedb56f65e0b9afa4aec95",
+            "size": 67816
+          },
+          "app/gear_sonic/data/audio/cue_record_stopped.wav": {
+            "mode": 420,
+            "sha256": "e526d93c1a93c3f69c1faa4f64d6c8369072dc54791139371dba3bc52d1c3158",
+            "size": 100626
+          },
+          "app/gear_sonic/data/audio/cue_replay_done.wav": {
+            "mode": 420,
+            "sha256": "8b53167b6efb2d286d307dca2a5f1453ca200c419768a7a361543ad4ce88b7d1",
+            "size": 64642
+          },
+          "app/gear_sonic/data/audio/cue_replay_started.wav": {
+            "mode": 420,
+            "sha256": "0a601131ce87776b5289720acd242327d4c711ea0c5b8f741f2413be874661d2",
+            "size": 62524
+          },
+          "app/gear_sonic/data/audio/teleop_disengaged.wav": {
+            "mode": 420,
+            "sha256": "3dd5d893a8d4ea3dee8673b764ad7c719c17699c068dbfd37df9a824e7a08047",
+            "size": 74812
+          },
+          "app/gear_sonic/data/audio/teleop_engaged.wav": {
+            "mode": 420,
+            "sha256": "52a1ab0817b6088eeaa84dcc44c3e67384fb75e01f3319b14927789de2ee8d99",
+            "size": 64696
+          }
+        },
+        "schema_version": 1,
+        "symlinks": {},
+        "version": "1.0.2"
+      },
+      "path": "assets/sonic-x2-operator-resources-1.0.2.tar.xz"
+    },
+    "common-resources": {
+      "archive_name": "sonic-x2-common-resources-1.0.2.tar.xz",
+      "archive_sha256": "fdb56e85429e8e982846820fe1329649babd999bb87458ee0e8a926566fc74ee",
+      "archive_size": 8432,
+      "kind": "archive",
+      "transport": "bundled",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "model": false,
+      "manifest": {
+        "architecture": "app",
+        "files": {
+          "app/data/idle_stand.x2m2": {
+            "mode": 420,
+            "sha256": "dff63c5262ccc78d9f5aa773d69c8f2834cc6dcf607abf91b839258034e39070",
+            "size": 21020
+          },
+          "app/gear_sonic/data/human/human_joints_info.pkl": {
+            "mode": 420,
+            "sha256": "4de0bae69caf31e8829a2d3e8adecd887f29115af60a0b8d59237dfbfea1c975",
+            "size": 4302
+          },
+          "app/planner_stack/models/kplanner_idle_anchor_g1teleop_v3_roll0.pkl": {
+            "mode": 420,
+            "sha256": "9a78cec8101496c634f0e0d798a64253adc6bb0eac3c68ae708eb73cadbc0fe6",
+            "size": 583
+          },
+          "app/planner_stack/models/x2_planner_primitives.pkl": {
+            "mode": 420,
+            "sha256": "2b96f880b8e73ccea4e835331af6f383abb922b689d0ef252b09db2bb2fb2c57",
+            "size": 211692
+          }
+        },
+        "schema_version": 1,
+        "symlinks": {},
+        "version": "1.0.2"
+      }
+    },
+    "sonic-model": {
+      "archive_name": "sonic-x2-sonic-model-1.0.2.onnx",
+      "archive_sha256": "572d9fe6dc115246a008356f6fa0b0c9df8f3bd4dfd98d0a5277e44d2528de98",
+      "archive_size": 77064707,
+      "kind": "file",
+      "transport": "https",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "model": true,
+      "url": "https://github.com/meetsitaram/GR00T-WholeBodyControl-X2/raw/29066c7ca41126ad5299f0515fbb01d9f982bb65/gear_sonic_deploy/models/x2_sonic_v16ft8_45000_dual.onnx",
+      "manifest": {
+        "architecture": "app",
+        "files": {
+          "app/policies/x2_sonic_v16ft8_45000_dual.onnx": {
+            "mode": 420,
+            "sha256": "572d9fe6dc115246a008356f6fa0b0c9df8f3bd4dfd98d0a5277e44d2528de98",
+            "size": 77064707
+          }
+        },
+        "schema_version": 1,
+        "symlinks": {},
+        "version": "1.0.2"
+      }
+    },
+    "planner-model": {
+      "kind": "file",
+      "transport": "https",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "model": true,
+      "url": "https://huggingface.co/tinkerbuggy/sonic-x2/resolve/f576dd02ba447385c2455079a1c88f9d4b050e0d/kplanner_onnx/x2_kplanner_template.onnx",
+      "archive_name": "x2-kplanner-template-e0c95242b806.onnx",
+      "archive_sha256": "e0c95242b806ddcdb28f5b285f80a59ca1c76b5c914023542d967c24129bf960",
+      "archive_size": 735669323,
+      "manifest": {
+        "architecture": "app",
+        "files": {
+          "app/planner_stack/models/planner_onnx/x2_planner_template.onnx": {
+            "mode": 420,
+            "sha256": "e0c95242b806ddcdb28f5b285f80a59ca1c76b5c914023542d967c24129bf960",
+            "size": 735669323
+          }
+        },
+        "schema_version": 1,
+        "symlinks": {},
+        "version": "1.0.2"
+      }
+    }
+  }
+}

@@ -1,0 +1,1564 @@
+{
+  "schema": 1,
+  "distribution": "external; entries without a verified download source require local files",
+  "bundled_resources": {
+    "archive_name": "sonic-x2-locomotion-resources-1.0.2.tar.xz",
+    "archive_size": 33876792,
+    "archive_sha256": "6743d3fe7ebc1b77b3c2ecda0c2393c774dfb58ca989b4f4a4d36a75434bed2c",
+    "paths": [
+      "config/zero_speed_reference.npz",
+      "config/zombie_zero_source_frame.npz",
+      "gear_sonic/data/assets/robot_description/mjcf/x2_ultra.xml",
+      "x2_urdf/X2_URDF-v1.3.0/meshes/head_pitch_link.STL",
+      "x2_urdf/X2_URDF-v1.3.0/meshes/head_yaw_link.STL",
+      "x2_urdf/X2_URDF-v1.3.0/meshes/imu_in_head_link.STL",
+      "x2_urdf/X2_URDF-v1.3.0/meshes/imu_in_pelvis_link.STL",
+      "x2_urdf/X2_URDF-v1.3.0/meshes/imu_in_torso_link.STL",
+      "x2_urdf/X2_URDF-v1.3.0/meshes/left_ankle_pitch_link.STL",
+      "x2_urdf/X2_URDF-v1.3.0/meshes/left_ankle_roll_link.STL",
+      "x2_urdf/X2_URDF-v1.3.0/meshes/left_elbow_link.STL",
+      "x2_urdf/X2_URDF-v1.3.0/meshes/left_hip_pitch_link.STL",
+      "x2_urdf/X2_URDF-v1.3.0/meshes/left_hip_roll_link.STL",
+      "x2_urdf/X2_URDF-v1.3.0/meshes/left_hip_yaw_link.STL",
+      "x2_urdf/X2_URDF-v1.3.0/meshes/left_knee_link.STL",
+      "x2_urdf/X2_URDF-v1.3.0/meshes/left_shoulder_pitch_link.STL",
+      "x2_urdf/X2_URDF-v1.3.0/meshes/left_shoulder_roll_link.STL",
+      "x2_urdf/X2_URDF-v1.3.0/meshes/left_shoulder_yaw_link.STL",
+      "x2_urdf/X2_URDF-v1.3.0/meshes/left_wrist_fist_link.STL",
+      "x2_urdf/X2_URDF-v1.3.0/meshes/left_wrist_hand_link.STL",
+      "x2_urdf/X2_URDF-v1.3.0/meshes/left_wrist_pitch_link.STL",
+      "x2_urdf/X2_URDF-v1.3.0/meshes/left_wrist_roll_link.STL",
+      "x2_urdf/X2_URDF-v1.3.0/meshes/left_wrist_yaw_link.STL",
+      "x2_urdf/X2_URDF-v1.3.0/meshes/lidar_link.STL",
+      "x2_urdf/X2_URDF-v1.3.0/meshes/pelvis.STL",
+      "x2_urdf/X2_URDF-v1.3.0/meshes/rgb_head_center_link.STL",
+      "x2_urdf/X2_URDF-v1.3.0/meshes/rgb_head_rear_link.STL",
+      "x2_urdf/X2_URDF-v1.3.0/meshes/rgbd_head_front_link.STL",
+      "x2_urdf/X2_URDF-v1.3.0/meshes/right_ankle_pitch_link.STL",
+      "x2_urdf/X2_URDF-v1.3.0/meshes/right_ankle_roll_link.STL",
+      "x2_urdf/X2_URDF-v1.3.0/meshes/right_elbow_link.STL",
+      "x2_urdf/X2_URDF-v1.3.0/meshes/right_hip_pitch_link.STL",
+      "x2_urdf/X2_URDF-v1.3.0/meshes/right_hip_roll_link.STL",
+      "x2_urdf/X2_URDF-v1.3.0/meshes/right_hip_yaw_link.STL",
+      "x2_urdf/X2_URDF-v1.3.0/meshes/right_knee_link.STL",
+      "x2_urdf/X2_URDF-v1.3.0/meshes/right_shoulder_pitch_link.STL",
+      "x2_urdf/X2_URDF-v1.3.0/meshes/right_shoulder_roll_link.STL",
+      "x2_urdf/X2_URDF-v1.3.0/meshes/right_shoulder_yaw_link.STL",
+      "x2_urdf/X2_URDF-v1.3.0/meshes/right_wrist_fist_link.STL",
+      "x2_urdf/X2_URDF-v1.3.0/meshes/right_wrist_hand_link.STL",
+      "x2_urdf/X2_URDF-v1.3.0/meshes/right_wrist_pitch_link.STL",
+      "x2_urdf/X2_URDF-v1.3.0/meshes/right_wrist_roll_link.STL",
+      "x2_urdf/X2_URDF-v1.3.0/meshes/right_wrist_yaw_link.STL",
+      "x2_urdf/X2_URDF-v1.3.0/meshes/stereo_head_front_link.STL",
+      "x2_urdf/X2_URDF-v1.3.0/meshes/torso_link.STL",
+      "x2_urdf/X2_URDF-v1.3.0/meshes/torso_plus_link.STL",
+      "x2_urdf/X2_URDF-v1.3.0/meshes/waist_pitch_link.STL",
+      "x2_urdf/X2_URDF-v1.3.0/meshes/waist_yaw_link.STL",
+      "x2_urdf/X2_URDF-v1.3.0/package.xml",
+      "x2_urdf/X2_URDF-v1.3.0/scene.xml",
+      "x2_urdf/X2_URDF-v1.3.0/visual/x2_31dof.png",
+      "x2_urdf/X2_URDF-v1.3.0/visual/x2_31dof_hand.png",
+      "x2_urdf/X2_URDF-v1.3.0/visual/x2_31dof_omnihand.png",
+      "x2_urdf/X2_URDF-v1.3.0/visual/x2_31dof_omnipicker.png",
+      "x2_urdf/X2_URDF-v1.3.0/visual/x2_fist.png",
+      "x2_urdf/X2_URDF-v1.3.0/visual/x2_hand.png",
+      "x2_urdf/X2_URDF-v1.3.0/visual/x2_ultra.png",
+      "x2_urdf/X2_URDF-v1.3.0/x2_fist.urdf",
+      "x2_urdf/X2_URDF-v1.3.0/x2_fist.xml",
+      "x2_urdf/X2_URDF-v1.3.0/x2_hand.urdf",
+      "x2_urdf/X2_URDF-v1.3.0/x2_hand.xml",
+      "x2_urdf/X2_URDF-v1.3.0/x2_ultra.urdf",
+      "x2_urdf/X2_URDF-v1.3.0/x2_ultra.xml",
+      "x2_urdf/X2_URDF-v1.3.0/x2_ultra_simple_collision.urdf"
+    ]
+  },
+  "download_prefixes": {
+    "assets/unitree_g1/xmls/assets/": "https://raw.githubusercontent.com/unitreerobotics/unitree_ros/42af0795621533717003885bdcbe1c88266a1ce4/robots/g1_description/meshes/"
+  },
+  "download_urls": {
+    "assets/unitree_g1/xmls/g1.xml": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/98a70c569c4c1b6da467a20012f766ee1f8dc521/unitree_g1/g1.xml",
+    "policies/x2_sonic_v16ft8_45000_g1.onnx": "https://media.githubusercontent.com/media/meetsitaram/GR00T-WholeBodyControl-X2/29066c7ca41126ad5299f0515fbb01d9f982bb65/gear_sonic_deploy/models/x2_sonic_v16ft8_45000_g1.onnx",
+    "third_party/gear_sonic_planner/planner_sonic.onnx": "https://huggingface.co/nvidia/GEAR-SONIC/resolve/6733128a3d8a523b1418b06bca3cdf61c8b0987f/planner_sonic.onnx"
+  },
+  "upstream_models": [
+    "https://huggingface.co/nvidia/GEAR-SONIC",
+    "https://huggingface.co/tinkerbuggy/sonic-x2"
+  ],
+  "exact_revision": "download URLs are pinned where verified; every file must match its locked size and SHA-256",
+  "license_status": "model and geometry redistribution review pending",
+  "files": [
+    {
+      "path": "config/zero_speed_reference.npz",
+      "bytes": 4044,
+      "sha256": "aa66219d178ed85edfcf7c9dc53d60098f64364a37599b7a6f0cc9fedbeee783",
+      "profiles": ["cpu", "cuda"],
+      "kind": "reference"
+    },
+    {
+      "path": "config/zombie_zero_source_frame.npz",
+      "bytes": 897,
+      "sha256": "de16b8cb8c0dfebe8fc438e0f7e1396051ad9dbd07662a5e3f478fcd6cdce0e4",
+      "profiles": ["cpu", "cuda"],
+      "kind": "reference"
+    },
+    {
+      "path": "assets/unitree_g1/xmls/assets/head_link.STL",
+      "bytes": 932784,
+      "sha256": "005fb67fbd3eff94aa8bf4a6e83238174e9f91b6721f7111594322f223724411",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "assets/unitree_g1/xmls/assets/left_ankle_pitch_link.STL",
+      "bytes": 71184,
+      "sha256": "d49e3abc6f5b12e532062cd575b87b5ef40cd2a3fc18f54a1ca5bba4f773d51d",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "assets/unitree_g1/xmls/assets/left_ankle_roll_link.STL",
+      "bytes": 653384,
+      "sha256": "c4092af943141d4d9f74232f3cfa345afc6565f46a077793b8ae0e68b39dc33f",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "assets/unitree_g1/xmls/assets/left_elbow_link.STL",
+      "bytes": 88784,
+      "sha256": "fa752198accd104d5c4c3a01382e45165b944fbbc5acce085059223324e5bed3",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "assets/unitree_g1/xmls/assets/left_hip_pitch_link.STL",
+      "bytes": 181684,
+      "sha256": "4725168105ee768ee31638ef22b53f6be2d7641bfd7cfefe803488d884776fa4",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "assets/unitree_g1/xmls/assets/left_hip_roll_link.STL",
+      "bytes": 192184,
+      "sha256": "91f25922ee8a7c3152790051bebad17b4d9cd243569c38fe340285ff93a97acf",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "assets/unitree_g1/xmls/assets/left_hip_yaw_link.STL",
+      "bytes": 296284,
+      "sha256": "a16d88aa6ddac8083aa7ad55ed317bea44b1fa003d314fba88965b7ed0f3b55b",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "assets/unitree_g1/xmls/assets/left_knee_link.STL",
+      "bytes": 854884,
+      "sha256": "8d92b9e3d3a636761150bb8025e32514c4602b91c7028d523ee42b3e632de477",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "assets/unitree_g1/xmls/assets/left_rubber_hand.STL",
+      "bytes": 2287484,
+      "sha256": "cff2221a690fa69303f61fce68f2d155c1517b52efb6ca9262dd56e0bc6e70fe",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "assets/unitree_g1/xmls/assets/left_shoulder_pitch_link.STL",
+      "bytes": 176784,
+      "sha256": "f0d1cfd02fcf0d42f95e678eeca33da3afbcc366ffba5c052847773ec4f31d52",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "assets/unitree_g1/xmls/assets/left_shoulder_roll_link.STL",
+      "bytes": 400284,
+      "sha256": "fb9df21687773522598dc384f1a2945c7519f11cbc8bd372a49170316d6eee88",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "assets/unitree_g1/xmls/assets/left_shoulder_yaw_link.STL",
+      "bytes": 249184,
+      "sha256": "1aa97e9748e924336567992181f78c7cd0652fd52a4afcca3df6b2ef6f9e712e",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "assets/unitree_g1/xmls/assets/left_wrist_pitch_link.STL",
+      "bytes": 85984,
+      "sha256": "b251d8e05047f695d0f536cd78c11973cfa4e78d08cfe82759336cc3471de3a9",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "assets/unitree_g1/xmls/assets/left_wrist_roll_link.STL",
+      "bytes": 356184,
+      "sha256": "edc387c9a0ba8c2237e9b296d32531426fabeb6f53e58df45c76106bca74148c",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "assets/unitree_g1/xmls/assets/left_wrist_yaw_link.STL",
+      "bytes": 318684,
+      "sha256": "83f8fb3a726bf9613d65dd14f0f447cb918c3c95b3938042a0c9c09749267d3b",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "assets/unitree_g1/xmls/assets/logo_link.STL",
+      "bytes": 243384,
+      "sha256": "8571a0a19bc4916fa55f91449f51d5fdefd751000054865a842449429d5f155b",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "assets/unitree_g1/xmls/assets/pelvis.STL",
+      "bytes": 1060884,
+      "sha256": "5ba6bbc888e630550140d3c26763f10206da8c8bd30ed886b8ede41c61f57a31",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "assets/unitree_g1/xmls/assets/pelvis_contour_link.STL",
+      "bytes": 1805184,
+      "sha256": "5cc5c2c7a312329e3feeb2b03d3fc09fc29705bd01864f6767e51be959662420",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "assets/unitree_g1/xmls/assets/right_ankle_pitch_link.STL",
+      "bytes": 71184,
+      "sha256": "15be426539ec1be70246d4d82a168806db64a41301af8b35c197a33348c787a9",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "assets/unitree_g1/xmls/assets/right_ankle_roll_link.STL",
+      "bytes": 653784,
+      "sha256": "4b66222ea56653e627711b56d0a8949b4920da5df091da0ceb343f54e884e3a5",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "assets/unitree_g1/xmls/assets/right_elbow_link.STL",
+      "bytes": 88784,
+      "sha256": "1be925d7aa268bb8fddf5362b9173066890c7d32092c05638608126e59d1e2ab",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "assets/unitree_g1/xmls/assets/right_hip_pitch_link.STL",
+      "bytes": 181284,
+      "sha256": "e4f3c99d7f4a7d34eadbef9461fc66e3486cb5442db1ec50c86317d459f1a9c6",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "assets/unitree_g1/xmls/assets/right_hip_roll_link.STL",
+      "bytes": 192684,
+      "sha256": "4c254ef66a356f492947f360dd931965477b631e3fcc841f91ccc46d945d54f6",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "assets/unitree_g1/xmls/assets/right_hip_yaw_link.STL",
+      "bytes": 296284,
+      "sha256": "e479c2936ca2057e9eb2f7dff6c189b7419d7b8484dea0b298cbb36a2a6aa668",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "assets/unitree_g1/xmls/assets/right_knee_link.STL",
+      "bytes": 852284,
+      "sha256": "63c4008449c9bbe701a6e2b557b7a252e90cf3a5abcf54cee46862b9a69f8ec8",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "assets/unitree_g1/xmls/assets/right_rubber_hand.STL",
+      "bytes": 2192684,
+      "sha256": "99533b778bca6246144fa511bb9d4e555e075c641f2a0251e04372869cd99d67",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "assets/unitree_g1/xmls/assets/right_shoulder_pitch_link.STL",
+      "bytes": 176784,
+      "sha256": "24cdb387e0128dfe602770a81c56cdce3a0181d34d039a11d1aaf8819b7b8c02",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "assets/unitree_g1/xmls/assets/right_shoulder_roll_link.STL",
+      "bytes": 401884,
+      "sha256": "962b97c48f9ce9e8399f45dd9522e0865d19aa9fd299406b2d475a8fc4a53e81",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "assets/unitree_g1/xmls/assets/right_shoulder_yaw_link.STL",
+      "bytes": 249984,
+      "sha256": "a0b76489271da0c72461a344c9ffb0f0c6e64f019ea5014c1624886c442a2fe5",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "assets/unitree_g1/xmls/assets/right_wrist_pitch_link.STL",
+      "bytes": 79584,
+      "sha256": "d22f8f3b3127f15a63e5be1ee273cd5075786c3142f1c3d9f76cbf43d2a26477",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "assets/unitree_g1/xmls/assets/right_wrist_roll_link.STL",
+      "bytes": 356084,
+      "sha256": "a7ee9212ff5b94d6cb7f52bb1bbf3f352194d5b598acff74f4c77d340c5b344f",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "assets/unitree_g1/xmls/assets/right_wrist_yaw_link.STL",
+      "bytes": 341484,
+      "sha256": "bc9dece2d12509707e0057ba2e48df8f3d56db0c79410212963a25e8a50f61a6",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "assets/unitree_g1/xmls/assets/torso_link_rev_1_0.STL",
+      "bytes": 2570584,
+      "sha256": "11ddb46f2098efbbd8816b1d65893632d8e78be936376c7cdcd6771899ccc723",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "assets/unitree_g1/xmls/assets/waist_roll_link_rev_1_0.STL",
+      "bytes": 85884,
+      "sha256": "b67c347a05abc3e8ddae600d98a082bee273bb39f8e651647708b0a7140a8a97",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "assets/unitree_g1/xmls/assets/waist_yaw_link_rev_1_0.STL",
+      "bytes": 619984,
+      "sha256": "ec6db442b11f25eed898b5add07940c85d804f300de24dcbd264ccd8be7d554c",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "assets/unitree_g1/xmls/g1.xml",
+      "bytes": 23057,
+      "sha256": "106adfe8ad759da081d4eaef3a34fc28d6c4c99f3c7f4a385decbac402a51489",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "gear_sonic/data/assets/robot_description/mjcf/x2_ultra.xml",
+      "bytes": 43240,
+      "sha256": "31d954e36439f4a60a8bcd34690d9eb438b0a464e8113614a158fe46b9852187",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/head_pitch_link.STL",
+      "bytes": 3466234,
+      "sha256": "765cd7690f861bba7bae520e7ba7be04234bc9ef423fa6679ef9fbf17de646ca",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/head_yaw_link.STL",
+      "bytes": 481484,
+      "sha256": "65fa0bb64c61e57de2f263f800500870094fec58b715f92eb89fa35c77acb578",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/imu_in_head_link.STL",
+      "bytes": 2454684,
+      "sha256": "6fe3dd993bec739596e58dcf2570a2c69c271692b13562491bfe412670d33f36",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/imu_in_pelvis_link.STL",
+      "bytes": 2454684,
+      "sha256": "026069215f433d76235234a6d5b408db90f29570048c280d3ba5c144905ca947",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/imu_in_torso_link.STL",
+      "bytes": 2454684,
+      "sha256": "58ca0996b0334f692c5357db55c66ace3cc7f315d1519867cccaf8e21efeaa0f",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/left_ankle_pitch_link.STL",
+      "bytes": 965884,
+      "sha256": "74b49844186ddf6480a6688e1b8e86ec403c5ab954ca364516c4ebb10ea62e29",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/left_ankle_roll_link.STL",
+      "bytes": 3574584,
+      "sha256": "47a3b755fc7c3bd4c61f7b26fd75bff2046601d64491709f6f5f62334ee310f8",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/left_elbow_link.STL",
+      "bytes": 1367484,
+      "sha256": "e82bfa1184c8b769895cdd433b48a5df0e064ffce62646fee3e6f66e4cb50dd5",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/left_hip_pitch_link.STL",
+      "bytes": 2171684,
+      "sha256": "579f9223f575779b697379655052ce6c9864fe976b11652844fd4a6d31be370b",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/left_hip_roll_link.STL",
+      "bytes": 4169384,
+      "sha256": "02ae153f4e2e1bac9916a332b1188efe42f8aabf67de923902469422978d097c",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/left_hip_yaw_link.STL",
+      "bytes": 4306384,
+      "sha256": "0734abbe510959d2dfa0616d0fa8f7d713cc572204bdf9413cddde8445b43a4f",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/left_knee_link.STL",
+      "bytes": 4795984,
+      "sha256": "3bbe9bfcb7a26948748f5875f6aa79b6984f12f20eb1f76b8129de7d0ed52fc2",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/left_shoulder_pitch_link.STL",
+      "bytes": 900484,
+      "sha256": "491259031bc2894f7bc2eeea47dcff57158ddba28261ca2ec28eede34f83042f",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/left_shoulder_roll_link.STL",
+      "bytes": 2411584,
+      "sha256": "656348cd02ae0dafd683aabe443c23a7a5af807c28518519150fca3959380c26",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/left_shoulder_yaw_link.STL",
+      "bytes": 1891984,
+      "sha256": "980ce837e785a49df41cb470351ae6124329b309fb0f05da03b992f443687fef",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/left_wrist_fist_link.STL",
+      "bytes": 4398484,
+      "sha256": "e0f74bf9a1a47949926454464772fff8ac38c995e432458ce6e9d8d8834df7ce",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/left_wrist_hand_link.STL",
+      "bytes": 3052184,
+      "sha256": "8ed92feadf3d48fb39aa8bb3c057a9c2dc1cc648f45029f7ef75ed814faa0cd1",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/left_wrist_pitch_link.STL",
+      "bytes": 2256634,
+      "sha256": "732f2881aa05e9cef01e451193d7094ccf74cf730ec18864711b8bf8c77e8a43",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/left_wrist_roll_link.STL",
+      "bytes": 1910184,
+      "sha256": "dcf18915b8874853de1086b90ffa2680582e22f84ec25820bef48d8d25290678",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/left_wrist_yaw_link.STL",
+      "bytes": 1840184,
+      "sha256": "1fb206c94806f813fe26dcef7238dc458d049cd86767d11f52542ea11e09844e",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/lidar_link.STL",
+      "bytes": 84,
+      "sha256": "39a9ad6ae4a78cbe3ea39fb74576074d57305f8ababb1197cd18c18e23c5b296",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/pelvis.STL",
+      "bytes": 2889984,
+      "sha256": "a068b0024f2e2db4f743369184d868db5273ce37c26bdc8f44344dabb36a3595",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/rgb_head_center_link.STL",
+      "bytes": 1146834,
+      "sha256": "592597458fd03133b683e13878924fa91ff8a1e84d9cc94fc38c67b34199211e",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/rgb_head_rear_link.STL",
+      "bytes": 673434,
+      "sha256": "fe6f31ce89484648c8ac4c8358eeabe417aba45891841db762055e06f72cdd83",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/rgbd_head_front_link.STL",
+      "bytes": 24084,
+      "sha256": "91dd61db6d4db074502e9c50d9cd1b23f33fdbd9786a08e18328ec3ffca7fa78",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/right_ankle_pitch_link.STL",
+      "bytes": 965884,
+      "sha256": "6a31d4adb16a1fb7e4bb2de1f8ffa962e9d8cc74337ff8a56f8c7fd97d8c9e37",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/right_ankle_roll_link.STL",
+      "bytes": 3574584,
+      "sha256": "8f5d26addecdbd6fff8bef111a9f50d1c220421096a97e9f217fa7d00c8582e3",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/right_elbow_link.STL",
+      "bytes": 1403184,
+      "sha256": "07f9fac6dcd14bd349e803a266153639543d0f68c5a6d6652d5b0c093de57ac8",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/right_hip_pitch_link.STL",
+      "bytes": 2164084,
+      "sha256": "5d9a7be650e73899e312c7b3e34bf65c6064bfc94e85422eb3e513c011970379",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/right_hip_roll_link.STL",
+      "bytes": 4187784,
+      "sha256": "f34d70535a16aa02280dde697fdff4ad9901a57e9a1ff21f47ffb374e319b3e4",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/right_hip_yaw_link.STL",
+      "bytes": 4296684,
+      "sha256": "9cde24c04b2262b77efb52a887d2991234bbef12b704026ed46b6c661b0ee0fe",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/right_knee_link.STL",
+      "bytes": 4786984,
+      "sha256": "d9839e23940315f91d41f8b91e28dc979901678560ea178d153867d7dac0680e",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/right_shoulder_pitch_link.STL",
+      "bytes": 904084,
+      "sha256": "0931e176158a408171d13def0b3779f366fcf658ab9066fb6cc65061aa8bfa47",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/right_shoulder_roll_link.STL",
+      "bytes": 2433284,
+      "sha256": "948f9625cc09aded578f2f29a33d4e1fedbe8db2f7cd89e5c9d45c1028a8ad18",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/right_shoulder_yaw_link.STL",
+      "bytes": 1411684,
+      "sha256": "e144ca3d076753122b0b27dc2d81d06fdb28294fd898f7b82fd71552bb9988f3",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/right_wrist_fist_link.STL",
+      "bytes": 4399684,
+      "sha256": "55e9d81fe0fe48701eb91de4ac4e5295f67e4423f0bfe613224717cb08dd77d7",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/right_wrist_hand_link.STL",
+      "bytes": 2933384,
+      "sha256": "0b053e6b4185fac00803f7176d396b5acc0010863e8a71e5e05f97aaa1feb589",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/right_wrist_pitch_link.STL",
+      "bytes": 2255084,
+      "sha256": "35ec085c532cbb5e8e761625bb3efb9b121089c16fe2519933038925984ad24a",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/right_wrist_roll_link.STL",
+      "bytes": 1800784,
+      "sha256": "86ff42a11fd2bb4c00f8bd652ee030042cd1ed3e35651c5e9d91dec44f2f83e6",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/right_wrist_yaw_link.STL",
+      "bytes": 1848084,
+      "sha256": "3be4f79da120a73d8ecc9d1cd6d41d667024a9f8a1664765ecc424a01bcd1a01",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/stereo_head_front_link.STL",
+      "bytes": 1742584,
+      "sha256": "9a6a9374416161bef4064ae891e06e7d2cef540ef328faf6de3db90d1ffbe2ad",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/torso_link.STL",
+      "bytes": 8431384,
+      "sha256": "121e0976e6cca39850fd5eb17e1107d576105c116b5dbaaefe085cff547b76af",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/torso_plus_link.STL",
+      "bytes": 8530384,
+      "sha256": "af1c9f2e57bb9f3e54e895ff309d8990ed54c0a6a77c5617d319304267cec0d0",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/waist_pitch_link.STL",
+      "bytes": 963484,
+      "sha256": "81b36f476a27cd6bc5aa83870ad126183292ce40e73de9fd3c556b609f5a5a2e",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "gear_sonic/data/assets/robot_description/urdf/x2_ultra/meshes/waist_yaw_link.STL",
+      "bytes": 1395484,
+      "sha256": "cb7c9813f358fb563b812c386cad49db12c36b569b671976a84fb6f556e594f2",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "policies/x2_sonic_v16ft8_45000_g1.onnx",
+      "bytes": 58505998,
+      "sha256": "069c2e67cbca3d428719706362a884c760459e122cd78a350d0a20581fab8934",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "model"
+    },
+    {
+      "path": "policies/x2_sonic_v16ft8_45000_g1_cuda.onnx",
+      "bytes": 58499159,
+      "sha256": "1a438ec696e47350fcca53582b4dc8212ca50be6b665ed8b6ae8a82ee4528fee",
+      "profiles": [
+        "cuda"
+      ],
+      "kind": "model"
+    },
+    {
+      "path": "third_party/gear_sonic_planner/planner_sonic.onnx",
+      "bytes": 773952989,
+      "sha256": "39b553e197f62f077975ba38512bc04781a3fc37c2af7c6756e04629f760edea",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "model"
+    },
+    {
+      "path": "x2_urdf/X2_URDF-v1.3.0/meshes/head_pitch_link.STL",
+      "bytes": 3466234,
+      "sha256": "765cd7690f861bba7bae520e7ba7be04234bc9ef423fa6679ef9fbf17de646ca",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "x2_urdf/X2_URDF-v1.3.0/meshes/head_yaw_link.STL",
+      "bytes": 481484,
+      "sha256": "65fa0bb64c61e57de2f263f800500870094fec58b715f92eb89fa35c77acb578",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "x2_urdf/X2_URDF-v1.3.0/meshes/imu_in_head_link.STL",
+      "bytes": 2454684,
+      "sha256": "6fe3dd993bec739596e58dcf2570a2c69c271692b13562491bfe412670d33f36",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "x2_urdf/X2_URDF-v1.3.0/meshes/imu_in_pelvis_link.STL",
+      "bytes": 2454684,
+      "sha256": "026069215f433d76235234a6d5b408db90f29570048c280d3ba5c144905ca947",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "x2_urdf/X2_URDF-v1.3.0/meshes/imu_in_torso_link.STL",
+      "bytes": 2454684,
+      "sha256": "58ca0996b0334f692c5357db55c66ace3cc7f315d1519867cccaf8e21efeaa0f",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "x2_urdf/X2_URDF-v1.3.0/meshes/left_ankle_pitch_link.STL",
+      "bytes": 965884,
+      "sha256": "74b49844186ddf6480a6688e1b8e86ec403c5ab954ca364516c4ebb10ea62e29",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "x2_urdf/X2_URDF-v1.3.0/meshes/left_ankle_roll_link.STL",
+      "bytes": 3574584,
+      "sha256": "47a3b755fc7c3bd4c61f7b26fd75bff2046601d64491709f6f5f62334ee310f8",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "x2_urdf/X2_URDF-v1.3.0/meshes/left_elbow_link.STL",
+      "bytes": 1367484,
+      "sha256": "e82bfa1184c8b769895cdd433b48a5df0e064ffce62646fee3e6f66e4cb50dd5",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "x2_urdf/X2_URDF-v1.3.0/meshes/left_hip_pitch_link.STL",
+      "bytes": 2171684,
+      "sha256": "579f9223f575779b697379655052ce6c9864fe976b11652844fd4a6d31be370b",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "x2_urdf/X2_URDF-v1.3.0/meshes/left_hip_roll_link.STL",
+      "bytes": 4169384,
+      "sha256": "02ae153f4e2e1bac9916a332b1188efe42f8aabf67de923902469422978d097c",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "x2_urdf/X2_URDF-v1.3.0/meshes/left_hip_yaw_link.STL",
+      "bytes": 4306384,
+      "sha256": "0734abbe510959d2dfa0616d0fa8f7d713cc572204bdf9413cddde8445b43a4f",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "x2_urdf/X2_URDF-v1.3.0/meshes/left_knee_link.STL",
+      "bytes": 4795984,
+      "sha256": "3bbe9bfcb7a26948748f5875f6aa79b6984f12f20eb1f76b8129de7d0ed52fc2",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "x2_urdf/X2_URDF-v1.3.0/meshes/left_shoulder_pitch_link.STL",
+      "bytes": 900484,
+      "sha256": "491259031bc2894f7bc2eeea47dcff57158ddba28261ca2ec28eede34f83042f",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "x2_urdf/X2_URDF-v1.3.0/meshes/left_shoulder_roll_link.STL",
+      "bytes": 2411584,
+      "sha256": "656348cd02ae0dafd683aabe443c23a7a5af807c28518519150fca3959380c26",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "x2_urdf/X2_URDF-v1.3.0/meshes/left_shoulder_yaw_link.STL",
+      "bytes": 1891984,
+      "sha256": "980ce837e785a49df41cb470351ae6124329b309fb0f05da03b992f443687fef",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "x2_urdf/X2_URDF-v1.3.0/meshes/left_wrist_fist_link.STL",
+      "bytes": 4398484,
+      "sha256": "e0f74bf9a1a47949926454464772fff8ac38c995e432458ce6e9d8d8834df7ce",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "x2_urdf/X2_URDF-v1.3.0/meshes/left_wrist_hand_link.STL",
+      "bytes": 3052184,
+      "sha256": "8ed92feadf3d48fb39aa8bb3c057a9c2dc1cc648f45029f7ef75ed814faa0cd1",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "x2_urdf/X2_URDF-v1.3.0/meshes/left_wrist_pitch_link.STL",
+      "bytes": 2256634,
+      "sha256": "732f2881aa05e9cef01e451193d7094ccf74cf730ec18864711b8bf8c77e8a43",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "x2_urdf/X2_URDF-v1.3.0/meshes/left_wrist_roll_link.STL",
+      "bytes": 1910184,
+      "sha256": "dcf18915b8874853de1086b90ffa2680582e22f84ec25820bef48d8d25290678",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "x2_urdf/X2_URDF-v1.3.0/meshes/left_wrist_yaw_link.STL",
+      "bytes": 1840184,
+      "sha256": "1fb206c94806f813fe26dcef7238dc458d049cd86767d11f52542ea11e09844e",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "x2_urdf/X2_URDF-v1.3.0/meshes/lidar_link.STL",
+      "bytes": 84,
+      "sha256": "39a9ad6ae4a78cbe3ea39fb74576074d57305f8ababb1197cd18c18e23c5b296",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "x2_urdf/X2_URDF-v1.3.0/meshes/pelvis.STL",
+      "bytes": 2889984,
+      "sha256": "a068b0024f2e2db4f743369184d868db5273ce37c26bdc8f44344dabb36a3595",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "x2_urdf/X2_URDF-v1.3.0/meshes/rgb_head_center_link.STL",
+      "bytes": 1146834,
+      "sha256": "592597458fd03133b683e13878924fa91ff8a1e84d9cc94fc38c67b34199211e",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "x2_urdf/X2_URDF-v1.3.0/meshes/rgb_head_rear_link.STL",
+      "bytes": 673434,
+      "sha256": "fe6f31ce89484648c8ac4c8358eeabe417aba45891841db762055e06f72cdd83",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "x2_urdf/X2_URDF-v1.3.0/meshes/rgbd_head_front_link.STL",
+      "bytes": 24084,
+      "sha256": "91dd61db6d4db074502e9c50d9cd1b23f33fdbd9786a08e18328ec3ffca7fa78",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "x2_urdf/X2_URDF-v1.3.0/meshes/right_ankle_pitch_link.STL",
+      "bytes": 965884,
+      "sha256": "6a31d4adb16a1fb7e4bb2de1f8ffa962e9d8cc74337ff8a56f8c7fd97d8c9e37",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "x2_urdf/X2_URDF-v1.3.0/meshes/right_ankle_roll_link.STL",
+      "bytes": 3574584,
+      "sha256": "8f5d26addecdbd6fff8bef111a9f50d1c220421096a97e9f217fa7d00c8582e3",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "x2_urdf/X2_URDF-v1.3.0/meshes/right_elbow_link.STL",
+      "bytes": 1403184,
+      "sha256": "07f9fac6dcd14bd349e803a266153639543d0f68c5a6d6652d5b0c093de57ac8",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "x2_urdf/X2_URDF-v1.3.0/meshes/right_hip_pitch_link.STL",
+      "bytes": 2164084,
+      "sha256": "5d9a7be650e73899e312c7b3e34bf65c6064bfc94e85422eb3e513c011970379",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "x2_urdf/X2_URDF-v1.3.0/meshes/right_hip_roll_link.STL",
+      "bytes": 4187784,
+      "sha256": "f34d70535a16aa02280dde697fdff4ad9901a57e9a1ff21f47ffb374e319b3e4",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "x2_urdf/X2_URDF-v1.3.0/meshes/right_hip_yaw_link.STL",
+      "bytes": 4296684,
+      "sha256": "9cde24c04b2262b77efb52a887d2991234bbef12b704026ed46b6c661b0ee0fe",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "x2_urdf/X2_URDF-v1.3.0/meshes/right_knee_link.STL",
+      "bytes": 4786984,
+      "sha256": "d9839e23940315f91d41f8b91e28dc979901678560ea178d153867d7dac0680e",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "x2_urdf/X2_URDF-v1.3.0/meshes/right_shoulder_pitch_link.STL",
+      "bytes": 904084,
+      "sha256": "0931e176158a408171d13def0b3779f366fcf658ab9066fb6cc65061aa8bfa47",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "x2_urdf/X2_URDF-v1.3.0/meshes/right_shoulder_roll_link.STL",
+      "bytes": 2433284,
+      "sha256": "948f9625cc09aded578f2f29a33d4e1fedbe8db2f7cd89e5c9d45c1028a8ad18",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "x2_urdf/X2_URDF-v1.3.0/meshes/right_shoulder_yaw_link.STL",
+      "bytes": 1411684,
+      "sha256": "e144ca3d076753122b0b27dc2d81d06fdb28294fd898f7b82fd71552bb9988f3",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "x2_urdf/X2_URDF-v1.3.0/meshes/right_wrist_fist_link.STL",
+      "bytes": 4399684,
+      "sha256": "55e9d81fe0fe48701eb91de4ac4e5295f67e4423f0bfe613224717cb08dd77d7",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "x2_urdf/X2_URDF-v1.3.0/meshes/right_wrist_hand_link.STL",
+      "bytes": 2933384,
+      "sha256": "0b053e6b4185fac00803f7176d396b5acc0010863e8a71e5e05f97aaa1feb589",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "x2_urdf/X2_URDF-v1.3.0/meshes/right_wrist_pitch_link.STL",
+      "bytes": 2255084,
+      "sha256": "35ec085c532cbb5e8e761625bb3efb9b121089c16fe2519933038925984ad24a",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "x2_urdf/X2_URDF-v1.3.0/meshes/right_wrist_roll_link.STL",
+      "bytes": 1800784,
+      "sha256": "86ff42a11fd2bb4c00f8bd652ee030042cd1ed3e35651c5e9d91dec44f2f83e6",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "x2_urdf/X2_URDF-v1.3.0/meshes/right_wrist_yaw_link.STL",
+      "bytes": 1848084,
+      "sha256": "3be4f79da120a73d8ecc9d1cd6d41d667024a9f8a1664765ecc424a01bcd1a01",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "x2_urdf/X2_URDF-v1.3.0/meshes/stereo_head_front_link.STL",
+      "bytes": 1742584,
+      "sha256": "9a6a9374416161bef4064ae891e06e7d2cef540ef328faf6de3db90d1ffbe2ad",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "x2_urdf/X2_URDF-v1.3.0/meshes/torso_link.STL",
+      "bytes": 8431384,
+      "sha256": "121e0976e6cca39850fd5eb17e1107d576105c116b5dbaaefe085cff547b76af",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "x2_urdf/X2_URDF-v1.3.0/meshes/torso_plus_link.STL",
+      "bytes": 8530384,
+      "sha256": "af1c9f2e57bb9f3e54e895ff309d8990ed54c0a6a77c5617d319304267cec0d0",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "x2_urdf/X2_URDF-v1.3.0/meshes/waist_pitch_link.STL",
+      "bytes": 963484,
+      "sha256": "81b36f476a27cd6bc5aa83870ad126183292ce40e73de9fd3c556b609f5a5a2e",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "x2_urdf/X2_URDF-v1.3.0/meshes/waist_yaw_link.STL",
+      "bytes": 1395484,
+      "sha256": "cb7c9813f358fb563b812c386cad49db12c36b569b671976a84fb6f556e594f2",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "x2_urdf/X2_URDF-v1.3.0/package.xml",
+      "bytes": 565,
+      "sha256": "8dd44904ee4f50969ffcff1277c38cb29a3a1a1a07f208ae9ef2c443c53f8e17",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "x2_urdf/X2_URDF-v1.3.0/scene.xml",
+      "bytes": 804,
+      "sha256": "7e067253f0e4b0e023614d63a6f15b9c7b9108d7a4bf63bb9cee5cf2b5f24439",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "x2_urdf/X2_URDF-v1.3.0/visual/x2_31dof.png",
+      "bytes": 100799,
+      "sha256": "7b845e59b636d9e3e38ad9674145f51ed50f94d7d6aa254b774f2c7d4c12315f",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "x2_urdf/X2_URDF-v1.3.0/visual/x2_31dof_hand.png",
+      "bytes": 407411,
+      "sha256": "edc931eb619d45b196c338e16778bc17e5c89554bd269401f78997099eb2356a",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "x2_urdf/X2_URDF-v1.3.0/visual/x2_31dof_omnihand.png",
+      "bytes": 140106,
+      "sha256": "81921d85a2cf02d8ce1843bb307278032dacc8e02d7a24f88103419ff729b7c4",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "x2_urdf/X2_URDF-v1.3.0/visual/x2_31dof_omnipicker.png",
+      "bytes": 97355,
+      "sha256": "8e54d05df71b466d920846426c178396394fcba91e98325d0f8cacd8e77d8fc5",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "x2_urdf/X2_URDF-v1.3.0/visual/x2_fist.png",
+      "bytes": 102546,
+      "sha256": "688e58d92a6cf19746e63aa0f2d903aef9b283181280f3ba673484e9f6a80a59",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "x2_urdf/X2_URDF-v1.3.0/visual/x2_hand.png",
+      "bytes": 89909,
+      "sha256": "d9aa75cb61597d944ffabe2c5273baea702cdbcb2283380caf95c995b2f5fed8",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "x2_urdf/X2_URDF-v1.3.0/visual/x2_ultra.png",
+      "bytes": 94251,
+      "sha256": "cd880b68de14437a4412662d63d79a310d4f20851639253df0f1f915b0bf056c",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "x2_urdf/X2_URDF-v1.3.0/x2_fist.urdf",
+      "bytes": 34106,
+      "sha256": "50bd65dc9840d5b5953f48e8f8c51876f7e847984b9a0fd4a238b2600e1cb27e",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "x2_urdf/X2_URDF-v1.3.0/x2_fist.xml",
+      "bytes": 34359,
+      "sha256": "86aa01a651c719bed3d28518b8a6ab87cd6ed9678c1b03e756feafdaff61b4f9",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "x2_urdf/X2_URDF-v1.3.0/x2_hand.urdf",
+      "bytes": 33760,
+      "sha256": "9cfd62c2fc82e3dc80295121bde509c1fe23497537fa880254867ff1e346b3ce",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "x2_urdf/X2_URDF-v1.3.0/x2_hand.xml",
+      "bytes": 34361,
+      "sha256": "f46831e04beedc04bb4377b2775e11b9887a684b2e4fd2de762f12b604fc986b",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "x2_urdf/X2_URDF-v1.3.0/x2_ultra.urdf",
+      "bytes": 36171,
+      "sha256": "f84fcd22187d7f3d9730f36b06b39e49fb6a59cd8b1d26bcb5a817dfd300b40a",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "x2_urdf/X2_URDF-v1.3.0/x2_ultra.xml",
+      "bytes": 39300,
+      "sha256": "4cbeae56a09ead4a0753ef912092f0c96bd7c79c7b0d7089d360eeace8a84033",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    },
+    {
+      "path": "x2_urdf/X2_URDF-v1.3.0/x2_ultra_simple_collision.urdf",
+      "bytes": 38797,
+      "sha256": "6babef562775510894e7fd52e87c8162278283bec66f31a98d173d997c779b84",
+      "profiles": [
+        "cpu",
+        "cuda"
+      ],
+      "kind": "geometry"
+    }
+  ]
+}
