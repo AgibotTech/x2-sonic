@@ -1,62 +1,43 @@
-# SONIC Teleoperation for AgiBot X2 T2D5
+# SONIC Motion Control for AgiBot X2 T2D5
 
 [简体中文](README-cn.md)
 
-SONIC supports the AgiBot X2 T2D5 (X2 T2.5). Use a Pico headset, controllers, and body trackers to try local MuJoCo simulation or teleoperate the physical robot after setup.
-
 ## Contents
 
-1. [What it does](#1-what-it-does)
-2. [Supported platforms](#2-supported-platforms)
-3. [Upstream projects and adaptations](#3-upstream-projects-and-adaptations)
+1. [Upstream projects and adaptations](#1-upstream-projects-and-adaptations)
+2. [What it does](#2-what-it-does)
+3. [Supported platforms](#3-supported-platforms)
 4. [Documentation](#4-documentation)
 5. [Licenses](#5-licenses)
 
-## 1. What it does
+## 1. Upstream projects and adaptations
 
-- **Local simulation.** The operator PC receives Pico data and runs MuJoCo without a robot connection.
-- **Real-robot teleoperation.** In whole-body teleoperation, Pico sends SMPL body data through XRoboToolkit for the SONIC 45K-dual Tracker to follow directly. In Pico Locomotion mode, KPlanner uses `x2_planner_template.onnx` to generate X2 motion references for the same Tracker. On the real robot, the Tracker runs on PC2. PC1 runs the vendor motion controller and hardware interface (MC/HAL).
+Built on NVIDIA SONIC, this project draws on the open-source community project SONIC X2 and reuses its models to achieve stable **locomotion** and **whole-body teleoperation** on the AgiBot X2 T2D5. Both tasks can run on the physical robot through AimDK or in local MuJoCo simulation through a ROS 2 bridge.
 
-[![SONIC teleoperation demo for AgiBot X2](docs/assets/demo-cover.png)](docs/assets/demo.mp4)
+- **Locomotion** supports Pico joystick and keyboard control. With Pico, SONIC X2’s KPlanner generates X2 motion references for the SONIC 45K-dual Tracker from the same project. With keyboard control, we retarget the output of NVIDIA GEAR-SONIC’s original G1 Planner to reference poses that match the X2 robot model and its 31-joint policy order. The same X2 Tracker follows both sets of references, providing stable locomotion on the physical robot with either input.
+- **Whole-body teleoperation** builds on the GR00T-X2 deployment pipeline. Pico sends SMPL body data through XRoboToolkit to the same SONIC 45K-dual Tracker used for locomotion. The Tracker follows the body data directly, providing stable, responsive whole-body motion tracking on the physical robot.
 
-Click the cover image to play the demo video.
+### Key contributions
 
-### VR hardware and software
+1. **G1 Planner motion retargeting and zero-shot style transfer** We retarget the output of the original G1 Planner from NVIDIA’s official GEAR-SONIC project in real time to reference poses that match the X2 robot model and its 31-DOF joint order. The X2 Tracker follows those references. By optimizing the retargeting architecture and scheduling, we reduce the latency from Planner output to Tracker input and enable zero-shot transfer of multiple G1 motion styles to X2. This pipeline provides a basis for exposing additional motion-style interfaces in future releases.
+2. **Stable reproduction of locomotion and teleoperation on hardware** We ported the SONIC 45K-dual Tracker trained for X2 by the community project `meetsitaram/sonic-x2` to our hardware deployment stack and stably reproduced the `sonic-x2` Locomotion task and the `GR00T-x2` whole-body teleoperation task on the robot. On the robot, the Planner runs inference on the GPU, while critical tasks are scheduled on separate CPU cores to reduce resource contention. Planner and Tracker inference latencies consistently stay below their respective control-cycle budgets, leaving time to receive robot state, pass motion references, and send joint commands. AimDK carries robot state feedback and joint commands, and MuJoCo provides a simulation path for validation.
+3. **Joint gain tuning on hardware** Starting from the original Kp and Kd gains provided by `meetsitaram/sonic-x2`, we fine-tune the joint controller for our X2 hardware to improve motion tracking and stability on the physical robot.
 
-- **Hardware:** Pico 4 is recommended; Pico 4 Ultra is also supported. Use the matching controllers and PICO Motion Trackers. The headset and controllers alone do not provide **Full body** tracking.
-- **Headset software:** Download and install `XRoboToolkit-PICO-1.1.1.apk` from the [XRoboToolkit Unity Client v1.1.1 release](https://github.com/XR-Robotics/XRoboToolkit-Unity-Client/releases/tag/v1.1.1). If the standard APK is incompatible, use `XRoboToolkit-PICO-1.1.1-SDK29.apk`. The `.unitypackage` is not needed.
-- **Operator PC software:** `./app/gear_sonic/install.sh` installs XRoboToolkit PC Service; no separate installation is needed. Connect the headset and the operator PC to the same LAN, then enter the operator PC's IP address (not the robot PC2 address) in **PC Service** on the headset.
-
-See [Connect and calibrate Pico](docs/en/getting-started.md#41-connect-and-calibrate-pico) for installation, connection, and full-body calibration. Keyboard locomotion does not require VR hardware.
-
-## 2. Supported platforms
-
-| Environment | Requirements |
-| --- | --- |
-| Operator PC | Ubuntu 22.04 x86_64, Python 3.10, and ROS 2 Humble. The simulation window needs a graphical desktop. |
-| Robot PC2 | ARM64 Jetson with JetPack 6.2 / L4T R36.4.3. Build inside Podman using the robot's existing ROS 2 Humble installation. |
-
-Build and runtime verification for the source deployment workflow is still pending on both platforms.
-
-## 3. Upstream projects and adaptations
-
-This module adapts NVIDIA GEAR-SONIC (`GR00T-WholeBodyControl`) to the AgiBot X2 T2D5. The changes centre on
-the robot description and joint order, the X2 planner and deploy stack, AimDK communication, and MuJoCo
-simulation playback. License texts and per-component notes are in the [third-party notices](THIRD_PARTY_NOTICES.md).
+License texts and per-component notes are in the [third-party notices](THIRD_PARTY_NOTICES.md).
 
 | Upstream project | License | Where it is used | How we use it |
 | --- | --- | --- | --- |
-| [GEAR-SONIC / GR00T-WholeBodyControl](https://github.com/NVlabs/GR00T-WholeBodyControl) | Apache-2.0 | `app/gear_sonic/` (reference stack for teleoperation and locomotion tasks), `app/gear_sonic_deploy/` (C++ deploy stack) | Reuses upstream teleoperation and deployment code, adapting the 31 policy joints, `isaaclab_to_mujoco` mapping, robot configuration, and AimDK proprioceptive inputs for X2. |
+| [SONIC X2](https://github.com/meetsitaram/GR00T-WholeBodyControl-X2/tree/29066c7ca41126ad5299f0515fbb01d9f982bb65) | NVIDIA Open Model License | SONIC 45K-dual Tracker | Reuses the upstream 45K-dual Tracker trained for X2 to follow X2 motion references for locomotion or Pico SMPL body data for whole-body teleoperation. Hardware gain tuning starts from the upstream Kp and Kd values. |
+| [GEAR-SONIC / GR00T-WholeBodyControl](https://github.com/NVlabs/GR00T-WholeBodyControl) | Apache-2.0 | `app/gear_sonic/` (reference stack for teleoperation and locomotion tasks), `app/gear_sonic_deploy/` (C++ deploy stack) | Reuses the official deployment code and original G1 Planner. For keyboard locomotion, G1 output is retargeted to the X2 model and 31-joint policy order for the shared X2 Tracker, enabling zero-shot transfer of multiple G1 motion styles. |
 | [SONIC paper and project page](https://nvlabs.github.io/GEAR-SONIC/) | — | Method reference | Policy structure and observation dimensions follow the method; this repository does not reproduce the training pipeline |
 | [IsaacLab](https://github.com/isaac-sim/IsaacLab) | BSD-3-Clause | `app/gear_sonic/isaac_utils/`, observation layout | Keeps the `CircularBuffer` temporal semantics, rotation utilities, and the "temporal-axis reshape" observation layout |
-| [TinkerBuggy model page](https://huggingface.co/tinkerbuggy/sonic-x2) | All rights reserved | KPlanner ONNX weights (revision pinned in `ASSETS.lock.json`) | Downloaded from the revision pinned in the lockfile, verified with SHA-256, and used without modification. |
-| [SONIC X2](https://github.com/meetsitaram/GR00T-WholeBodyControl-X2/tree/29066c7ca41126ad5299f0515fbb01d9f982bb65) | NVIDIA Open Model License | SONIC 45K-dual Tracker | Uses the Tracker model trained by the SONIC X2 project as-is. |
-| [XRoboToolkit SDK](https://github.com/XR-Robotics/XRoboToolkit-PC-Service) | MIT | `app/gear_sonic/scripts/live_pico_smpl_teleop.py`, `xrobotoolkit-sdk` | Reads Pico body poses and controller input; the headset client is [XRoboToolkit-Unity-Client](https://github.com/XR-Robotics/XRoboToolkit-Unity-Client) |
+| [TinkerBuggy model page](https://huggingface.co/tinkerbuggy/sonic-x2) | All rights reserved | KPlanner ONNX weights (revision pinned in `ASSETS.lock.json`) | Provides the KPlanner ONNX weights for Pico joystick locomotion. KPlanner generates X2 motion references for the 45K-dual Tracker. The weights are downloaded and verified against the lockfile and used as provided. |
+| [XRoboToolkit SDK](https://github.com/XR-Robotics/XRoboToolkit-PC-Service) | MIT | `app/gear_sonic/scripts/live_pico_smpl_teleop.py`, `xrobotoolkit-sdk` | Receives Pico SMPL body data for whole-body teleoperation and controller input for joystick locomotion. The headset uses the [XRoboToolkit Unity Client](https://github.com/XR-Robotics/XRoboToolkit-Unity-Client). |
 | [cnpy](https://github.com/rogersce/cnpy) | MIT | `app/gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/include/cnpy.h` | Vendored verbatim for reading `.npy`/`.npz` observation data |
 | [xml.h](https://github.com/mrvladus/xml.h) | MIT | `app/gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/include/xml.h` | Vendored header-only XML parser |
 | [Kornia](https://github.com/kornia/kornia) | Apache-2.0 | `app/gear_sonic/trl/utils/kornia_transform.py` | Derived rotation and quaternion conversions; the source notes the origin, and the exact upstream revision and copyright notice are still under review |
-| [ONNX Runtime](https://github.com/microsoft/onnxruntime) | MIT | `app/gear_sonic/install.sh`, `tools/install-python.sh`, `assets/pc2/onnxruntime-cpu/` | The operator PC downloads x86_64 C++ 1.23.2 at install time; PC2 uses the bundled aarch64 C++ 1.16.3 and the Python 3.10 wheel 1.23.2 |
-| [MuJoCo](https://github.com/google-deepmind/mujoco) | Apache-2.0 | `app/gear_sonic_deploy/scripts/x2_mujoco_ros_bridge.py`, `app/gear_sonic/scripts/eval_x2_mujoco.py` | Local simulation engine and joint state/command bridge |
+| [ONNX Runtime](https://github.com/microsoft/onnxruntime) | MIT | `app/gear_sonic/install.sh`, `tools/install-python.sh`, `assets/pc2/onnxruntime-cpu/` | Runs Planner and Tracker ONNX inference and supports GPU inference for the Planner on hardware. The operator PC downloads x86_64 C++ 1.23.2 at install time; PC2 uses the bundled aarch64 C++ 1.16.3 and the Python 3.10 wheel 1.23.2. |
+| [MuJoCo](https://github.com/google-deepmind/mujoco) | Apache-2.0 | `app/gear_sonic_deploy/scripts/x2_mujoco_ros_bridge.py`, `app/gear_sonic/scripts/eval_x2_mujoco.py` | Runs local simulation for locomotion and whole-body teleoperation, with ROS 2 bridging joint commands and simulated state. |
 | Omnihand-2025-SDK (internal AgiBot repository, not public) | MulanPSL-2.0 | `app/gear_sonic/data/assets/robot_description/omnihand/` | Uses the upstream URDFs after cleanup; see [that directory's README](app/gear_sonic/data/assets/robot_description/omnihand/README.md) for the cleanup list and pinned commit |
 | [AgiBot X2 official SDK](https://x2-aimdk.agibot.com/) | See the SDK | `runtime/src/aimdk_msgs/` | Message subset trimmed from the AimDK definitions; source commits and hashes are in `runtime/AIMDK_MSGS.lock.json` |
 
@@ -83,6 +64,34 @@ models at their pinned revisions and verify both models against their SHA-256 ch
 
 `app/data/idle_stand.x2m2` and `app/gear_sonic/data/human/human_joints_info.pkl` ship with the release as well
 and are recorded under the `common-resources` entry in `ASSETS.lock.json`.
+
+## 2. What it does
+
+- **Pico teleoperation** XRoboToolkit receives Pico body poses and controller inputs. Operators can switch between whole-body tracking and joystick locomotion.
+- **Keyboard locomotion** Control forward and backward motion, lateral movement, and turning without VR hardware.
+- **Local MuJoCo simulation** Both Pico and keyboard work on the operator PC. The Tracker sends joint commands to MuJoCo and receives simulated state feedback over ROS 2, without a robot connection.
+- **Real-robot deployment** The Tracker runs on PC2 and receives robot state and sends joint commands via AimDK. PC1 runs the vendor motion controller and hardware interface (MC/HAL).
+
+[![SONIC teleoperation demo for AgiBot X2](docs/assets/demo-cover.png)](docs/assets/demo.mp4)
+
+Click the cover image to play the demo video.
+
+### VR hardware and software
+
+- **Hardware:** Pico 4 is recommended; Pico 4 Ultra is also supported. Use the matching controllers and PICO Motion Trackers. The headset and controllers alone do not provide **Full body** tracking.
+- **Headset software:** Download and install `XRoboToolkit-PICO-1.1.1.apk` from the [XRoboToolkit Unity Client v1.1.1 release](https://github.com/XR-Robotics/XRoboToolkit-Unity-Client/releases/tag/v1.1.1). If the standard APK is incompatible, use `XRoboToolkit-PICO-1.1.1-SDK29.apk`. The `.unitypackage` is not needed.
+- **Operator PC software:** `./app/gear_sonic/install.sh` installs XRoboToolkit PC Service; no separate installation is needed. Connect the headset and the operator PC to the same LAN, then enter the operator PC's IP address (not the robot PC2 address) in **PC Service** on the headset.
+
+See [Connect and calibrate Pico](docs/en/getting-started.md#41-connect-and-calibrate-pico) for installation, connection, and full-body calibration.
+
+## 3. Supported platforms
+
+| Environment | Requirements |
+| --- | --- |
+| Operator PC | Ubuntu 22.04 x86_64, Python 3.10, and ROS 2 Humble. The simulation window needs a graphical desktop. |
+| Robot PC2 | ARM64 Jetson with JetPack 6.2 / L4T R36.4.3. Build inside Podman using the robot's existing ROS 2 Humble installation. |
+
+Build and runtime verification for the source deployment workflow is still pending on both platforms.
 
 ## 4. Documentation
 
