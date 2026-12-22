@@ -4,15 +4,16 @@
 
 ## Contents
 
-1. [Upstream projects and adaptations](#1-upstream-projects-and-adaptations)
+1. [Project overview](#1-project-overview)
 2. [What it does](#2-what-it-does)
 3. [Supported platforms](#3-supported-platforms)
 4. [Documentation](#4-documentation)
 5. [Licenses](#5-licenses)
+6. [Upstream dependencies and bundled assets](#6-upstream-dependencies-and-bundled-assets)
 
-## 1. Upstream projects and adaptations
+## 1. Project overview
 
-Built on NVIDIA SONIC, this project draws on the open-source community project SONIC X2 and reuses its models to achieve stable **locomotion** and **whole-body teleoperation** on the AgiBot X2 T2D5. Both tasks can run on the physical robot through AimDK or in local MuJoCo simulation through a ROS 2 bridge.
+Built on [NVIDIA SONIC](https://github.com/NVlabs/GR00T-WholeBodyControl), this project draws on the community project [SONIC X2](https://github.com/meetsitaram/GR00T-WholeBodyControl-X2) and reuses its models to achieve stable **locomotion** and **whole-body teleoperation** on the AgiBot X2 T2D5. Both tasks can run on the physical robot through AimDK or in local MuJoCo simulation through a ROS 2 bridge.
 
 - **Locomotion** supports Pico joystick and keyboard control. With Pico, SONIC X2’s KPlanner generates X2 motion references for the SONIC 45K-dual Tracker from the same project. With keyboard control, we retarget the output of NVIDIA GEAR-SONIC’s original G1 Planner to reference poses that match the X2 robot model and its 31-joint policy order. The same X2 Tracker follows both sets of references, providing stable locomotion on the physical robot with either input.
 - **Whole-body teleoperation** builds on the GR00T-X2 deployment pipeline. Pico sends SMPL body data through XRoboToolkit to the same SONIC 45K-dual Tracker used for locomotion. The Tracker follows the body data directly, providing stable, responsive whole-body motion tracking on the physical robot.
@@ -22,6 +23,51 @@ Built on NVIDIA SONIC, this project draws on the open-source community project S
 1. **G1 Planner motion retargeting and zero-shot style transfer** We retarget the output of the original G1 Planner from NVIDIA’s official GEAR-SONIC project in real time to reference poses that match the X2 robot model and its 31-DOF joint order. The X2 Tracker follows those references. By optimizing the retargeting architecture and scheduling, we reduce the latency from Planner output to Tracker input and enable zero-shot transfer of multiple G1 motion styles to X2. This pipeline provides a basis for exposing additional motion-style interfaces in future releases.
 2. **Stable reproduction of locomotion and teleoperation on hardware** We ported the SONIC 45K-dual Tracker trained for X2 by the community project `meetsitaram/sonic-x2` to our hardware deployment stack and stably reproduced the `sonic-x2` Locomotion task and the `GR00T-x2` whole-body teleoperation task on the robot. On the robot, the Planner runs inference on the GPU, while critical tasks are scheduled on separate CPU cores to reduce resource contention. Planner and Tracker inference latencies consistently stay below their respective control-cycle budgets, leaving time to receive robot state, pass motion references, and send joint commands. AimDK carries robot state feedback and joint commands, and MuJoCo provides a simulation path for validation.
 3. **Joint gain tuning on hardware** Starting from the original Kp and Kd gains provided by `meetsitaram/sonic-x2`, we fine-tune the joint controller for our X2 hardware to improve motion tracking and stability on the physical robot.
+
+## 2. What it does
+
+- **Pico teleoperation** XRoboToolkit receives Pico body poses and controller inputs. Operators can switch between whole-body tracking and joystick locomotion.
+- **Keyboard locomotion** Control forward and backward motion, lateral movement, and turning without VR hardware.
+- **Local MuJoCo simulation** Both Pico and keyboard work on the operator PC. The Tracker sends joint commands to MuJoCo and receives simulated state feedback over ROS 2, without a robot connection.
+- **Real-robot deployment** The Tracker runs on PC2 and receives robot state and sends joint commands via AimDK. PC1 runs the vendor motion controller and hardware interface (MC/HAL).
+
+[![SONIC teleoperation demo for AgiBot X2](docs/assets/demo-cover.png)](docs/assets/demo.mp4)
+
+Click the cover image to play the demo video.
+
+### VR hardware and software
+
+- **Hardware:** Pico 4 is recommended; Pico 4 Ultra is also supported. Use the matching controllers and PICO Motion Trackers. The headset and controllers alone do not provide **Full body** tracking.
+- **Headset software:** Download and install `XRoboToolkit-PICO-1.1.1.apk` from the [XRoboToolkit Unity Client v1.1.1 release](https://github.com/XR-Robotics/XRoboToolkit-Unity-Client/releases/tag/v1.1.1). If the standard APK is incompatible, use `XRoboToolkit-PICO-1.1.1-SDK29.apk`. The `.unitypackage` is not needed.
+- **Operator PC software:** `./app/gear_sonic/install.sh` installs XRoboToolkit PC Service; no separate installation is needed. Connect the headset and the operator PC to the same LAN, then enter the operator PC's IP address (not the robot PC2 address) in **PC Service** on the headset.
+
+See [Connect and calibrate Pico](docs/en/getting-started.md#41-connect-and-calibrate-pico) for installation, connection, and full-body calibration.
+
+## 3. Supported platforms
+
+| Environment | Requirements |
+| --- | --- |
+| Operator PC | Ubuntu 22.04 x86_64, Python 3.10, and ROS 2 Humble. The simulation window needs a graphical desktop. |
+| Robot PC2 | ARM64 Jetson with JetPack 6.2 / L4T R36.4.3. Build inside Podman using the robot's existing ROS 2 Humble installation. |
+
+Build and runtime verification for the source deployment workflow is still pending on both platforms.
+
+## 4. Documentation
+
+- Start with desktop simulation. [Getting started](docs/en/getting-started.md)
+- For hardware setup after simulation, follow the PC2 deployment steps for Pico or keyboard locomotion. [PC2 deployment](docs/en/getting-started.md#5-pc2-deployment-and-preflight)
+- Explore Pico controls and startup options. [Usage examples](docs/en/usage-examples.md)
+- [Interfaces](docs/en/interfaces.md) — Configuration, communication, and message interfaces
+- [Architecture](docs/en/architecture.md) — Component responsibilities and data flow
+- [FAQ](docs/en/faq.md) — Troubleshooting Pico, simulation, and real-robot operation
+
+## 5. Licenses
+
+The Pico project code and documentation use [Mulan PSL v2](LICENSE). See the [third-party notices](THIRD_PARTY_NOTICES.md) for separate terms covering dependencies and models.
+
+## 6. Upstream dependencies and bundled assets
+
+### Upstream projects and dependencies
 
 License texts and per-component notes are in the [third-party notices](THIRD_PARTY_NOTICES.md).
 
@@ -64,44 +110,3 @@ models at their pinned revisions and verify both models against their SHA-256 ch
 
 `app/data/idle_stand.x2m2` and `app/gear_sonic/data/human/human_joints_info.pkl` ship with the release as well
 and are recorded under the `common-resources` entry in `ASSETS.lock.json`.
-
-## 2. What it does
-
-- **Pico teleoperation** XRoboToolkit receives Pico body poses and controller inputs. Operators can switch between whole-body tracking and joystick locomotion.
-- **Keyboard locomotion** Control forward and backward motion, lateral movement, and turning without VR hardware.
-- **Local MuJoCo simulation** Both Pico and keyboard work on the operator PC. The Tracker sends joint commands to MuJoCo and receives simulated state feedback over ROS 2, without a robot connection.
-- **Real-robot deployment** The Tracker runs on PC2 and receives robot state and sends joint commands via AimDK. PC1 runs the vendor motion controller and hardware interface (MC/HAL).
-
-[![SONIC teleoperation demo for AgiBot X2](docs/assets/demo-cover.png)](docs/assets/demo.mp4)
-
-Click the cover image to play the demo video.
-
-### VR hardware and software
-
-- **Hardware:** Pico 4 is recommended; Pico 4 Ultra is also supported. Use the matching controllers and PICO Motion Trackers. The headset and controllers alone do not provide **Full body** tracking.
-- **Headset software:** Download and install `XRoboToolkit-PICO-1.1.1.apk` from the [XRoboToolkit Unity Client v1.1.1 release](https://github.com/XR-Robotics/XRoboToolkit-Unity-Client/releases/tag/v1.1.1). If the standard APK is incompatible, use `XRoboToolkit-PICO-1.1.1-SDK29.apk`. The `.unitypackage` is not needed.
-- **Operator PC software:** `./app/gear_sonic/install.sh` installs XRoboToolkit PC Service; no separate installation is needed. Connect the headset and the operator PC to the same LAN, then enter the operator PC's IP address (not the robot PC2 address) in **PC Service** on the headset.
-
-See [Connect and calibrate Pico](docs/en/getting-started.md#41-connect-and-calibrate-pico) for installation, connection, and full-body calibration.
-
-## 3. Supported platforms
-
-| Environment | Requirements |
-| --- | --- |
-| Operator PC | Ubuntu 22.04 x86_64, Python 3.10, and ROS 2 Humble. The simulation window needs a graphical desktop. |
-| Robot PC2 | ARM64 Jetson with JetPack 6.2 / L4T R36.4.3. Build inside Podman using the robot's existing ROS 2 Humble installation. |
-
-Build and runtime verification for the source deployment workflow is still pending on both platforms.
-
-## 4. Documentation
-
-- Start with desktop simulation. [Getting started](docs/en/getting-started.md)
-- For hardware setup after simulation, follow the PC2 deployment steps for Pico or keyboard locomotion. [PC2 deployment](docs/en/getting-started.md#5-pc2-deployment-and-preflight)
-- Explore Pico controls and startup options. [Usage examples](docs/en/usage-examples.md)
-- [Interfaces](docs/en/interfaces.md) — Configuration, communication, and message interfaces
-- [Architecture](docs/en/architecture.md) — Component responsibilities and data flow
-- [FAQ](docs/en/faq.md) — Troubleshooting Pico, simulation, and real-robot operation
-
-## 5. Licenses
-
-The Pico project code and documentation use [Mulan PSL v2](LICENSE). See the [third-party notices](THIRD_PARTY_NOTICES.md) for separate terms covering dependencies and models.

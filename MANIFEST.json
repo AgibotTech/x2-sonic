@@ -50,7 +50,7 @@
       "executable": false
     },
     "README-cn.md": {
-      "sha256": "70a9fd868ec34e6e31ce397f339435830bf727b8e99e820fb9ca6335e35c3437",
+      "sha256": "6d262aedba674640cd2f722fa77bb4a5437bbddc8f2a381dbd640097efff00fa",
       "roles": [
         "operator",
         "pc2"
@@ -58,7 +58,7 @@
       "executable": false
     },
     "README.md": {
-      "sha256": "a398345242c216f3d84ee6738a241b4b488a7bd4e7d8148326175c488d18d255",
+      "sha256": "4592a4f2e8b0d4abc31b13251b936990b8fa35eaefb2d3a5478c9fc02c4b845e",
       "roles": [
         "operator",
         "pc2"
