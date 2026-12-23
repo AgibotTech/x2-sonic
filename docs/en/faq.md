@@ -13,7 +13,7 @@
 
 If Pico models are missing or fail verification, run `./bin/sonic models` from the SONIC root, check access to the download sources, and rerun preflight. See [installation and build](getting-started.md#2-install-prepare-models-and-build) for the operator PC and [container preflight](getting-started.md#54-prepare-models-build-and-run-preflight-in-the-container) for PC2.
 
-The locomotion candidate uses separate models. Public model sources, the full build, PC2 runtime, and source licensing are still pending verification.
+The locomotion candidate uses separate models. See the [locomotion resource lock](../../app/locomotion/resources.lock.json) for download sources and SHA-256 checksums. The lock does not confirm licensing. Full builds, closed-loop operation, and the license for original locomotion code remain unconfirmed.
 
 ## 2. MuJoCo window and desktop simulation
 
@@ -30,7 +30,7 @@ The Pico launcher prints the `logs/sim_<timestamp>/` path. Pico recordings live 
 
 | Symptom | Action |
 | --- | --- |
-| Pico cannot connect | Check the PC Service address and LAN. Run `ss -ltn '( sport = :63901 or sport = :60061 )'` on the operator PC to check that the service is listening. |
+| Pico cannot connect | Check the PC Service address and LAN. Run `ss -ltn '( sport = :63901 or sport = :60061 )'` on the operator PC to check the headset connection (`63901`) and local SDK gRPC (`60061`) listeners. |
 | The controller is online but `body STALE` appears | Check Full body mode, body trackers, calibration, and Send Data. Restore the data and re-enter whole-body tracking. |
 | B does not switch modes | Enter LOCOMOTION, then hold the right trigger and press B. Wait for the terminal to report the mode change. |
 | Locomotion ROS topics or message types are missing | In the candidate integration, check the ROS domain and SDK environment, load a single `aimdk_msgs` build, and check candidate pose QoS. Full AimDK 1.2 compatibility still needs validation. See [candidate interfaces](interfaces.md#2-locomotion-ros-topics-services-and-messages). |
@@ -40,8 +40,8 @@ The Pico launcher prints the `logs/sim_<timestamp>/` path. Pico recordings live 
 | Symptom | Action |
 | --- | --- |
 | Image or mount mismatch | Check the project mount from `~/sonic-x2`, the host ROS installation, and DDS settings. Follow the [image reuse instructions](getting-started.md#53-reuse-or-build-the-image-on-the-pc2-host). |
-| `CUDA planner requested ... no CUDA EP` | Check the PC2 JetPack/L4T version, ARM64 runtime, and selected backend. Rerun preflight. |
-| SSH does not respond | Check `SOC1_USER` and `SOC1_HOST` in `config/robot.env`, then retry using `ssh -o ConnectTimeout=8 "$SOC1_USER@$SOC1_HOST"`. |
+| `CUDA planner requested ... no CUDA EP` | Check the [PC2 GPU prerequisites](getting-started.md#51-hardware-firmware-and-images), ARM64 runtime, and selected backend. Rerun preflight. |
+| SSH does not respond | Confirm that the PC2 IP you are connecting to matches `SOC1_HOST` in `config/robot.env`. The sync script uses the fixed `agi` account and ignores `SOC1_USER`. |
 | Waiting for MC handoff or shutdown times out | Keep SSH open and check the PC1 address and MC state using [on-site validation and shutdown](getting-started.md#6-pico-teleoperation-on-hardware). For a handoff timeout, collect the logs and contact support. |
 
 On PC2, `logs/<device-name>_<timestamp>/` holds planner and reference-forwarder logs. `app/log/deploy_ritual_<timestamp>/` holds joint control, timing, and robot-state records.

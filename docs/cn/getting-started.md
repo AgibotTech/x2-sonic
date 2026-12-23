@@ -2,9 +2,22 @@
 
 [English](../en/getting-started.md)
 
+第一次使用，按顺序完成 **第 1 节 → 第 2 节（仅 Pico）→ 第 4 节**。成功时，MuJoCo 仿真窗口里的虚拟 X2 会响应 Pico 输入。这个过程不连接机器人，也不用改 `config/robot.env`。
+
+## 目录
+
+1. [选择路线与检查环境](#1-选择路线与检查环境)
+2. [安装、准备模型并编译](#2-安装准备模型并编译)
+3. [键盘步态仿真](#3-键盘步态仿真)
+4. [Pico 遥操作仿真](#4-pico-遥操作仿真)
+5. [PC2 实机部署与预检](#5-pc2-实机部署与预检)
+6. [Pico 遥操作真机](#6-pico-遥操作真机)
+7. [键盘步态真机](#7-键盘步态真机)
+8. [PC2 所需模型](#8-pc2-所需模型)
+
 ## 1. 选择路线与检查环境
 
-先完成[操作电脑统一安装和构建](#2-安装准备模型并编译)，再按下表选一条路线。**仿真只在操作电脑运行，不连机器人；实机才需要配置和部署 PC2。** 建议先完成对应路线的桌面仿真验收，再上实机。
+Pico 桌面仿真需要带图形桌面的 Ubuntu 22.04 x86_64 操作电脑、Python 3.10、ROS 2 Humble，以及能联网下载依赖和模型的环境。安装脚本会安装缺少的 ROS 2 Humble 依赖。首次准备还需本仓库的 `assets/sonic-x2-operator-resources-1.0.2.tar.xz`（约 40 MiB；含仿真网格和提示音）以及约 775 MiB 的模型下载空间，另需为依赖、编译和日志预留空间。桌面仿真使用 CPU，不需要 CUDA 或 GPU 运行包。设备清单见[第 4.1 节](#41-连接和校准-pico)。**键盘和 ROS 步态是候选功能，闭环仍待验收。** 实机才需要部署 PC2（机器人上的计算机）；先验证对应的桌面仿真，再考虑实机。
 
 | 环境 | Pico 遥操作 | 键盘步态 |
 | --- | --- | --- |
@@ -13,7 +26,28 @@
 
 ## 2. 安装、准备模型并编译
 
-**操作电脑 · SONIC 根目录。** 使用 Ubuntu 22.04 x86_64、Python 3.10 和 ROS 2 Humble。Pico 和键盘共用这套环境，**安装一次、构建一次**：
+### 2.1 第一次使用：只安装 Pico 路线
+
+1. 获取本仓库源码并解压（如果下载的是压缩包）。在操作电脑打开包含 `README.md` 和 `bin/sonic` 的项目目录；下文称它为 **SONIC 根目录**。
+2. **操作电脑 · SONIC 根目录。** 在这里打开终端，安装依赖、Pico 接收服务和模型。首次安装系统依赖时，按提示输入 `sudo` 密码：
+
+   ```bash
+   ./app/gear_sonic/install.sh --pico-only
+   ```
+
+   安装脚本按[资源锁](../../ASSETS.lock.json)校验和解包操作端资源，并从 GitHub 和 Hugging Face 下载、校验 SONIC 45K-dual 和 KPlanner 模型。先确认模型使用授权；见[第三方声明](../../THIRD_PARTY_NOTICES-cn.md#2-模型权重)。
+
+3. 看到「安装与资源准备完成」后，在同一终端编译并运行启动前检查：
+
+   ```bash
+   ./tools/build-pc.sh --pico-only
+   ```
+
+4. 命令成功退出后，继续[连接和校准 Pico](#41-连接和校准-pico)。如果下载或校验失败，先查[模型下载与校验](faq.md#1-模型下载与校验)。
+
+### 2.2 候选功能：同时准备 Pico 和键盘步态
+
+只体验 Pico 时跳过本小节。需要同时准备两条路线时，在操作电脑的 SONIC 根目录执行默认安装和构建：
 
 ```bash
 ./app/gear_sonic/install.sh
@@ -45,27 +79,35 @@
    ./bin/sonic locomotion sim --mode 1
    ```
 
-   `--mode 1` 是初始步态模式。无图形桌面时加 `--headless`；只想预览启动计划时加 `--plan`。
+   `--mode 1` 是初始步态模式。组合仿真启动 G1 Planner、Tracker 和 MuJoCo 桥。无图形桌面时加 `--headless`；只想预览启动计划时加 `--plan`。
 2. 按一次 `Enter` 准备站姿，等终端提示 `interpolation done` 后再按一次 `Enter` 进入控制。操作见[键盘按键表](usage-examples.md#2-键盘按键和模式)。
-3. 按 `Ctrl+C` 并等待会话退出。重启时会尝试清理当前用户在本目录中已失去启动器的仿真进程；若 `17558 / 17557 / 17553` 仍被占用，会显示监听信息。完整闭环和退出仍待验收。
+3. 按 `Ctrl+C` 并等待会话退出。重启时会尝试清理当前用户在本目录中已失去启动器的仿真进程；若本机 ZeroMQ 的姿态参考端口 `17558`、调试数据端口 `17557` 或会话命令端口 `17553` 仍被占用，会显示监听信息。完整闭环和退出仍待验收。
 
 ## 4. Pico 遥操作仿真
 
-**只在操作电脑运行。** Pico 与操作电脑接入同一局域网。不要在实机遥操作期间启动 Pico 仿真，`service` 会重启当前用户的接收服务并断开头显。
+**只在操作电脑运行。** Pico 与操作电脑接入同一局域网。不要在实机遥操作期间启动 Pico 仿真：`service` 会重启当前用户的接收服务并断开头显，`pico-sim` 也会替换同一仓库目录中的发送会话。
 
 ### 4.1 连接和校准 Pico
 
 #### 4.1.1 前置准备
 
 - **设备：** 推荐 Pico 4，也支持 Pico 4 Ultra。准备配套手柄和 PICO Motion Tracker；只有头显和手柄无法使用 **Full body** 全身追踪。头显与操作电脑接入同一局域网。
-- **操作电脑：** 完成第 2 节的统一安装和构建；XRoboToolkit PC Service 安装在 `.deps/pc_service/`，不用另行安装。
-- **头显：** 从 [XRoboToolkit Unity Client v1.1.1 Releases](https://github.com/XR-Robotics/XRoboToolkit-Unity-Client/releases/tag/v1.1.1) 下载 `XRoboToolkit-PICO-1.1.1.apk`。普通包不兼容时改用 `XRoboToolkit-PICO-1.1.1-SDK29.apk`，不需要 `.unitypackage`。可在头显浏览器下载并用文件管理器安装；也可开启开发者模式和 USB 调试，连接操作电脑后，在 APK 所在目录执行（使用 SDK29 包时替换文件名）：
+- **操作电脑：** 完成第 2 节的统一安装和构建；XRoboToolkit PC Service v1.0.0 安装在 `.deps/pc_service/`，不用另行安装。
+- **头显：** 从 [XRoboToolkit Unity Client v1.1.1 Releases](https://github.com/XR-Robotics/XRoboToolkit-Unity-Client/releases/tag/v1.1.1) 下载 `XRoboToolkit-PICO-1.1.1.apk`。普通包不兼容时改用 `XRoboToolkit-PICO-1.1.1-SDK29.apk`，不需要 `.unitypackage`。可在头显浏览器下载并用文件管理器安装；也可在操作电脑另行安装 Android Platform Tools（安装脚本不提供 `adb`），在头显开启开发者模式和 USB 调试。用 USB 连接并在头显确认授权后，在操作电脑的 APK 所在目录执行（使用 SDK29 包时替换文件名）：
 
   ```bash
   adb install -r XRoboToolkit-PICO-1.1.1.apk
   ```
 
-#### 4.1.2 Pico 连接与校准 SOP（三步）
+#### 4.1.2 启动接收服务、连接和校准
+
+以下设置均在头显上的 XRoboToolkit Unity Client 内检查：
+
+| 设置 | 填写或选择 | 如何确认 |
+| --- | --- | --- |
+| **PC Service** | 操作电脑与头显同一局域网的 IPv4 地址，例如 `192.168.1.25`；以实际查询结果为准，不填机器人 PC2 地址。 | 按步骤 2 查询地址并连接。 |
+| **追踪模式** | **Full body**（全身追踪）。 | 手柄和身体追踪器都已连接，按头显提示完成标定。 |
+| **Send Data** | 完成标定后开启。 | 按第 4.2 节检查发送端和仿真响应。 |
 
 1. **启动接收服务｜操作电脑 · 终端 1。** 从 SONIC 根目录执行，并保持终端打开：
 
@@ -86,7 +128,7 @@
 
 ### 4.2 启动和退出仿真
 
-开启 **Send Data** 后，保持终端 1 运行，再启动仿真。
+**执行位置：操作电脑 · SONIC 根目录。** 开启 **Send Data** 后，保持终端 1 运行。`pico-sim` 只向本机发送数据，仿真使用 CPU 推理。启动仿真会清理上次遗留的仿真进程，也可能结束当前用户占用仿真端口的进程；如端口仍被占用，见[仿真排查](faq.md#2-mujoco-窗口与桌面仿真)。
 
 1. **终端 2：** 从 SONIC 根目录启动仿真：
 
@@ -94,7 +136,7 @@
    ./bin/sonic sim
    ```
 
-   等 MuJoCo 窗口打开后，再开终端 3。
+   首次加载可能需要几十秒。等 MuJoCo 窗口打开后，再开终端 3。
 
 2. **终端 3：** 从 SONIC 根目录启动 Pico 仿真发送：
 
@@ -102,8 +144,8 @@
    ./bin/sonic pico-sim
    ```
 
-   按 [Pico 操作方式](usage-examples.md#12-遥操作方式)切入活动模式，确认 `tracker.log` 显示 `CONTROL`，且仿真响应输入。
-3. **退出：** 先停止动作、退出全身跟踪，再依次对 `pico-sim`、`sim`、`service` 按 `Ctrl+C`，等待进程退出。
+3. **验证全身跟踪。** 在手柄上同时按下 **A + B + X + Y** 后松开，等终端 3 显示 `LOCOMOTION`（摇杆移动模式）。保持摇杆居中，按住右扳机并按 **B** 切到全身跟踪。看到 `WHOLE-BODY ENGAGED` 和 `body OK` 后，小幅抬手，观察虚拟 X2 是否跟随。从终端 2 打印的 `logs/sim_<时间戳>/` 打开 `tracker.log`，核对是否进入 `CONTROL`。有窗口但不跟随时，见[仿真与 Pico 连接排查](faq.md#2-mujoco-窗口与桌面仿真)。
+4. **退出。** 停止动作，按「右扳机 + B」退出全身跟踪。依次在终端 3（`pico-sim`）、终端 2（`sim`）、终端 1（`service`）按 `Ctrl+C`，等各进程退出。其他按键和录制方式见 [Pico 操作方式](usage-examples.md#12-遥操作方式)。
 
 ## 5. PC2 实机部署与预检
 
@@ -113,25 +155,25 @@
 
 - 灵犀 X2 T2D5（X2 T2.5），配套 HAL 和 MC；PC2 为 ARM64 Jetson（Ubuntu 22.04、Python 3.10、ROS 2 Humble、JetPack 6.2 / L4T R36.4.3）。
 - 先按 [AimDK 官方文档](https://x2-aimdk.agibot.com)选择对应 SDK 版本，完成「快速开始 → 在容器中开发」。在 PC2 确认已有基础镜像 `localhost/agi/aimdk-dev:dev`，本仓以它构建 `localhost/sonic-x2:pc2`。
-- 操作电脑能访问 PC2，PC2 能访问运控板 PC0（SoC0）；两端需有 `rsync`，各至少预留 5 GiB，另为日志留空间。Pico 路线还需头显与操作电脑同一局域网。
+- 默认 GPU 后端还要求 PC2 宿主机具备可供 Podman 使用的 NVIDIA CDI 设备配置、可读写的 GPU 设备节点（按设备权限配置，通常由 `video` 组授权）、CUDA 12.6 开发工具链（`nvcc` 和头文件）及匹配的 cuDNN 9 运行库。容器脚本挂载这些宿主机组件，不负责安装。
+- 操作电脑能访问 PC2，PC2 能访问运控板 PC1（脚本配置中为 `SOC0_HOST`）；两端需有 `rsync`，各至少预留 5 GiB，另为日志留空间。Pico 路线还需头显与操作电脑同一局域网。
 
 ### 5.2 操作电脑配置与同步
 
-**操作电脑 · SONIC 根目录。** 编辑 `config/robot.env`，保留 `参数名=值` 格式。换机器人后重新核对并同步。
+**操作电脑 · SONIC 根目录。** 编辑 `config/robot.env`，保留 `参数名=值` 格式。换机器人后重新核对并同步。执行默认同步前，先完成第 2.2 节，准备两条路线的资源。
 
 | 参数 | 设置 |
 | --- | --- |
 | `SOC1_HOST` | 必填，操作电脑可访问的 PC2 IP |
-| `SOC0_HOST` | PC2 可访问的运控板 PC0 IP（按实际设备配置） |
-| `SOC1_USER` | PC2 SSH 用户名，默认 `agi` |
-| `SOC0_EM_PORT` / `ROS_DOMAIN_ID` | 按设备配置，默认 `50080` / `0` |
-| `ROBOT_NAME` | 日志中的机器人名称，默认 `x2` |
+| `SOC0_HOST` | PC2 可访问的运控计算单元 PC1 的 IP（按实际设备配置） |
+| `SOC0_EM_PORT` | PC1 的环境管理器（EM）HTTP 端口，默认 `50080`；仅当设备配置不同时修改。 |
+| `ROS_DOMAIN_ID` | 键盘步态实机启动读取此项；默认 `0`，以设备配置为准。 |
 
 ```bash
 ./tools/copy-robot.sh
 ```
 
-按提示输入 `SOC1_HOST` 对应的 PC2 IP。一次命令会校验并复制两套资源：Pico 模型进入 PC2 的常规模型目录，步态资源进入 `~/sonic-x2/offline-bundle/`，预编译 GPU 运行包以压缩文件同步到 `assets/pc2/onnxruntime-gpu/`。
+按提示输入与 `SOC1_HOST` 一致的 PC2 IP。同步脚本不从配置读取 SSH 目的地，固定使用 `agi` 账号，将文件写入该账号的 `~/sonic-x2/`。默认校验并复制两条路线的资源：Pico 模型放入常规路径，步态资源放入 `offline-bundle/`，并同步 GPU 与 CPU 运行包。仅部署 Pico 时，给同步脚本和第 5.4 节的构建脚本都加 `--pico-only`，无需先准备键盘模型。
 
 ### 5.3 PC2 宿主机复用或构建镜像
 
@@ -166,7 +208,7 @@ cd /workspace/sonic-x2
 ./app/gear_sonic_deploy/container/build.sh
 ```
 
-构建会校验并解压预编译 ARM64 GPU ONNX Runtime（约 512 MiB 压缩包），复用已有校验通过的解压目录，不重新编译 ONNX Runtime。Pico 和键盘使用同一个容器及共用 Tracker。`run.sh` 从 PC2 宿主机挂载 NVIDIA CDI 设备、CUDA 工具链和 cuDNN 运行库；当前 GPU 路线要求匹配的 CUDA 12.6/cuDNN 9。CPU 容器不能原地变更后端。可显式设置 `SONIC_PC2_BACKEND=cpu` 保留 CPU 路线。
+仅部署 Pico 时，按第 5.2 节加 `--pico-only`。默认构建会校验并解压预编译 ARM64 GPU ONNX Runtime（约 512 MiB 压缩包），复用已有校验通过的解压目录，不重新编译 ONNX Runtime。Pico 和键盘使用同一个容器及共用 Tracker。`run.sh` 从 PC2 宿主机挂载 NVIDIA CDI 设备、CUDA 工具链和 cuDNN 运行库；当前 GPU 路线要求匹配的 CUDA 12.6/cuDNN 9。可选 CPU 路线在同步和创建容器时均设置 `SONIC_PC2_BACKEND=cpu`。已有容器不能原地切换后端。
 
 GPU 预检不启动控制，检查 CUDA 前向计算。运行日志中核对 Pico Planner 的 `active=...CUDAExecutionProvider`、键盘的 `G1 PLANNER BACKEND: cuda`，及共用 Tracker 的 `TRACKER BACKEND: cuda`。键盘未安装专用 CUDA Graph 模型时使用普通 CUDA，不降级为 CPU。
 
@@ -186,14 +228,8 @@ GPU 预检不启动控制，检查 CUDA 前向计算。运行日志中核对 Pic
 
    保持终端打开。Pico 安装 [XRoboToolkit Unity Client v1.1.1](https://github.com/XR-Robotics/XRoboToolkit-Unity-Client/releases/tag/v1.1.1)，与操作电脑接入同一局域网。头显的 **PC Service** 填**操作电脑 IP**，不是 PC2 IP。连接后选 **Full body**、完成标定并开启 **Send Data**。
 
-2. **机器人 · 启动前。** 由现场人员按厂商流程停止 `pnc`、`perception` 和 `slam`（`aima em stop <应用名>`），避免原生导航栈抢占算力。Pico 遥操作启动前要求 MC 正常运行。如果之前为键盘控制停了 MC，先确认键盘会话已退出，再从机器人的 PC2 宿主机登录运控板 PC0（`10.0.1.40`，对应第 5.2 节的 `SOC0_HOST`），在 PC0 上执行：
-
-   ```bash
-   aima em start mc
-   ```
-
-   确认机器人处于 **Standing Default**，HAL 和 MC 正常，再继续。
-3. **机器人上的 PC2 容器内。** 运行以下命令。若提示旧控制进程占用端口，先从旧终端正常退出并确认 MC 交接。出现 `Stop MC and launch policy? [y/N]` 时，核对 PC0 地址、模型、关节配置和现场安全条件，再由现场人员确认是否交接；输入 `n` 可取消。
+2. **机器人 · 启动前。** 现场人员按厂商流程释放原生导航栈占用的计算资源，并确认上一控制会话已退出。确认 MC 正常运行即可，启动脚本会自动切换所需模式。
+3. **机器人上的 PC2 容器内。** 运行以下命令。若提示旧控制进程占用端口，先从旧终端正常退出并确认 MC 交接。出现 `Stop MC and launch policy? [y/N]` 时，核对 `SOC0_HOST`、模型、关节配置和现场安全条件，再由现场人员确认是否交接；输入 `n` 可取消。
 
    ```bash
    cd /workspace/sonic-x2
@@ -220,28 +256,15 @@ GPU 预检不启动控制，检查 CUDA 前向计算。运行日志中核对 Pic
 
 完成桌面闭环验收及第 5 节的 PC2 部署。**键盘控制在机器人上的 PC2 容器内运行，不需要 Pico。** 首次现场验收使用默认 GPU 路线，由现场人员按厂商要求确认支撑、场地、急停和关节命令控制权。键盘步态**不会自动停止或恢复 MC**。
 
-1. **启动前 · 运控板 PC0（`10.0.1.40`）。** 现场人员按厂商流程确认机器人有可靠支撑、硬件急停可用，再从机器人的 PC2 宿主机登录 PC0，在 PC0 上执行：
-
-   ```bash
-   aima em stop mc
-   ```
-
-   确认 MC 已停止（EM 状态为 `Idel`）。再到**机器人上的 PC2 容器内**检查以下四组关节命令话题，确认均显示 `Publisher count: 0`。若仍有发布者或无法确认，不要继续。
-
-   ```bash
-   for t in leg waist arm head; do
-     ros2 topic info /aima/hal/joint/$t/command
-   done
-   ```
-
-2. **启动 · 机器人上的 PC2 容器内。** 执行下列命令；可先加 `--plan` 预览。按终端提示确认 DDS 发布权，依次验收站姿准备、控制交接、停止和退出。按键见 [键盘按键表](usage-examples.md#2-键盘按键和模式)。
+1. **启动前。** 现场人员按厂商流程确认 MC 交接条件。不要照搬其他设备的管理地址、指令或状态值；无法确认关节命令发布权时不要启动。
+2. **启动 · 机器人上的 PC2 容器内。** 仅在确认满足交接条件后按现场验收流程执行。可先加 `--plan` 预览；按键约定见[键盘按键表](usage-examples.md#2-键盘按键和模式)。
 
    ```bash
    cd /workspace/sonic-x2
    ./bin/sonic locomotion real --mode 1
    ```
 
-3. **退出：** 按 `X` 将运动目标归零，确认停稳后按 `Ctrl+C`。等待控制程序完全退出，再由现场人员按厂商流程在 PC0（`10.0.1.40`）执行 `aima em start mc` 恢复 MC。确认机器人状态后再关闭终端。目标设备上的构建、推理时延、交接和退出仍待现场验收。
+3. **退出。** 确认会话完全退出后，由现场人员按厂商流程恢复 MC 并确认设备状态。目标设备上的构建、推理时延、交接和退出仍待现场验收。
 
 ## 8. PC2 所需模型
 

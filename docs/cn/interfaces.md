@@ -12,7 +12,7 @@
 
 ### 1.1 输入与输出
 
-Pico 通过 XRoboToolkit 向操作电脑发送头显、手柄和身体追踪数据。TCP `63901` 用于头显连接，TCP `60061` 用于本机 SDK 读取。仿真使用本机通信与 ROS domain `77`。
+Pico 通过 XRoboToolkit 向操作电脑发送头显、手柄和身体追踪数据。TCP `63901` 用于头显/设备连接；本机 PC Service 的 gRPC 端点监听 `60061`，供 SDK 读取。仿真使用本机通信与 ROS domain `77`。
 
 ### 1.2 连接配置
 
@@ -21,15 +21,15 @@ Pico 通过 XRoboToolkit 向操作电脑发送头显、手柄和身体追踪数�
 | `ROBOT_NAME` | 设备名称，用于标识日志，例如 `x2` |
 | `SOC1_HOST` | 机器人 PC2 的局域网 IP，操作电脑须能访问该地址 |
 | `SOC1_USER` | PC2 的 SSH 用户名，默认 `agi` |
-| `SOC0_HOST` | 机器人 PC1 的 IP，由设备网络配置确定；不同机器人地址可能不同，请在 PC2 上核对路由和 PC1 地址，不要假设固定默认值 |
-| `SOC0_EM_PORT` | PC1 上的 MC 管理接口端口，默认 `50080`，以设备配置为准 |
+| `SOC0_HOST` | AimDK 运控计算单元 PC1 的 IP，由设备网络配置确定；不同机器人地址可能不同，请在 PC2 上核对路由和 PC1 地址，不要假设固定默认值 |
+| `SOC0_EM_PORT` | PC1 上 MC 的环境管理器（EM）HTTP 端口（脚本内部保留 PC1 兼容别名），默认 `50080`，以设备配置为准 |
 | `ROS_DOMAIN_ID` | 与机器人 HAL、MC 一致的 ROS domain，以设备配置为准 |
 
 ### 1.3 消息版本
 
 运行工具 1.0.2 的消息子集与 AimDK `dev-v1.2.0` 对齐，包含 21 个消息和 2 个服务。机器人 HAL 与两端运行环境须使用匹配版本。
 
-PC2 接收操作电脑的遥操作意图，通过 ROS 2 与厂商 HAL/MC 交换状态和控制数据。`SOC1_HOST` 对应 PC2，`SOC0_HOST` 对应 PC1。
+PC2 接收操作电脑的遥操作意图，通过 ROS 2 与厂商 HAL/MC 交换状态和控制数据。`SOC1_HOST` 对应 PC2，`SOC0_HOST` 对应 PC1；`SOC0`、`SOC1` 是脚本配置前缀，不是 AimDK 的 PC 编号。
 
 ## 2. 步态 ROS 话题、服务和消息
 
@@ -46,5 +46,5 @@ PC2 接收操作电脑的遥操作意图，通过 ROS 2 与厂商 HAL/MC 交换�
 ## 3. 单位、坐标系、QoS、超时与控制权
 
 - 机体前向和左向为正，线速度用 m/s，逆时针偏航为正，角速度用 rad/s。姿态按 31 关节 MuJoCo 顺序，单位 rad。参考根四元数为 XYZW，MuJoCo qpos 为 WXYZ。默认 `world` 为 Planner 局部参考坐标。
-- 候选姿态话题使用 best-effort、keep-last 1、volatile。ROS 速度命令默认 0.6 s 超时回零。组合步态仿真使用本机 ROS 域 `87`，独立 Planner 沿用启动环境的 ROS 域。
+- 候选姿态话题使用 best-effort、keep-last 1、volatile。ROS 速度命令默认 0.6 s 超时回零。组合步态仿真使用本机 ROS 域 `87`，与 Pico 仿真的 `77` 隔离，独立 Planner 沿用启动环境的 ROS 域。
 - 四组 HAL 关节命令话题归活动 Tracker 独占。目标设备的发布权、超时保护和控制交接仍待验收。

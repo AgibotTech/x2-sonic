@@ -13,44 +13,25 @@
 
 Run the commands in this section from the SONIC root on the operator PC.
 
-### 1.1 Local simulation
+### 1.1 Run without a window or preview startup
 
-Local simulation runs on the operator PC and lets you try joystick locomotion and whole-body tracking through Pico. Use three terminals: keep the receiver running in the `service` terminal, start simulation in the `sim` terminal, and send Pico data from the `pico-sim` terminal.
+First complete the default [Pico desktop simulation](getting-started.md#4-pico-teleoperation-simulation). This section covers only what changes.
 
-**`sim` terminal: start the simulation window.** Run this on the operator PC desktop:
+| Option | Command | What changes |
+| --- | --- | --- |
+| `--headless` | `./bin/sonic sim` | Runs the simulation without opening a window. The receiver, Pico sender, and shutdown order stay the same. |
+| `--plan` | `./bin/sonic sim` or `./bin/sonic pico-sim` | Prints startup commands without launching processes. This does not validate runtime behavior. |
 
-```bash
-./bin/sonic sim
-```
+1. From the SONIC root on the operator PC, replace the terminal 2 command with the first command below for headless operation. To preview startup only, choose one of the last two commands:
 
-Startup automatically stops leftover simulation processes from this package and processes owned by the current user that occupy simulation-only ports. It confirms the ports are free before starting the new session. If another user owns a process on one of those ports, that user or an administrator must stop it.
+   ```bash
+   ./bin/sonic sim --headless
+   ./bin/sonic sim --plan
+   ./bin/sonic pico-sim --plan
+   ```
 
-The first model load may take several dozen seconds. The MuJoCo window should appear, and `tracker.log` should show `CONTROL`. The launcher prints the log path, under `logs/sim_<timestamp>/`. The virtual support harness releases automatically after a control command is received.
-
-**`pico-sim` terminal: send Pico data to the simulation.** After connecting and calibrating Pico in [Pico setup](getting-started.md#41-connect-and-calibrate-pico), run:
-
-```bash
-./bin/sonic pico-sim
-```
-
-Follow the controls section below. `pico-sim` always targets the operator PC itself. Simulation uses local communication and ROS domain 77, so it can run without a robot connection.
-
-For a computer without a graphical desktop, run headless simulation:
-
-```bash
-./bin/sonic sim --headless
-```
-
-To inspect startup arguments, use `--plan`; it prints commands without launching processes:
-
-```bash
-./bin/sonic sim --plan
-./bin/sonic pico-sim --plan
-```
-
-To end simulation, stop movement and exit whole-body tracking first. Press Ctrl-C in the `pico-sim` terminal, then in the `sim` terminal, and wait for both processes to exit.
-
-Local simulation uses CPU inference, so speed depends on the operator PC. For hardware backends and latency validation, see [PC2 deployment](getting-started.md#54-prepare-models-build-and-run-preflight-in-the-container).
+2. In headless mode, open `tracker.log` in the log directory printed at startup and look for `CONTROL`. Check data status in the sender terminal. In plan mode, the command prints the plan and exits.
+3. Use the [quick-start shutdown order](getting-started.md#42-start-and-stop-simulation) to stop the terminals. Omit `--headless` next time to restore the window.
 
 ### 1.2 Teleoperation controls
 

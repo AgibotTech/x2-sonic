@@ -50,7 +50,7 @@
       "executable": false
     },
     "README-cn.md": {
-      "sha256": "6d262aedba674640cd2f722fa77bb4a5437bbddc8f2a381dbd640097efff00fa",
+      "sha256": "688c46e46ce7cd59ddd395f7c9bbcf5325feb9572d47f7a465be30c79d7b03a1",
       "roles": [
         "operator",
         "pc2"
@@ -58,7 +58,7 @@
       "executable": false
     },
     "README.md": {
-      "sha256": "4592a4f2e8b0d4abc31b13251b936990b8fa35eaefb2d3a5478c9fc02c4b845e",
+      "sha256": "b46d62509d6fcda3d800be2f3fcafb877c18fe724903cfe5756147afdeb4a6b2",
       "roles": [
         "operator",
         "pc2"
@@ -2099,7 +2099,7 @@
       "executable": false
     },
     "docs/cn/faq.md": {
-      "sha256": "384d5e1b3c23322961140b5da6904e7d389a9cabf14c0c0b119a8d688f5004db",
+      "sha256": "4d41b9d8e425830cc916908faafb83ebe5201dd4cffd6a279e45792bfc5480ac",
       "roles": [
         "operator",
         "pc2"
@@ -2107,7 +2107,7 @@
       "executable": false
     },
     "docs/cn/getting-started.md": {
-      "sha256": "e9f89fe64d7d8c81e7d12e59f5be9e1d022bb88b394f88b8d99a86722bfb0d30",
+      "sha256": "f374eb53076f1310f3ec96416748108c4cd1842619ac24e3d48665fc78747f3c",
       "roles": [
         "operator",
         "pc2"
@@ -2115,7 +2115,7 @@
       "executable": false
     },
     "docs/cn/interfaces.md": {
-      "sha256": "31b88e97ad5b6c480e1d277a66784c795e3fa0e7513c4477349a6b93c9ae1a52",
+      "sha256": "51741548321934ee73cdcc27502f04316c2ecae4fd527eb8f88dc11ea15b2759",
       "roles": [
         "operator",
         "pc2"
@@ -2123,7 +2123,7 @@
       "executable": false
     },
     "docs/cn/usage-examples.md": {
-      "sha256": "5ba38319b8d4cf804fd33decc8f9f698967a47f63da7d267c409980ebd2e8132",
+      "sha256": "c5cb41545003602b6c7dadc9803a1d6ebe0c0d5e2c0939c564a39fcdae7c6fe3",
       "roles": [
         "operator",
         "pc2"
@@ -2139,7 +2139,7 @@
       "executable": false
     },
     "docs/en/faq.md": {
-      "sha256": "4a937d59a7ec573ef494e47d77ab24d1b468424d7ebe65311f4e34b456f67f32",
+      "sha256": "d1ddc44263ee315e5e80368fbfe939f76b0199fab0c01c765865845df4b5cbf9",
       "roles": [
         "operator",
         "pc2"
@@ -2147,7 +2147,7 @@
       "executable": false
     },
     "docs/en/getting-started.md": {
-      "sha256": "7838db0097bf3a8958464d3e3087dc4caa7a599e789f77097d0e0702f8344b9a",
+      "sha256": "adef8ddc2af7c8a41144c8227d0f2f7363762c4be24fa9a30eee0cdf7710d010",
       "roles": [
         "operator",
         "pc2"
@@ -2155,7 +2155,7 @@
       "executable": false
     },
     "docs/en/interfaces.md": {
-      "sha256": "38b2bbdbb99a87346328cd294c81166c2298dc0ef1e8acc1821fe1b08d2c143e",
+      "sha256": "b848044d705a91da40f99bdf34bd76cc253536f21337bac577bd6188e4b7257c",
       "roles": [
         "operator",
         "pc2"
@@ -2163,7 +2163,7 @@
       "executable": false
     },
     "docs/en/usage-examples.md": {
-      "sha256": "ddc585c91603935ccf41c03b196927b35376136e0417e7efda07bb413cd86f69",
+      "sha256": "d8ff892fa311f3e12fd0344e345df41fe42c189874e8e424155a27dc3686622e",
       "roles": [
         "operator",
         "pc2"

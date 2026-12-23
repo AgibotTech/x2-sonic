@@ -13,9 +13,11 @@
 
 ## 1. 项目简介
 
-本项目基于 [NVIDIA SONIC](https://github.com/NVlabs/GR00T-WholeBodyControl)，参考社区项目 [SONIC X2](https://github.com/meetsitaram/GR00T-WholeBodyControl-X2) 的实现并复用其模型，在灵犀 X2 T2D5 上实现了稳定的 **Locomotion（移动）** 和 **全身遥操作**。两类任务均可通过 AimDK 部署到实机，也可通过 ROS 2 桥接在本地 MuJoCo 中运行。
+这个项目用 Pico 头显和手柄控制灵犀 X2 T2D5：可以用摇杆让机器人移动，也可以让它跟随操作者的全身动作。第一次使用，建议从 [Pico 桌面仿真](docs/cn/getting-started.md) 开始：在操作电脑上用 MuJoCo（物理仿真软件）观察虚拟 X2 的动作，不用连接机器人。键盘和 ROS 步态仍是候选功能，不作为已验收的入门路线。
 
-- **Locomotion（移动）** 支持 Pico 摇杆和键盘控制。Pico 摇杆路线使用 SONIC X2 项目的 KPlanner 生成 X2 参考动作，由同项目的 SONIC 45K-dual Tracker 跟踪。键盘路线将 NVIDIA GEAR-SONIC 原生 G1 Planner 的输出重定向为符合 X2 机器人模型和 31 个策略关节顺序的参考姿态，再交给同一个 X2 Tracker。两条路线均在实机上实现了稳定的移动控制。
+项目基于 [NVIDIA SONIC](https://github.com/NVlabs/GR00T-WholeBodyControl) 的部署代码，复用社区项目 [SONIC X2](https://github.com/meetsitaram/GR00T-WholeBodyControl-X2) 为 X2 训练的模型，并加入 X2 实机部署、关节控制调优和桌面仿真。下文的 Planner 指生成参考动作的模块，Tracker 指根据参考动作计算关节目标的模块。
+
+- **Locomotion（移动）** 支持 Pico 摇杆和键盘控制。Pico 摇杆路线使用 SONIC X2 项目的 KPlanner 生成 X2 参考动作，由同项目的 SONIC 45K-dual Tracker 跟踪。键盘路线将 NVIDIA GEAR-SONIC 原生 G1 Planner 的输出重定向为符合 X2 机器人模型和 31 个策略关节顺序的参考姿态，再交给同一个 X2 Tracker。项目已有实机演示；本仓库的键盘发布候选仍待完成闭环验收。
 - **全身遥操作** 沿用 GR00T-X2 的遥操作部署链路，通过 XRoboToolkit 接收 Pico 发送的 SMPL 人体数据，由移动任务共用的 SONIC 45K-dual Tracker 直接跟踪，实现稳定、响应及时的实机全身动作跟随。
 
 ### 项目核心贡献
@@ -29,7 +31,7 @@
 - **Pico 遥操作**：通过 XRoboToolkit 接收 Pico 身体姿态和手柄输入，可在全身动作跟随与摇杆移动之间切换。
 - **键盘步态控制**：无需 VR 设备，可用键盘控制前进、后退、横移和转向。
 - **本地 MuJoCo 仿真**：Pico 和键盘均可在操作电脑上使用。Tracker 通过 ROS 2 向 MuJoCo 发送关节命令，并接收仿真状态反馈，无需连接实机。
-- **实机部署**：Tracker 运行在 PC2，通过 AimDK 获取实机状态并发送关节命令；PC1 运行厂商运动控制器和硬件接口（MC/HAL）。
+- **实机部署**：Tracker 运行在 PC2，通过 AimDK 获取实机状态并发送关节命令；AimDK 所称的 PC1 是运行厂商运动控制器和硬件接口（MC/HAL）的运控计算单元，脚本以 `SOC0_HOST` 配置其地址。
 
 [![SONIC 灵犀 X2 遥操作演示](docs/assets/demo-cover.png)](docs/assets/demo.mp4)
 
@@ -50,7 +52,7 @@
 | 操作电脑 | Ubuntu 22.04 x86_64、Python 3.10、ROS 2 Humble。仿真窗口需要图形桌面。 |
 | 机器人 PC2 | ARM64 Jetson、JetPack 6.2 / L4T R36.4.3。在 Podman 容器内编译，复用设备的 ROS 2 Humble。 |
 
-当前源码部署流程仍待两端编译和运行验收。
+已有实机演示不等于已按当前公开步骤重新验收。操作电脑和 PC2 的源码构建及端到端运行仍待验收；键盘和 ROS 步态不是已验收路线。
 
 ## 4. 文档
 
@@ -63,7 +65,7 @@
 
 ## 5. 许可证
 
-现有 Pico 路线的代码和文档采用[木兰宽松许可证第 2 版](LICENSE)。第三方组件和模型适用各自的许可，详见[第三方声明](THIRD_PARTY_NOTICES-cn.md)。
+现有 Pico 路线的代码和文档采用[木兰宽松许可证第 2 版](LICENSE)。步态候选的自有贡献许可尚待权利方确认；Pico 模型权重的适用许可也尚未确认。公开下载不代表获准使用或再分发，详见[第三方声明](THIRD_PARTY_NOTICES-cn.md)。
 
 ## 6. 上游依赖与随包资产
 
@@ -73,11 +75,11 @@
 
 | 上游项目 | 许可 | 在本模块中的位置 | 本项目怎么用 |
 | --- | --- | --- | --- |
-| [SONIC X2](https://github.com/meetsitaram/GR00T-WholeBodyControl-X2/tree/29066c7ca41126ad5299f0515fbb01d9f982bb65) | NVIDIA Open Model License | SONIC 45K-dual Tracker | 复用上游为 X2 训练的 45K-dual Tracker，跟踪移动任务的 X2 参考动作或全身遥操作的 Pico SMPL 人体数据。以上游 Kp/Kd 为基线进行实机调优。 |
+| [SONIC X2](https://github.com/meetsitaram/GR00T-WholeBodyControl-X2/tree/29066c7ca41126ad5299f0515fbb01d9f982bb65) | 此权重的适用许可待确认 | SONIC 45K-dual Tracker | 复用上游为 X2 训练的 45K-dual Tracker，跟踪移动任务的 X2 参考动作或全身遥操作的 Pico SMPL 人体数据。以上游 Kp/Kd 为基线进行实机调优。 |
 | [GEAR-SONIC / GR00T-WholeBodyControl](https://github.com/NVlabs/GR00T-WholeBodyControl) | Apache-2.0 | `app/gear_sonic/`（遥操与移动任务架构参考栈）、`app/gear_sonic_deploy/`（C++ 部署栈） | 复用官方部署代码与原生 G1 Planner。键盘移动将 G1 输出重定向为符合 X2 模型及 31 个策略关节顺序的参考姿态，由共用的 X2 Tracker 跟踪，实现多种 G1 动作风格的零样本迁移。 |
 | [SONIC 论文与项目页](https://nvlabs.github.io/GEAR-SONIC/) | — | 方法说明 | 策略结构与观测维度依据该方法，本仓库不复现训练流程 |
 | [IsaacLab](https://github.com/isaac-sim/IsaacLab) | BSD-3-Clause | `app/gear_sonic/isaac_utils/`、观测布局 | 沿用其 `CircularBuffer` 时序语义、rotation 工具与「temporal-axis reshape」观测布局 |
-| [TinkerBuggy 模型页](https://huggingface.co/tinkerbuggy/sonic-x2) | 保留全部权利 | KPlanner ONNX 权重（`ASSETS.lock.json` 固定修订） | 提供 Pico 摇杆移动所用 KPlanner 的 ONNX 权重。KPlanner 生成 X2 参考动作，交给 45K-dual Tracker。按锁文件下载并校验后原样使用。 |
+| [TinkerBuggy 模型页](https://huggingface.co/tinkerbuggy/sonic-x2) | 此权重的适用许可待确认 | KPlanner ONNX 权重（`ASSETS.lock.json` 固定修订） | 提供 Pico 摇杆移动所用 KPlanner 的 ONNX 权重。KPlanner 生成 X2 参考动作，交给 45K-dual Tracker。按锁文件下载并校验后原样使用。 |
 | [XRoboToolkit SDK](https://github.com/XR-Robotics/XRoboToolkit-PC-Service) | MIT | `app/gear_sonic/scripts/live_pico_smpl_teleop.py`、`xrobotoolkit-sdk` | 接收 Pico 的 SMPL 人体数据和手柄输入，分别用于全身遥操作和摇杆移动。头显端使用 [XRoboToolkit Unity Client](https://github.com/XR-Robotics/XRoboToolkit-Unity-Client)。 |
 | [cnpy](https://github.com/rogersce/cnpy) | MIT | `app/gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/include/cnpy.h` | 原样引入，读取 `.npy`/`.npz` 观测数据 |
 | [xml.h](https://github.com/mrvladus/xml.h) | MIT | `app/gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/include/xml.h` | 原样引入的 header-only XML 解析 |
@@ -99,7 +101,7 @@ Python 运行依赖（NumPy、SciPy、PyZMQ、PyYAML、joblib、msgpack、empy�
 
 | 资产 | 位置 | 大小与校验 | 来源 |
 | --- | --- | --- | --- |
-| 操作端资源归档 | `assets/sonic-x2-operator-resources-1.0.2.tar.xz` | 42,127,396 B，sha256 `d8270e37…`；含 58 个 STL 与 19 个 WAV | 网格取自灵犀 X2 官方 URDF 包 [`X2_URDF-v1.3.0.zip`](https://x2-aimdk.agibot.com/en/latest/_downloads/2ffc9785259556f409e385974a7a0461/X2_URDF-v1.3.0.zip)，OmniHand 部分见[本地来源说明](app/gear_sonic/data/assets/robot_description/omnihand/README.md)；提示音由上游 [`gen_pico_audio_cues.py`](https://github.com/meetsitaram/GR00T-WholeBodyControl-X2/blob/main/gear_sonic/scripts/gen_pico_audio_cues.py) 生成 |
+| 操作端资源归档 | `assets/sonic-x2-operator-resources-1.0.2.tar.xz` | 42,127,396 B，sha256 `d8270e37…`；含 58 个 STL 与 19 个 WAV | 网格取自灵犀 X2 官方 URDF 包 `X2_URDF-v1.3.0.zip`（见 [AimDK SDK 与 URDF 来源](https://x2-aimdk.agibot.com/zh-cn/latest/get_sdk/index.html)；旧版直链未能核实），OmniHand 部分见[本地来源说明](app/gear_sonic/data/assets/robot_description/omnihand/README.md)；提示音由上游 [`gen_pico_audio_cues.py`](https://github.com/meetsitaram/GR00T-WholeBodyControl-X2/blob/main/gear_sonic/scripts/gen_pico_audio_cues.py) 生成 |
 | PC2 ONNX Runtime 预编译包 | `assets/pc2/onnxruntime-cpu/` | C++ 1.16.3：6,251,265 B，sha256 `784dbef9…`；Python 3.10 wheel 1.23.2：15,219,883 B，sha256 `8f7d1fe0…`；另有 `SHA256SUMS` | C++ 包来自 [onnxruntime v1.16.3 release](https://github.com/microsoft/onnxruntime/releases/download/v1.16.3/onnxruntime-linux-aarch64-1.16.3.tgz)；wheel 来自 [PyPI onnxruntime 1.23.2](https://pypi.org/project/onnxruntime/1.23.2/#files) |
 | SONIC 45K-dual 策略 | `app/policies/x2_sonic_v16ft8_45000_dual.onnx`（按锁文件下载） | 77,064,707 B，sha256 `572d9fe6…`，md5 `09d7b697…`；观测 2511 维、动作 31 维 | 从上游 GitHub 固定提交 `29066c7` 下载，详见 [v16ft8 45000 导出清单](https://github.com/meetsitaram/GR00T-WholeBodyControl-X2/blob/29066c7ca41126ad5299f0515fbb01d9f982bb65/gear_sonic_deploy/models/x2_sonic_v16ft8_45000.manifest.txt)；权重许可见[第三方声明](THIRD_PARTY_NOTICES-cn.md)第 2 节 |
 | Pico Locomotion 的 KPlanner 模型 | `app/planner_stack/models/planner_onnx/x2_planner_template.onnx`（按锁文件下载）、`x2_planner_primitives.pkl`、`kplanner_idle_anchor_g1teleop_v3_roll0.pkl` | 模板图 735,669,323 B，sha256 `e0c95242…`；primitives 211,692 B，锚点 583 B，随包校验 | 模板图来自 [TinkerBuggy 模型页](https://huggingface.co/tinkerbuggy/sonic-x2) 固定修订 `f576dd02` 的 `kplanner_onnx/`；primitives 与锚点由上游 [`build_x2_planner_primitives.py`](https://github.com/meetsitaram/GR00T-WholeBodyControl-X2/blob/main/gear_sonic/scripts/build_x2_planner_primitives.py) 生成 |
