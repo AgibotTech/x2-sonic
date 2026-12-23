@@ -31,7 +31,7 @@
 - **本地 MuJoCo 仿真**：Pico 和键盘均可在操作电脑上使用。Tracker 通过 ROS 2 向 MuJoCo 发送关节命令，并接收仿真状态反馈，无需连接实机。
 - **实机部署**：Tracker 运行在 PC2，通过 AimDK 获取实机状态并发送关节命令；PC1 运行厂商运动控制器和硬件接口（MC/HAL）。
 
-[![SONIC 灵犀 X2 遥操作演示](docs/assets/demo-cover.png)](https://raw.githubusercontent.com/AgibotTech/x2-sonic/main/docs/assets/demo.mp4)
+[![SONIC 灵犀 X2 遥操作演示](docs/assets/demo-cover.png)](docs/assets/demo.mp4)
 点击封面播放演示视频。
 
 ### VR 设备与软件
