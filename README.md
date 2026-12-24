@@ -34,11 +34,11 @@ The project builds on [NVIDIA SONIC](https://github.com/NVlabs/GR00T-WholeBodyCo
 - **Local MuJoCo simulation** Both Pico and keyboard work on the operator PC. The Tracker sends joint commands to MuJoCo and receives simulated state feedback over ROS 2, without a robot connection.
 - **Real-robot deployment** The Tracker runs on PC2 and receives robot state and sends joint commands via AimDK. AimDK calls the unit that runs the vendor motion controller and hardware interface (MC/HAL) PC1. The scripts configure its address as `SOC0_HOST`.
 
-[![SONIC demo 1 for AgiBot X2](docs/assets/demo-cover.png)](docs/assets/demo.mp4)
+### Demo videos
 
-[![SONIC demo 2 for AgiBot X2](docs/assets/demo-2-cover.png)](docs/assets/demo-2.mp4)
+https://github.com/user-attachments/assets/b9031846-8826-4c93-a97b-243551f14032
 
-Click either cover to open its demo video.
+https://github.com/user-attachments/assets/e72f7cef-3a53-4004-a330-a59c2261312f
 
 ### VR hardware and software
 
