@@ -62,6 +62,7 @@ from gear_sonic.utils.teleop.vr.button_state_machine import ButtonStateMachine  
 from gear_sonic.utils.teleop.vr.intent_decoder import (  # noqa: E402
     IntentDecoder, LocomotionCmd, StreamMode)
 from gear_sonic.utils.teleop.estop_gesture import EstopGesture  # noqa: E402
+from pico_g1_commands import ROBOT_MONOTONIC_KEY  # noqa: E402
 import zmq  # noqa: E402
 
 CONTROL_DT = 0.02
@@ -130,6 +131,10 @@ class _X2DebugWatch:
         self._decode = decode_x2_debug_fields
         self.body_q = None
         self.t_rx = 0.0
+        self._robot_clock = None
+        self._ts0 = None
+        self._rx0 = 0.0
+        self.lag_s = float("inf")
         self._sub = zmq.Context.instance().socket(zmq.SUB)
         self._sub.setsockopt(zmq.SUBSCRIBE, b"x2_debug")
         self._sub.setsockopt(zmq.RCVTIMEO, 200)
@@ -163,14 +168,26 @@ class _X2DebugWatch:
                 ts = f.get("ros_timestamp")
                 if ts is not None:
                     ts = float(np.asarray(ts).ravel()[0])
+                    if not math.isfinite(ts) or ts <= 0:
+                        continue
+                    if self._robot_clock is not None and ts < self._robot_clock[0]:
+                        self._ts0 = None  # Tracker host rebooted; reset the lag baseline.
                     if self._ts0 is None:
                         self._ts0, self._rx0 = ts, self.t_rx
                     # ros_timestamp is the DEPLOY's clock (not wall time): the
                     # lag of this frame = how far its clock has fallen behind
                     # our arrival clock since the first frame.
                     self.lag_s = max(0.0, (self.t_rx - self._rx0) - (ts - self._ts0))
+                    self._robot_clock = (ts, self.t_rx)
 
-    _ts0 = None; _rx0 = 0.0; lag_s: float = float("inf")
+    def fresh_robot_monotonic_s(self, max_age_s: float = 0.25):
+        """Echo the Tracker's clock; the Planner checks its age on that host."""
+        clock = self._robot_clock
+        if clock is None or time.monotonic() - clock[1] > max_age_s:
+            return None
+        if self.frame_age_s() > max_age_s:
+            return None
+        return clock[0]
 
     def stop(self) -> None:
         self._stop.set()
@@ -350,12 +367,15 @@ def _wrist_map(aa: np.ndarray, key: str) -> float:
     return float(sign * aa[side, axis])
 
 
-def _planner_cmd_payload(cmd: LocomotionCmd, release: bool = False) -> bytes:
+def _planner_cmd_payload(cmd: LocomotionCmd, release: bool = False, deadman_released: bool = False,
+                         robot_clock: dict | None = None) -> bytes:
     """kplanner planner_cmd JSON — same wire the Quest manager builds
     (quest3_manager_x2._planner_cmd_payload); source:"vr" takes stick
     ownership from the pad, vr_release=True hands it back."""
     payload: dict = {"intent": cmd.intent, "magnitude": cmd.magnitude,
-                     "source": "vr"}
+                     "source": "vr", "sent_at": time.time(), "deadman_released": deadman_released}
+    if robot_clock is not None:
+        payload.update(robot_clock)
     if release:
         payload["vr_release"] = True
     if cmd.intent == "hold_torso":
@@ -512,9 +532,9 @@ def main() -> int:
                          "(default) = B counts only while the right trigger is held; 'none' = bare B "
                          "(pre-2026-09-05 behaviour). Guards against an inadvertent release mid-walk.")
     ap.add_argument("--x2-debug-port", type=int, default=5557,
-                    help="deploy x2_debug PUB on <pc2-host>: an X/Y record snapshots the measured ARM joints "
-                         "(arms0) at start; a replay sends them to the kplanner arm overlay before the tape "
-                         "rolls (0 = off)")
+                    help="Tracker x2_debug PUB: echo its monotonic timestamp for command/hand freshness "
+                         "and read measured arms for recording. 0 disables feedback and requires "
+                         "operator/robot wall clocks synchronized within 100 ms.")
     ap.add_argument("--arms0-settle-s", type=float, default=1.5,
                     help="replay: seconds to slew the arms to the record's arms0 before the tape starts")
     ap.add_argument("--pad-abort-port", type=int, default=5569,
@@ -647,13 +667,32 @@ def main() -> int:
     LOCO_HEARTBEAT_S = 0.2          # == pad_locomotion_bridge.HEARTBEAT_S
     loco_last, loco_last_t = None, 0.0
 
-    planner_tx = {"t": 0.0}
+    planner_tx = {"t": 0.0, "sent": 0, "freshness": "wall_clock"}
+    dbg_watch = None
+    if planner_sock is not None and args.x2_debug_port > 0:
+        dbg_watch = _X2DebugWatch(args.pc2_host, args.x2_debug_port)
+        print(f"[planner_tx] robot-clock feedback from tcp://{args.pc2_host}:{args.x2_debug_port}; "
+              "waiting for fresh Tracker debug; operator wall-clock offset does not gate input", flush=True)
+    elif planner_sock is not None:
+        print("[planner_tx] legacy wall-clock freshness: both hosts must be synchronized within 100 ms", flush=True)
 
-    def _send_planner(cmd: LocomotionCmd, release: bool = False) -> None:
+    def _robot_clock_fields() -> dict:
+        if dbg_watch is None:
+            return {}
+        # Keep the field present while feedback is absent/stale. The receiver
+        # must wait for feedback, never silently fall back to wall-clock time.
+        return {ROBOT_MONOTONIC_KEY: dbg_watch.fresh_robot_monotonic_s()}
+
+    def _send_planner(cmd: LocomotionCmd, release: bool = False, deadman_released: bool = False) -> None:
         if planner_sock is not None:
+            clock = _robot_clock_fields()
             planner_sock.send_multipart(
-                [b"planner_cmd", _planner_cmd_payload(cmd, release=release)])
+                [b"planner_cmd", _planner_cmd_payload(cmd, release=release,
+                    deadman_released=deadman_released, robot_clock=clock)])
             planner_tx["t"] = time.monotonic()
+            planner_tx["sent"] += 1
+            planner_tx["freshness"] = ("robot_feedback" if clock.get(ROBOT_MONOTONIC_KEY) is not None
+                else "waiting_robot_feedback" if dbg_watch is not None else "wall_clock")
 
     # An intent tape (this script's own --record output) replays directly —
     # wall-clock paced raw frames, no XRT conversion, engaged flags replayed
@@ -677,6 +716,8 @@ def main() -> int:
         # ("can't terminate", 2026-09-08)
         print("\nintent sender stopped (no stream yet).", flush=True)
         src.stop()
+        if dbg_watch is not None:
+            dbg_watch.stop()
         try:
             zmq.Context.instance().destroy(linger=0)
         except Exception:
@@ -686,8 +727,8 @@ def main() -> int:
 
     engaged = bool(args.auto_engage)
     tape_done = False; tape_done_t = 0.0
-    dbg_watch = None
-    if not args.tape_replay and not args.no_record and args.x2_debug_port > 0:
+    if dbg_watch is None and not args.tape_replay and not args.no_record and args.x2_debug_port > 0:
+        # Whole-body-only sessions still record measured starting arms.
         try:
             dbg_watch = _X2DebugWatch(args.pc2_host, args.x2_debug_port)
             print(f"[session] x2_debug watch on tcp://{args.pc2_host}:{args.x2_debug_port} (arms0 snapshot at record start)", flush=True)
@@ -718,7 +759,7 @@ def main() -> int:
             cur = None
             if args.x2_debug_port > 0:
                 try:
-                    w = _X2DebugWatch(args.pc2_host, args.x2_debug_port)
+                    w = dbg_watch if dbg_watch is not None else _X2DebugWatch(args.pc2_host, args.x2_debug_port)
                     t_w = time.monotonic() + 0.8
                     while time.monotonic() < t_w and w.fresh_arms() is None:
                         time.sleep(0.05)
@@ -884,7 +925,7 @@ def main() -> int:
         hand_sock.send_multipart([b"hand_finger_cmd", msgpack.packb({
             "left_hand_q": lhq.astype(np.float32).tolist(),
             "right_hand_q": rhq.astype(np.float32).tolist(),
-            "tick": int(hand_tick), "ts": time.time()})])
+            "tick": int(hand_tick), "ts": time.time(), **_robot_clock_fields()})])
         if hand_last is None or abs(l_ratio - hand_last[0]) > 0.25 or abs(r_ratio - hand_last[1]) > 0.25:
             print(f"[hand] grasp L {l_ratio:.2f} R {r_ratio:.2f}", flush=True)
             hand_last = (l_ratio, r_ratio)
@@ -911,6 +952,9 @@ def main() -> int:
             if dual_mode:
                 cs = _poll_controllers(src.xrt)
                 if cs is None:
+                    if loco_last is not None:
+                        _send_planner(LocomotionCmd("idle", "default"), release=True)
+                        loco_last = None
                     lx = ly = rx = ry = lt = rt = 0.0
                     a = b = x = y = False
                 else:
@@ -1056,6 +1100,9 @@ def main() -> int:
                         print("DEADMAN ENGAGED (L-trigger) — sticks live"
                               if loco_live else
                               "deadman released — sticks neutral", flush=True)
+                    if not loco_live and decoder.mode == StreamMode.LOCOMOTION:
+                        _send_planner(LocomotionCmd("idle", "default"))
+                        loco_last = None
                     deadman_prev = loco_live
                 if not loco_live:
                     lx = ly = rx = ry = 0.0
@@ -1095,6 +1142,8 @@ def main() -> int:
                     # WHOLE_BODY ENGAGES immediately (freshness-gated);
                     # leaving it DISENGAGES.
                     if tr.current == StreamMode.ARM_MANIPULATION:
+                        _send_planner(LocomotionCmd("idle", "default"), release=True)
+                        loco_last = None
                         if not src.body_fresh(now):
                             _audio_cue("disengage")
                             age = now - src._last_append_t
@@ -1105,9 +1154,6 @@ def main() -> int:
                                   flush=True)
                         else:
                             engaged, wrist_base = True, None
-                            _send_planner(LocomotionCmd("idle", "default"),
-                                          release=True)
-                            loco_last = None
                             _audio_cue("mode_whole_body")
                             print("WHOLE-BODY ENGAGED — token stream has "
                                   "authority", flush=True)
@@ -1115,7 +1161,7 @@ def main() -> int:
                         # left WHOLE_BODY (to LOCOMOTION or OFF)
                         if engaged:
                             engaged, wrist_base, wrist_yaw_base = False, None, None
-                            print("WHOLE-BODY DISENGAGED (kplanner has "
+                            print("WHOLE-BODY DISENGAGED (locomotion planner has "
                                   "authority)", flush=True)
                         # spoken mode cue (Quest grammar): "Locomotion" / "Off"
                         _audio_cue("mode_locomotion" if tr.current == StreamMode.LOCOMOTION else "mode_off")
@@ -1132,6 +1178,7 @@ def main() -> int:
                 ph = estop.tick(lt, rt, a and x, now)
                 if ph:
                     engaged = False
+                    loco_last = None
                     _send_planner(LocomotionCmd(
                         "estop", "soft" if ph == 1 else "damp"))
                     _audio_cue("estop_activating" if ph == 1 else "estop_damping")
@@ -1145,14 +1192,18 @@ def main() -> int:
                 # LOCOMOTION mode: sticks -> planner_cmd, identical
                 # vocabulary to the Quest stack (decoder owns deadzone,
                 # chord-quiet, emit-on-change).
-                if decoder.mode == StreamMode.LOCOMOTION:
+                if decoder.mode == StreamMode.LOCOMOTION and cs is not None and not ph:
                     cmd = decoder.decode_locomotion(
                         lx, ly, rx, ry, y_held=y, now=now,
                         a_held=a, x_held=x)
-                    if cmd is not None:
+                    if not loco_live:
+                        if now - loco_last_t >= LOCO_HEARTBEAT_S:
+                            _send_planner(LocomotionCmd("idle", "default"), deadman_released=not (a and x))
+                            loco_last, loco_last_t = None, now
+                    elif cmd is not None:
                         _send_planner(cmd)
                         loco_last, loco_last_t = cmd, now
-                    elif (loco_last is not None
+                    elif (loco_live and loco_last is not None
                           and getattr(loco_last, "intent", "idle") != "idle"
                           and now - loco_last_t >= LOCO_HEARTBEAT_S):
                         # HEARTBEAT (2026-09-04): emit-on-change alone let the
@@ -1426,6 +1477,7 @@ def main() -> int:
                               f"raw L=({slx:+.2f},{sly:+.2f}) R=({srx:+.2f},{sry:+.2f}) "
                               f"triggers L={slt:.2f} R={srt:.2f} deadman={'on' if loco_live else 'off'}",
                               flush=True)
+                    print(f"[planner_tx] sent={planner_tx['sent']} freshness={planner_tx['freshness']}", flush=True)
                 if wrist_dbg is not None:
                     # calibration aid: raw local wrist rotvecs (deg, forearm
                     # frame x/y/z) and the mapped pitch/roll deltas on the wire
@@ -1444,6 +1496,8 @@ def main() -> int:
         print("\nintent sender stopped.", flush=True)
     finally:
         src.stop()
+        if dbg_watch is not None:
+            dbg_watch.stop()
         if raw_rec and raw_prev:
             # session ended while still engaged: flush the final clip
             src.rec_gate = False

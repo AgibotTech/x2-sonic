@@ -35,6 +35,8 @@ First complete the default [Pico desktop simulation](getting-started.md#4-pico-t
 
 ### 1.2 Teleoperation controls
 
+Simulation and hardware both use the shared G1 Planner for continuous forward, lateral and turning input. X/Y speed trims, preset steps and crouch overlays are not available. Whole-body SMPL input is unchanged. After hardware enters control, release the left trigger before holding it again to enable locomotion.
+
 The initial mode is `OFF` (teleoperation disabled). `LOCOMOTION` is joystick walking; `WHOLE_BODY` is body tracking. After pressing a button chord, release it and wait for the terminal to report the mode change before the next action.
 
 “Left trigger” and “right trigger” refer to the trigger controls on the Pico controllers.
@@ -44,13 +46,12 @@ The initial mode is `OFF` (teleoperation disabled). `LOCOMOTION` is joystick wal
 | Press A+B+X+Y together | Enter `LOCOMOTION` from `OFF`; press the chord again in an active mode to return to `OFF` |
 | In `LOCOMOTION`, hold the left trigger and move the left joystick | Control forward/backward movement and lateral movement |
 | In `LOCOMOTION`, hold the left trigger and move the right joystick left or right | Turn |
-| Release the left trigger or center the joystick | Stop walking; reset the forward-speed setting to 0.35 m/s |
-| Briefly press X / Y in `LOCOMOTION` | Decrease / increase the forward-speed setting by 0.1 m/s per press; range 0.3–0.5 m/s |
+| Release the left trigger or center the joystick | Stop walking and clear the command |
 | While stopped, hold the right trigger and press B | Switch between `LOCOMOTION` and `WHOLE_BODY`; fresh body-pose data is engaged on entering whole-body mode |
 | Hold X alone for at least 0.8 seconds | Start recording full body and controller data; remain still while recording starts |
 | Hold Y alone for at least 0.8 seconds | Stop recording and save an NPZ file (NumPy compressed arrays containing full body and controller data); the terminal prints its path |
 
-**Joystick locomotion:** Enter `LOCOMOTION`, hold the left trigger, and move the joystick gently. The default forward-speed setting is 0.35 m/s and the reverse speed is 0.30 m/s; joystick magnitude controls movement intensity. The forward-speed setting resets after each stop.
+**Joystick locomotion:** Enter `LOCOMOTION`, hold the left trigger, and move the joystick gently. Joystick deflection controls the command magnitude; releasing the trigger or centering the sticks clears the command.
 
 **Whole-body tracking:** Stop and stand naturally, then press “right trigger + B” to enter `WHOLE_BODY`. With valid body data, the terminal shows `WHOLE-BODY ENGAGED` and should continue to show `body OK` at about 50 Hz. Start with small arm, waist, knee, and ankle movements, then gradually increase the range. To exit, stand steady and press “right trigger + B” to return to `LOCOMOTION`.
 
@@ -58,7 +59,9 @@ Tracking range depends on the robot structure, joint limits, and balance control
 
 **Recover after a data interruption:** If body data becomes stale or frozen, stop moving and restore Pico full-body tracking. If the current mode is `WHOLE_BODY`, first press “right trigger + B” to exit, then repeat the chord to re-enter. Confirm `WHOLE-BODY ENGAGED` and `body OK` in the terminal.
 
-In an emergency, use the hardware emergency stop first. See the hardware connection, software stop gesture, and normal shutdown procedures in [PC2 deployment](getting-started.md#6-pico-teleoperation-on-hardware).
+> **Hardware safety (Pico and keyboard):** The robot may move unexpectedly or fall when SONIC takes control. Before takeover, suspend it securely with fall protection, clear the hazard zone, and have someone outside the zone ready at the hardware emergency stop. Only if the manufacturer permits, trained personnel may steady the robot by the handle behind its neck from a safe position. See [hardware takeover safety](getting-started.md#5-pc2-deployment-and-preflight).
+
+In an emergency, use the hardware emergency stop first. See the software stop gesture and normal shutdown procedures in [Pico teleoperation on hardware](getting-started.md#6-pico-teleoperation-on-hardware).
 
 ## 2. Keyboard controls and modes
 

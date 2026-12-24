@@ -11,7 +11,7 @@
 
 ## 1. 模型下载与校验
 
-Pico 路线遇到模型缺失或校验失败，从 SONIC 根目录运行 `./bin/sonic models`，确认可访问对应来源，再重新预检。操作电脑见[安装与编译](getting-started.md#2-安装准备模型并编译)，PC2 见[容器内预检](getting-started.md#54-容器内准备模型编译与预检)。
+如果 `app/models/` 缺模型或只有指针，在 SONIC 根目录运行 `git lfs pull`，再重新预检。
 
 步态候选使用独立模型，下载地址和 SHA-256 见[步态资源锁](../../app/locomotion/resources.lock.json)。这些记录不代表已确认许可；步态候选的完整构建、闭环运行和自有代码许可仍待确认。
 
@@ -33,6 +33,7 @@ Pico 仿真启动终端打印 `logs/sim_<时间戳>/` 的日志路径。记录�
 | Pico 无法连接 | 核对 PC Service 地址与局域网。操作电脑运行 `ss -ltn '( sport = :63901 or sport = :60061 )'`，检查头显连接端口（`63901`）与本机 SDK 的 gRPC 端点（`60061`）是否监听。 |
 | 手柄在线但出现 `body STALE` | 检查 Full body、身体追踪器、校准和 Send Data，恢复数据后重新接入全身跟踪。 |
 | 按 B 无法切换模式 | 进入 LOCOMOTION 后按住右扳机并按 B，等待终端显示模式变化。 |
+| 显示 LOCOMOTION 但机器人不走 | 查看 `planner.log` 的 `[pico_rx]`：`no_packets` 检查目标与 5563 通道；`waiting_robot_feedback` 检查 `x2_debug` 5557 的回传；`release_left_trigger` 表示就绪后先松开左扳机；`wall_clock_future/stale` 表示仍在用旧墙钟协议，需同步更新两端代码或校准时钟。仿真端口分别为 5663、5657。 |
 | 步态 ROS 找不到话题或消息类型 | 在候选集成环境中核对 ROS 域和 SDK 环境，确保只加载一份 `aimdk_msgs`，并核对候选姿态 QoS。完整 AimDK 1.2 兼容性待验证。见[候选接口](interfaces.md#2-步态-ros-话题服务和消息)。 |
 
 ## 4. PC2 镜像与容器挂载

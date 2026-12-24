@@ -10,6 +10,7 @@
 4. [Documentation](#4-documentation)
 5. [Licenses](#5-licenses)
 6. [Upstream dependencies and bundled assets](#6-upstream-dependencies-and-bundled-assets)
+7. [Hardware safety and disclaimer](#7-hardware-safety-and-disclaimer)
 
 ## 1. Project overview
 
@@ -17,7 +18,7 @@ Use a Pico headset and controllers to move an AgiBot X2 T2D5 with the joysticks 
 
 The project builds on [NVIDIA SONIC](https://github.com/NVlabs/GR00T-WholeBodyControl) deployment code and reuses X2 models from the community project [SONIC X2](https://github.com/meetsitaram/GR00T-WholeBodyControl-X2). It adds hardware deployment for this X2, joint controller tuning, and desktop simulation. Below, the Planner generates reference movements; the Tracker turns them into joint targets.
 
-- **Locomotion** supports Pico joystick and keyboard control. With Pico, SONIC X2’s KPlanner generates X2 motion references for the SONIC 45K-dual Tracker from the same project. With keyboard control, we retarget the output of NVIDIA GEAR-SONIC’s original G1 Planner to reference poses that match the X2 robot model and its 31-joint policy order. The same X2 Tracker follows both sets of references. The project has demonstrated locomotion on hardware, but the keyboard release candidate still needs closed-loop validation.
+- **Locomotion:** Pico joystick and keyboard locomotion share the NVIDIA GEAR-SONIC G1 Planner and G1-to-X2 retargeting, with separate Tracker weights. The shared route has not completed closed-loop hardware validation.
 - **Whole-body teleoperation** builds on the GR00T-X2 deployment pipeline. Pico sends SMPL body data through XRoboToolkit to the same SONIC 45K-dual Tracker used for locomotion. The Tracker follows the body data directly, providing stable, responsive whole-body motion tracking on the physical robot.
 
 ### Key contributions
@@ -33,9 +34,11 @@ The project builds on [NVIDIA SONIC](https://github.com/NVlabs/GR00T-WholeBodyCo
 - **Local MuJoCo simulation** Both Pico and keyboard work on the operator PC. The Tracker sends joint commands to MuJoCo and receives simulated state feedback over ROS 2, without a robot connection.
 - **Real-robot deployment** The Tracker runs on PC2 and receives robot state and sends joint commands via AimDK. AimDK calls the unit that runs the vendor motion controller and hardware interface (MC/HAL) PC1. The scripts configure its address as `SOC0_HOST`.
 
-[![SONIC teleoperation demo for AgiBot X2](docs/assets/demo-cover.png)](docs/assets/demo.mp4)
+[![SONIC demo 1 for AgiBot X2](docs/assets/demo-cover.png)](docs/assets/demo.mp4)
 
-Click the cover image to play the demo video.
+[![SONIC demo 2 for AgiBot X2](docs/assets/demo-2-cover.png)](docs/assets/demo-2.mp4)
+
+Click either cover to open its demo video.
 
 ### VR hardware and software
 
@@ -79,7 +82,6 @@ License texts and per-component notes are in the [third-party notices](THIRD_PAR
 | [GEAR-SONIC / GR00T-WholeBodyControl](https://github.com/NVlabs/GR00T-WholeBodyControl) | Apache-2.0 | `app/gear_sonic/` (reference stack for teleoperation and locomotion tasks), `app/gear_sonic_deploy/` (C++ deploy stack) | Reuses the official deployment code and original G1 Planner. For keyboard locomotion, G1 output is retargeted to the X2 model and 31-joint policy order for the shared X2 Tracker, enabling zero-shot transfer of multiple G1 motion styles. |
 | [SONIC paper and project page](https://nvlabs.github.io/GEAR-SONIC/) | — | Method reference | Policy structure and observation dimensions follow the method; this repository does not reproduce the training pipeline |
 | [IsaacLab](https://github.com/isaac-sim/IsaacLab) | BSD-3-Clause | `app/gear_sonic/isaac_utils/`, observation layout | Keeps the `CircularBuffer` temporal semantics, rotation utilities, and the "temporal-axis reshape" observation layout |
-| [TinkerBuggy model page](https://huggingface.co/tinkerbuggy/sonic-x2) | Applicable terms for these weights unconfirmed | KPlanner ONNX weights (revision pinned in `ASSETS.lock.json`) | Provides the KPlanner ONNX weights for Pico joystick locomotion. KPlanner generates X2 motion references for the 45K-dual Tracker. The weights are downloaded and verified against the lockfile and used as provided. |
 | [XRoboToolkit SDK](https://github.com/XR-Robotics/XRoboToolkit-PC-Service) | MIT | `app/gear_sonic/scripts/live_pico_smpl_teleop.py`, `xrobotoolkit-sdk` | Receives Pico SMPL body data for whole-body teleoperation and controller input for joystick locomotion. The headset uses the [XRoboToolkit Unity Client](https://github.com/XR-Robotics/XRoboToolkit-Unity-Client). |
 | [cnpy](https://github.com/rogersce/cnpy) | MIT | `app/gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/include/cnpy.h` | Vendored verbatim for reading `.npy`/`.npz` observation data |
 | [xml.h](https://github.com/mrvladus/xml.h) | MIT | `app/gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/include/xml.h` | Vendored header-only XML parser |
@@ -98,17 +100,19 @@ index, with versions pinned in that script.
 
 ### Bundled and downloaded assets
 
-The table lists the four kinds of assets shipped with the release files or downloaded at a pinned revision.
-Every entry and per-file SHA-256 is recorded in [`ASSETS.lock.json`](ASSETS.lock.json). The SONIC 45K-dual and
-KPlanner ONNX weights are not distributed with the source. Run `./bin/sonic models` to download any missing
-models at their pinned revisions and verify both models against their SHA-256 checksums.
+The three standard model weights live in `app/models/` and are configured for Git LFS. Once authorized weights have been uploaded to the repository’s LFS store, run `git lfs pull` from the repository root. Installation verifies local weights without downloading them again from upstream. See the [third-party notices](THIRD_PARTY_NOTICES.md#2-model-weights) for model sources, roles, and authorization.
 
 | Asset | Location | Size and checksum | Source |
 | --- | --- | --- | --- |
 | Operator resource archive | `assets/sonic-x2-operator-resources-1.0.2.tar.xz` | 42,127,396 B, sha256 `d8270e37…`; 58 STL meshes and 19 WAV cues | Meshes come from the official X2 URDF package `X2_URDF-v1.3.0.zip` (see [AimDK SDK and URDF sources](https://x2-aimdk.agibot.com/en/latest/get_sdk/index.html); the original direct download could not be verified); see the [local provenance note](app/gear_sonic/data/assets/robot_description/omnihand/README.md) for the OmniHand parts; the cues are generated by the upstream [`gen_pico_audio_cues.py`](https://github.com/meetsitaram/GR00T-WholeBodyControl-X2/blob/main/gear_sonic/scripts/gen_pico_audio_cues.py) |
 | PC2 ONNX Runtime bundles | `assets/pc2/onnxruntime-cpu/` | C++ 1.16.3: 6,251,265 B, sha256 `784dbef9…`; Python 3.10 wheel 1.23.2: 15,219,883 B, sha256 `8f7d1fe0…`; plus `SHA256SUMS` | The C++ package is from the [onnxruntime v1.16.3 release](https://github.com/microsoft/onnxruntime/releases/download/v1.16.3/onnxruntime-linux-aarch64-1.16.3.tgz); the wheel is from [PyPI onnxruntime 1.23.2](https://pypi.org/project/onnxruntime/1.23.2/#files) |
-| SONIC 45K-dual policy | `app/policies/x2_sonic_v16ft8_45000_dual.onnx` (downloaded at the pinned revision) | 77,064,707 B, sha256 `572d9fe6…`, md5 `09d7b697…`; 2511-D observation, 31-D action | Downloaded from the upstream GitHub repository at commit `29066c7`; see the [v16ft8 45000 export manifest](https://github.com/meetsitaram/GR00T-WholeBodyControl-X2/blob/29066c7ca41126ad5299f0515fbb01d9f982bb65/gear_sonic_deploy/models/x2_sonic_v16ft8_45000.manifest.txt) and section 2 of the [third-party notices](THIRD_PARTY_NOTICES.md) for the weights license |
-| KPlanner models for Pico Locomotion | `app/planner_stack/models/planner_onnx/x2_planner_template.onnx` (downloaded at the pinned revision), `x2_planner_primitives.pkl`, `kplanner_idle_anchor_g1teleop_v3_roll0.pkl` | Template graph 735,669,323 B, sha256 `e0c95242…`; primitives 211,692 B and anchor 583 B, verified from the bundle | The template graph comes from `kplanner_onnx/` at revision `f576dd02` on the [TinkerBuggy model page](https://huggingface.co/tinkerbuggy/sonic-x2); primitives and anchor are generated by the upstream [`build_x2_planner_primitives.py`](https://github.com/meetsitaram/GR00T-WholeBodyControl-X2/blob/main/gear_sonic/scripts/build_x2_planner_primitives.py) |
+| SONIC 45K-dual policy | `app/models/x2_sonic_v16ft8_45000_dual.onnx` (Git LFS) | 77,064,707 B, sha256 `572d9fe6…`, md5 `09d7b697…`; 2511-D observation, 31-D action | Downloaded from the upstream GitHub repository at commit `29066c7`; see the [v16ft8 45000 export manifest](https://github.com/meetsitaram/GR00T-WholeBodyControl-X2/blob/29066c7ca41126ad5299f0515fbb01d9f982bb65/gear_sonic_deploy/models/x2_sonic_v16ft8_45000.manifest.txt) and section 2 of the [third-party notices](THIRD_PARTY_NOTICES.md) for the weights license |
+| Shared G1 Planner | `app/models/planner_sonic.onnx` (Git LFS) | 738.1 MiB | NVIDIA GEAR-SONIC `6733128`; used by Pico joystick and keyboard locomotion |
+| X2 keyboard Tracker | `app/models/x2_sonic_v16ft8_45000_g1.onnx` (Git LFS) | 55.8 MiB | GR00T-WholeBodyControl-X2 `29066c7`; follows retargeted X2 poses |
 
 `app/data/idle_stand.x2m2` and `app/gear_sonic/data/human/human_joints_info.pkl` ship with the release as well
 and are recorded under the `common-resources` entry in `ASSETS.lock.json`.
+
+## 7. Hardware safety and disclaimer
+
+The robot may move unexpectedly, lose balance, or fall when SONIC takes control. Before takeover, suspend it securely with fall protection as required by the manufacturer, clear the hazard zone, and have someone outside the zone ready at the hardware emergency stop. Only if the manufacturer permits, trained personnel may steady the robot by the handle behind its neck from a safe position. Users must assess site-specific risks and assume the risks and consequences of operating the robot, subject to applicable law. See [hardware deployment and preflight](docs/en/getting-started.md#5-pc2-deployment-and-preflight).

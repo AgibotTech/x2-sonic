@@ -4,15 +4,15 @@
 
 ## Contents
 
-1. [Pico and KPlanner](#1-pico-and-kplanner)
+1. [Pico and locomotion planners](#1-pico-and-locomotion-planners)
 2. [Keyboard, ROS, and G1 Planner](#2-keyboard-ros-and-g1-planner)
 3. [Shared tracker, simulation bridge, and PC2 deployment](#3-shared-tracker-simulation-bridge-and-pc2-deployment)
 
-## 1. Pico and KPlanner
+## 1. Pico and locomotion planners
 
 ### 1.1 Runtime flow
 
-In whole-body teleoperation, Pico sends SMPL body data through XRoboToolkit for the SONIC 45K-dual Tracker to follow directly. In Pico Locomotion mode, KPlanner uses `x2_planner_template.onnx` to generate X2 motion references for the same Tracker.
+In whole-body teleoperation, Pico sends SMPL body data through XRoboToolkit for the SONIC 45K-dual Tracker to follow directly. For joystick locomotion in simulation and on hardware, the keyboard G1 Planner (`app/models/planner_sonic.onnx`) and G1-to-X2 retargeting supply references for the Pico Tracker. Closed-loop hardware validation is pending.
 
 ```mermaid
 flowchart TB
@@ -20,12 +20,12 @@ flowchart TB
     subgraph Operator["Operator PC"]
         Receiver["Receiver service / XRoboToolkit SDK"] --> Sender["Intent Sender: calibration and mode"]
         Sender -->|Whole-body teleoperation| LocalSMPL["SMPL body data"] --> Local["Dual-head Tracker: CPU inference"]
-        Sender -->|Locomotion| LocalPlanner["Local KPlanner"] -->|X2 motion reference| Local
+        Sender -->|Locomotion| LocalPlanner["Local G1 Planner + G1→X2 retarget"] -->|X2 motion reference| LocalWatchdog["Local Pose Watchdog"] --> Local
         Local -->|ROS 2 joint commands| Sim["MuJoCo ROS Bridge: Domain 77"]
         Sim -->|ROS 2 joint states| Local
     end
     subgraph Robot["Real robot"]
-        Planner["PC2: KPlanner"] -->|X2 motion reference| Watchdog["PC2: Pose Watchdog"]
+        Planner["PC2: G1 Planner + G1-to-X2 retargeting"] -->|X2 motion reference| Watchdog["PC2: Pose Watchdog"]
         Watchdog -->|Checked motion reference| Tracker["PC2: 45K-dual Tracker"]
         RobotSMPL["SMPL body data"] --> Tracker
         Tracker -->|Tracking commands| PC1["PC1: HAL / MC"]
@@ -46,8 +46,9 @@ After installation, connect Pico to the receiver service and calibrate it. Once 
 | `app/gear_sonic/scripts/live_pico_smpl_teleop.py` | Reads and converts Pico body poses through the XRoboToolkit SDK. |
 | `app/gear_sonic/scripts/pico_intent_sender.py` | Mode state machine, joystick input, whole-body intent publishing, head/wrist mapping, recording, and logs. |
 | `app/gear_sonic/utils/teleop/vr/intent_decoder.py` | Pico controller buttons, triggers, joystick, and mode-switch rules. |
+| `app/gear_sonic/scripts/pico_g1_commands.py` | Converts local joystick input to G1 velocity commands and rejects stale messages. |
 | `app/gear_sonic/utils/teleop/zmq/zmq_planner_sender.py` | ZMQ pose-message packing and sending helpers. |
-| `app/gear_sonic/scripts/pc2_kplanner_onnx.py` | KPlanner ONNX inference, locomotion scheduling, and pose publishing. |
+| `app/locomotion/scripts/g1_reference_stream.py` | Shared G1 inference, retargeting, and pose publishing. |
 | `app/gear_sonic_deploy/scripts/x2_mujoco_ros_bridge.py` | Local MuJoCo simulation and ROS 2 joint-state/command bridge. |
 
 ## 2. Keyboard, ROS, and G1 Planner
@@ -84,13 +85,15 @@ Simulation and hardware runs write logs locally on the host where they run. The 
 
 Pico receiver, sender, and hardware-deployment terminal output is also saved to disk. Existing recordings under `logs/pico_tapes/` and Tracker data files are retained. Joystick diagnostics are summarized at intervals of at least one second to avoid per-frame output. PC2 logs are available on PC2, while operator-PC logs stay local; log files are not uploaded automatically.
 
+`[planner_tx]` reports send counts and robot-clock feedback status. `[pico_rx]` distinguishes received, decoded, applied, and blocked input. On exit, `planner/planner_timing.json` retains categorized counters under `pico_input`, so a zero-speed reference is not mistaken for proof that no packet arrived. See the [freshness protocol](interfaces.md#14-pico-command-freshness).
+
 ## 3. Shared tracker, simulation bridge, and PC2 deployment
 
 Both routes share the C++ tracker and MuJoCo bridge in `app/gear_sonic_deploy/`, with separate models, configurations, and sessions. Locomotion is designed to reuse the PC2 image and mounts. Runtime on the target PC2 still needs validation. [PC2 deployment](getting-started.md#5-pc2-deployment-and-preflight)
 
 ### 3.1 Pico runtime on PC2
 
-On the real robot, the PC2 dual-head Tracker sends tracking commands to PC1 HAL/MC in both Pico modes. KPlanner references in Locomotion mode pass through the Pose Watchdog.
+On the real robot, the PC2 dual-head Tracker sends tracking commands to PC1 HAL/MC in both Pico modes. Retargeted G1 references in Locomotion mode pass through the Pose Watchdog.
 
 After PC2 passes preflight, follow the PC2 deployment guide to check HAL and MC on PC1. During operation, PC1 supplies robot state and PC2 uses that state and the motion reference to compute tracking commands. After shutdown, confirm that MC has taken back control.
 
@@ -98,7 +101,7 @@ After PC2 passes preflight, follow the PC2 deployment guide to check HAL and MC 
 
 | Path | Purpose |
 | --- | --- |
-| `app/gear_sonic/scripts/pc2_kplanner_onnx.py` | KPlanner ONNX inference, locomotion scheduling, and pose publishing. |
+| `app/locomotion/scripts/g1_reference_stream.py` | Shared G1 inference, retargeting, and pose publishing. |
 | `app/gear_sonic_deploy/scripts/x2_pose_watchdog.py` | Checks planning-reference freshness and applies timeout fallback. |
 | `app/gear_sonic_deploy/start_x2_deploy_ritual.sh` | Real-robot startup environment template and entry point called by the unified stack command. |
 | `app/gear_sonic_deploy/deploy_x2.sh` | Real-robot deployment, gantry-aware preflight (applies stricter checks when the robot is detected as suspended), and MC handoff. |

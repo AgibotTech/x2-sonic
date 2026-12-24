@@ -40,7 +40,7 @@ def tracker_model(provider):
     from import_assets import CUDA_GRAPH_MODEL
     if provider == 'cuda' and (ROOT / CUDA_GRAPH_MODEL).is_file():
         return ROOT / CUDA_GRAPH_MODEL, 'graph-high'
-    return ROOT / 'policies/x2_sonic_v16ft8_45000_g1.onnx', 'standard'
+    return ROOT.parent / 'models/x2_sonic_v16ft8_45000_g1.onnx', 'standard'
 
 
 def tracker_options(args, log, sim):
@@ -144,7 +144,7 @@ def main():
                 options = ort.SessionOptions()
                 options.enable_cpu_mem_arena = False
                 options.add_session_config_entry('session.disable_prepacking', '1')
-                model = ROOT / 'third_party/gear_sonic_planner/planner_sonic.onnx'
+                model = ROOT.parent / 'models/planner_sonic.onnx'
                 session = ort.InferenceSession(str(model), options, providers=['CUDAExecutionProvider', 'CPUExecutionProvider'])
                 session.disable_fallback()
                 if session.get_providers()[0] != 'CUDAExecutionProvider':

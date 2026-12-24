@@ -268,6 +268,8 @@ def main(argv: list[str] | None = None) -> int:
         required=True,
         help="Path to baked idle_stand.x2m2 binary on PC2.",
     )
+    p.add_argument("--require-live-upstream", action="store_true",
+                   help="Only forward live references; let the downstream watchdog trip on starvation.")
     p.add_argument(
         "--idle-stale-ms",
         type=int,
@@ -694,6 +696,9 @@ def main(argv: list[str] | None = None) -> int:
                 except zmq.Again:
                     pass
                 cur_state = STATE_LIVE
+            elif args.require_live_upstream:
+                cur_state = STATE_GAP
+                gap_skips += 1
             else:
                 # No upstream this tick. Decide what to fill in with
                 # via the staged fallback ladder.

@@ -430,16 +430,6 @@
             "mode": 420,
             "sha256": "4de0bae69caf31e8829a2d3e8adecd887f29115af60a0b8d59237dfbfea1c975",
             "size": 4302
-          },
-          "app/planner_stack/models/kplanner_idle_anchor_g1teleop_v3_roll0.pkl": {
-            "mode": 420,
-            "sha256": "9a78cec8101496c634f0e0d798a64253adc6bb0eac3c68ae708eb73cadbc0fe6",
-            "size": 583
-          },
-          "app/planner_stack/models/x2_planner_primitives.pkl": {
-            "mode": 420,
-            "sha256": "2b96f880b8e73ccea4e835331af6f383abb922b689d0ef252b09db2bb2fb2c57",
-            "size": 211692
           }
         },
         "schema_version": 1,
@@ -448,6 +438,7 @@
       }
     },
     "sonic-model": {
+      "repository_model": true,
       "archive_name": "sonic-x2-sonic-model-1.0.2.onnx",
       "archive_sha256": "572d9fe6dc115246a008356f6fa0b0c9df8f3bd4dfd98d0a5277e44d2528de98",
       "archive_size": 77064707,
@@ -462,36 +453,10 @@
       "manifest": {
         "architecture": "app",
         "files": {
-          "app/policies/x2_sonic_v16ft8_45000_dual.onnx": {
+          "app/models/x2_sonic_v16ft8_45000_dual.onnx": {
             "mode": 420,
             "sha256": "572d9fe6dc115246a008356f6fa0b0c9df8f3bd4dfd98d0a5277e44d2528de98",
             "size": 77064707
-          }
-        },
-        "schema_version": 1,
-        "symlinks": {},
-        "version": "1.0.2"
-      }
-    },
-    "planner-model": {
-      "kind": "file",
-      "transport": "https",
-      "roles": [
-        "operator",
-        "pc2"
-      ],
-      "model": true,
-      "url": "https://huggingface.co/tinkerbuggy/sonic-x2/resolve/f576dd02ba447385c2455079a1c88f9d4b050e0d/kplanner_onnx/x2_kplanner_template.onnx",
-      "archive_name": "x2-kplanner-template-e0c95242b806.onnx",
-      "archive_sha256": "e0c95242b806ddcdb28f5b285f80a59ca1c76b5c914023542d967c24129bf960",
-      "archive_size": 735669323,
-      "manifest": {
-        "architecture": "app",
-        "files": {
-          "app/planner_stack/models/planner_onnx/x2_planner_template.onnx": {
-            "mode": 420,
-            "sha256": "e0c95242b806ddcdb28f5b285f80a59ca1c76b5c914023542d967c24129bf960",
-            "size": 735669323
           }
         },
         "schema_version": 1,

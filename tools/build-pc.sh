@@ -34,8 +34,10 @@ if [[ -z ${SONIC_ORT_ROOT:-} ]]; then
 fi
 if [[ $route != --pico-only ]]; then
     "$ROOT/bin/sonic" locomotion assets download --profile cpu
-    "$ROOT/bin/sonic" locomotion build-native
+else
+    "$ROOT/bin/sonic" locomotion assets download --profile cpu --planner-only
 fi
+"$ROOT/bin/sonic" locomotion build-native
 "$ROOT/runtime/scripts/build.sh" "${build_args[@]}"
 if [[ $route != --locomotion ]]; then
     "$ROOT/bin/sonic" preflight --role operator --full

@@ -77,8 +77,8 @@
   },
   "download_urls": {
     "assets/unitree_g1/xmls/g1.xml": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/98a70c569c4c1b6da467a20012f766ee1f8dc521/unitree_g1/g1.xml",
-    "policies/x2_sonic_v16ft8_45000_g1.onnx": "https://media.githubusercontent.com/media/meetsitaram/GR00T-WholeBodyControl-X2/29066c7ca41126ad5299f0515fbb01d9f982bb65/gear_sonic_deploy/models/x2_sonic_v16ft8_45000_g1.onnx",
-    "third_party/gear_sonic_planner/planner_sonic.onnx": "https://huggingface.co/nvidia/GEAR-SONIC/resolve/6733128a3d8a523b1418b06bca3cdf61c8b0987f/planner_sonic.onnx"
+    "models/x2_sonic_v16ft8_45000_g1.onnx": "https://media.githubusercontent.com/media/meetsitaram/GR00T-WholeBodyControl-X2/29066c7ca41126ad5299f0515fbb01d9f982bb65/gear_sonic_deploy/models/x2_sonic_v16ft8_45000_g1.onnx",
+    "models/planner_sonic.onnx": "https://huggingface.co/nvidia/GEAR-SONIC/resolve/6733128a3d8a523b1418b06bca3cdf61c8b0987f/planner_sonic.onnx"
   },
   "upstream_models": [
     "https://huggingface.co/nvidia/GEAR-SONIC",
@@ -922,7 +922,10 @@
       "kind": "geometry"
     },
     {
-      "path": "policies/x2_sonic_v16ft8_45000_g1.onnx",
+      "path": "models/x2_sonic_v16ft8_45000_g1.onnx",
+      "install_path": "app/models/x2_sonic_v16ft8_45000_g1.onnx",
+      "component": "tracker",
+      "legacy_path": "policies/x2_sonic_v16ft8_45000_g1.onnx",
       "bytes": 58505998,
       "sha256": "069c2e67cbca3d428719706362a884c760459e122cd78a350d0a20581fab8934",
       "profiles": [
@@ -933,6 +936,7 @@
     },
     {
       "path": "policies/x2_sonic_v16ft8_45000_g1_cuda.onnx",
+      "component": "tracker",
       "bytes": 58499159,
       "sha256": "1a438ec696e47350fcca53582b4dc8212ca50be6b665ed8b6ae8a82ee4528fee",
       "profiles": [
@@ -941,7 +945,9 @@
       "kind": "model"
     },
     {
-      "path": "third_party/gear_sonic_planner/planner_sonic.onnx",
+      "path": "models/planner_sonic.onnx",
+      "install_path": "app/models/planner_sonic.onnx",
+      "legacy_path": "third_party/gear_sonic_planner/planner_sonic.onnx",
       "bytes": 773952989,
       "sha256": "39b553e197f62f077975ba38512bc04781a3fc37c2af7c6756e04629f760edea",
       "profiles": [

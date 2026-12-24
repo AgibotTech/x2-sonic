@@ -17,7 +17,7 @@ For your first run, follow **section 1 → section 2 (Pico only) → section 4**
 
 ## 1. Choose a route and check the environment
 
-Pico desktop simulation requires an Ubuntu 22.04 x86_64 operator PC with a graphical desktop, Python 3.10, ROS 2 Humble, and network access to download dependencies and models. The installer sets up missing ROS 2 Humble dependencies. You also need the repository’s `assets/sonic-x2-operator-resources-1.0.2.tar.xz` (about 40 MiB of simulation meshes and audio cues), about 775 MiB for model downloads, and space for dependencies, builds, and logs. Desktop simulation uses the CPU and does not require CUDA or the GPU runtime bundle. See [section 4.1](#41-connect-and-calibrate-pico) for the equipment checklist. **Keyboard and ROS locomotion are release candidates; closed-loop operation still needs validation.** PC2 (the computer on the robot) is only needed for hardware deployment. Validate the corresponding desktop simulation before testing on hardware.
+Pico desktop simulation requires an Ubuntu 22.04 x86_64 operator PC with a graphical desktop, Python 3.10, ROS 2 Humble, and network access to download dependencies and models. The installer sets up missing ROS 2 Humble dependencies. You also need the repository’s `assets/sonic-x2-operator-resources-1.0.2.tar.xz` (about 40 MiB of simulation meshes and audio cues), about 868 MiB for Git LFS model weights, and space for dependencies, builds, and logs. Desktop simulation uses the CPU and does not require CUDA or the GPU runtime bundle. See [section 4.1](#41-connect-and-calibrate-pico) for the equipment checklist. **Keyboard and ROS locomotion are release candidates; closed-loop operation still needs validation.** PC2 (the computer on the robot) is only needed for hardware deployment. Validate the corresponding desktop simulation before testing on hardware.
 
 | Environment | Pico teleoperation | Keyboard locomotion |
 | --- | --- | --- |
@@ -28,14 +28,15 @@ Pico desktop simulation requires an Ubuntu 22.04 x86_64 operator PC with a graph
 
 ### 2.1 First run: install only the Pico route
 
-1. Get the repository source and extract it if you downloaded an archive. On the operator PC, open the project folder that contains `README.md` and `bin/sonic`. This guide calls it the **SONIC root**.
+1. Clone this repository with Git LFS installed. On the operator PC, open the project folder that contains `README.md` and `bin/sonic`. This guide calls it the **SONIC root**.
 2. **Operator PC · SONIC root.** Open a terminal there and install the dependencies, Pico receiver, and models. Enter your `sudo` password if prompted for system dependencies:
 
+   Check the [third-party notices](../../THIRD_PARTY_NOTICES.md#2-model-weights) before use. Fetch the required weights with Git LFS before running the installer; the installer does not fetch them again from upstream.
+
    ```bash
+   git lfs pull --include="app/models/planner_sonic.onnx,app/models/x2_sonic_v16ft8_45000_dual.onnx"
    ./app/gear_sonic/install.sh --pico-only
    ```
-
-   The installer verifies and extracts the operator resources and downloads and verifies the SONIC 45K-dual and KPlanner models from GitHub and Hugging Face using the [asset lock](../../ASSETS.lock.json). Confirm permission to use the models first; see the [third-party notices](../../THIRD_PARTY_NOTICES.md#2-model-weights).
 
 3. After the installer reports that setup and asset preparation are complete, build and run the startup checks in the same terminal:
 
@@ -50,10 +51,11 @@ Pico desktop simulation requires an Ubuntu 22.04 x86_64 operator PC with a graph
 Skip this subsection if you only want to try Pico. To prepare both routes, run the default installer and build from the SONIC root on the operator PC. Regenerate `.venv/`, `.deps/`, and `.build/` locally.
 
 ```bash
+git lfs pull --include="app/models/*.onnx"
 ./app/gear_sonic/install.sh
 ```
 
-In China, add `-cn` to use the configured mirrors. The installer sets up ROS 2 Humble, build tools, ONNX Runtime C++, XRoboToolkit PC Service, and MuJoCo. It downloads and verifies the SONIC 45K-dual and KPlanner models for Pico and the CPU locomotion assets under `app/locomotion/`. Enter your `sudo` password if prompted. Once installation and asset preparation finish, run the build from the same directory.
+In China, add `-cn` to use the configured mirrors. The installer sets up ROS 2 Humble, build tools, ONNX Runtime C++, XRoboToolkit PC Service, and MuJoCo. It verifies the LFS model weights and prepares CPU locomotion assets under `app/locomotion/`. Enter your `sudo` password if prompted. Once installation and asset preparation finish, run the build from the same directory.
 
 ```bash
 ./tools/build-pc.sh
@@ -67,7 +69,7 @@ To download or verify only the Pico models, run this from the SONIC root:
 ./bin/sonic models
 ```
 
-**ONNX models are not tracked in Git.** The installer downloads and verifies the SONIC 45K-dual Tracker model for Pico (`x2_sonic_v16ft8_45000_dual.onnx`) and the KPlanner model for Pico Locomotion mode (`x2_planner_template.onnx`) using `ASSETS.lock.json`. Locomotion asset preparation downloads the G1 Planner (`planner_sonic.onnx`) and keyboard Tracker (`x2_sonic_v16ft8_45000_g1.onnx`) using `resources.lock.json`. The optional keyboard CUDA Graph model (`x2_sonic_v16ft8_45000_g1_cuda.onnx`) has no automatic download source; standard CUDA is used when it is absent.
+**Model location:** All three standard ONNX weights are under `app/models/`. Pico and keyboard use different Trackers; Pico joystick and keyboard locomotion share the G1 Planner. The optional keyboard CUDA Graph model is not included.
 ## 3. Keyboard locomotion simulation
 
 **Operator PC only.** No Pico headset, PC2, or robot configuration is required. Keyboard and ROS locomotion are internal release candidates.
@@ -143,11 +145,14 @@ These steps run on the operator PC and headset only. They do not need PC2.
    ```
 
 3. **Verify whole-body tracking.** Press **A + B + X + Y** together and release. Wait for terminal 3 to show `LOCOMOTION` (joystick walking mode). Leave the joysticks centered, hold the right trigger, and press **B** to switch to whole-body tracking. Once the terminal shows `WHOLE-BODY ENGAGED` and `body OK`, raise your arm slightly and check that the virtual X2 follows. Open `tracker.log` in the `logs/sim_<timestamp>/` directory printed in terminal 2 and look for `CONTROL`. If the window opens but the robot does not follow, see [simulation and Pico troubleshooting](faq.md#2-mujoco-window-and-desktop-simulation).
+
 4. **Exit.** Stop moving and use right trigger + B to leave whole-body tracking. Press `Ctrl+C` in terminal 3 (`pico-sim`), terminal 2 (`sim`), and terminal 1 (`service`), in that order, and wait for each process to exit. See [Pico controls](usage-examples.md#12-teleoperation-controls) for other modes and recording.
 
 ## 5. PC2 deployment and preflight
 
 **Hardware only.** Both routes share one copy from the operator PC and one dependency setup and build inside the PC2 container on the robot. For routine startup after deployment, follow section 6 or 7.
+
+> **Hardware takeover safety (Pico and keyboard):** The robot may move unexpectedly, lose balance, or fall when SONIC takes control. Before takeover, suspend it securely with fall protection as required by the manufacturer, clear the hazard zone, and have someone outside the zone ready at the hardware emergency stop. Only if the manufacturer permits, trained personnel may steady the robot by the handle behind its neck from a safe position. Users must assess site-specific risks and assume the risks and consequences of operating the robot, subject to applicable law.
 
 ### 5.1 Hardware, firmware, and images
 
@@ -174,18 +179,18 @@ These steps run on the operator PC and headset only. They do not need PC2.
 
 | Setting | Value |
 | --- | --- |
-| `SOC1_HOST` | Required. The PC2 IP reachable from the operator PC. |
+| `SOC1_HOST` | Required. Enter the IP address of PC2 on the robot. The operator PC must be able to reach this address. |
 | `SOC0_HOST` | The PC1 motion-control unit IP reachable from PC2. Change the prefilled address when it differs on the device. |
 | `SOC0_EM_PORT` | PC1 Environment Manager (EM) HTTP port, default `50080`. Match the device configuration. |
 | `ROS_DOMAIN_ID` | Read by the keyboard hardware launcher. Default `0`; match the device configuration. |
 
-Both machines need `rsync`. Before running the default sync, prepare both sets of assets using section 2.2. When prompted, enter the PC2 IP configured as `SOC1_HOST`.
+Both machines need `rsync`. Before running the default sync, prepare both sets of assets using section 2.2. When prompted, enter the robot's PC2 IP address. Use the same address as `SOC1_HOST`.
 
 ```bash
 ./tools/copy-robot.sh
 ```
 
-The sync script does not read the SSH destination from the configuration. It uses the IP you enter and the fixed SSH account `agi` to write to that account’s `~/sonic-x2/`. By default it verifies and copies both routes’ assets: Pico models go to their usual paths and locomotion assets go to `offline-bundle/`. Both GPU and CPU runtime bundles are synced. For Pico only, pass `--pico-only` to both the sync script and the build in section 5.4; you do not need to prepare the keyboard models first.
+The sync script does not read the SSH destination from the configuration. It uses the IP you enter and the fixed SSH account `agi` to write to that account’s `~/sonic-x2/`. By default it verifies and copies both routes’ assets: selected standard models go to `app/models/` and other locomotion assets go to `offline-bundle/`. Both GPU and CPU runtime bundles are synced. For Pico only, pass `--pico-only` to both the sync script and the build in section 5.4; you do not need to prepare the keyboard models first.
 
 ### 5.3 Reuse or build the image on the PC2 host
 
@@ -225,7 +230,7 @@ cd /workspace/sonic-x2
 ./app/gear_sonic_deploy/container/build.sh
 ```
 
-The build verifies the SONIC 45K-dual and KPlanner models synced to their usual paths. It reuses verified locomotion assets and verifies and imports missing ones from the `offline-bundle/` synced in section 5.2. The script prepares the native IK library, builds the shared AimDK messages and Tracker once, and runs both Pico and locomotion preflights.
+The build verifies the synced model weights under `app/models/`. It reuses verified locomotion assets and verifies and imports missing ones from the `offline-bundle/` synced in section 5.2. The script prepares the native IK library, builds the shared AimDK messages and Tracker once, and runs both Pico and locomotion preflights.
 
 For Pico-only deployments, add `--pico-only` as in section 5.2. The default PC2 build verifies and extracts the bundled ARM64 GPU ONNX Runtime archive (about 512 MiB), reuses a verified extraction, and builds both routes without recompiling ONNX Runtime. `run.sh` supplies NVIDIA CDI devices and mounts the compatible host CUDA 12.6 toolkit and cuDNN 9 runtime. For the optional CPU route, use `SONIC_PC2_BACKEND=cpu` for sync and container creation. An existing GPU container cannot switch backends in place. Desktop simulation remains on CPU.
 
@@ -233,9 +238,10 @@ The GPU preflight runs CUDA inference without starting control. Runtime logs sho
 
 ## 6. Pico teleoperation on hardware
 
+
 ### 6.1 Pico safety notes
 
-- Before testing on the real robot, set up the lifting harness or support required by the vendor, clear the operating area, and confirm the location and operation of the hardware emergency stop. Keep it within reach.
+- Complete section 5 and follow its hardware takeover safety requirements.
 - In an emergency, use the hardware emergency stop first. The software stop gesture is to hold A+X and complete at least three full simultaneous trigger press-and-release cycles within about one second. Continuing to repeat the gesture rapidly escalates to DAMP. In damping, joints remain powered and the robot may slowly sink. The gesture depends on the headset, network, and control path and cannot replace the hardware emergency stop.
 - Follow the order below and the vendor's instructions when starting, stopping, or restoring control.
 
@@ -247,9 +253,9 @@ The GPU preflight runs CUDA inference without starting control. Runtime logs sho
    ./bin/sonic service
    ```
 
-   Keep the terminal open. On Pico, set **PC Service** to the **operator PC's LAN IP**, not the PC2 IP. Connect, select **Full body**, calibrate, and enable **Send Data**.
+   Keep the terminal open. On Pico, set **PC Service** to the **operator PC's LAN IP address**. Set `SOC1_HOST` to the IP address of PC2 on the robot. Connect, select **Full body**, calibrate, and enable **Send Data**.
 
-2. **On the robot · Before startup.** Have on-site staff free compute resources used by the native navigation stack according to the vendor procedure and confirm that the previous control session has exited. Confirm that MC is running normally; the startup script switches to the required mode automatically.
+2. **On the robot · Before startup.** Follow the manufacturer's procedure to free resources used by the native navigation stack and confirm that the previous control session has exited. On the robot's motion-control computer, PC1 (internal address `10.0.1.40`), run `aima em get-app mc` and confirm that MC is `Running`. **Do not stop MC manually.** If it is not running, restore it according to the manufacturer's procedure before continuing. The startup script handles the handoff after the on-site operator confirms it.
 3. **Inside the PC2 container on the robot.** After the shared installation, build, and preflight in section 5.4 pass, start the control stack:
 
    ```bash
@@ -257,10 +263,10 @@ The GPU preflight runs CUDA inference without starting control. Runtime logs sho
    ./bin/sonic stack
    ```
 
-   Startup gracefully stops any KPlanner owned by the current user. If an older tracker or watchdog still uses the ports, startup reports the processes and stops. Shut down the old stack normally and confirm MC handoff before retrying. At `Stop MC and launch policy? [y/N]`, the on-site operator checks the configured `SOC0_HOST`, model, joint configuration, and robot readiness before approving the handoff. Enter `n` to cancel. Keep the SSH terminal open.
+   If an older tracker or watchdog still uses the ports, startup reports the processes and stops. Shut down the old stack normally and confirm MC handoff before retrying. At `Stop MC and launch policy? [y/N]`, the on-site operator checks the configured `SOC0_HOST`, model, joint configuration, and robot readiness before approving the handoff. Enter `n` to cancel. Keep the SSH terminal open.
 
-   Verify that model validation passes, the tracker reports `kind=native_dual_head` and enters `CONTROL`. In Pico Locomotion mode, verify that KPlanner receives robot state and continues publishing references. Check for `FATAL` errors, CUDA load failures, and repeated stale-data warnings before proceeding.
-4. **Operator PC · SONIC root.** Keep the receiver running and start the real-robot sender in a separate terminal. Check that the displayed PC2 address matches `SOC1_HOST`.
+   Verify that model validation passes, the tracker reports `kind=native_dual_head` and enters `CONTROL`. In Pico Locomotion mode, verify that the G1 Planner publishes references. Check for `FATAL` errors, CUDA load failures, and repeated stale-data warnings before proceeding.
+4. **Operator PC · SONIC root.** Keep the receiver running and start the real-robot sender in a separate terminal. Check that the displayed IP address for the robot's PC2 matches `SOC1_HOST`.
 
    ```bash
    ./bin/sonic pico-robot
@@ -279,13 +285,26 @@ The GPU preflight runs CUDA inference without starting control. Runtime logs sho
 
 If handoff times out, keep SSH open, check the MC state on the robot, save the logs, and contact technical support.
 
+### Pico joystick and whole-body tracking
+
+1. Validate in desktop simulation first. Do not use the new path for routine hardware operation before closed-loop acceptance. Update the operator PC and PC2 together. The current Pico entry point echoes Tracker monotonic time to check freshness independently of wall-clock offsets. Keep `x2_debug` feedback reachable and wait for `freshness=robot_feedback` in the sender log. Legacy senders or explicitly disabled feedback still require wall clocks synchronized to within 100 ms.
+2. Once `CONTROL` is ready, press A+B+X+Y to enter `LOCOMOTION`. Release the left trigger, then hold it to enable motion: left stick for forward/backward and lateral movement; right stick left/right to turn. Release the left trigger to stop.
+3. Once stopped, hold the right trigger and press B to switch between `LOCOMOTION` and `WHOLE_BODY`. See [teleoperation controls](usage-examples.md#12-teleoperation-controls).
+
 ## 7. Keyboard locomotion on hardware
 
-Complete desktop closed-loop validation and the PC2 build and preflight in section 5.4. On-site personnel must verify robot support, the test area, the emergency stop, and ownership of joint commands according to the manufacturer's procedures. For the first hardware validation, use the default GPU backend. Add `--plan` to preview startup.
+Complete desktop closed-loop validation and section 5, including its hardware takeover safety requirements. On-site personnel must verify ownership of joint commands according to the manufacturer's procedures. For the first hardware validation, use the default GPU backend. Add `--plan` to preview startup.
 
 **Keyboard locomotion does not stop or restore MC automatically.**
 
-1. **Before startup.** Have on-site staff verify the MC handoff requirements using the vendor procedure. Do not reuse a management address, command, or state label from another device. Do not start if joint-command ownership is uncertain.
+1. **Before startup · Robot PC1 (internal address `10.0.1.40`).** Confirm the robot is secured with fall protection, the hazard zone is clear, and the hardware emergency stop is ready as described in section 5. Have on-site staff stop the native motion controller (MC), then check its state:
+
+   ```bash
+   aima em stop-app mc
+   aima em get-app mc
+   ```
+
+   Confirm MC has stopped and no other joint-command publisher is active before starting keyboard locomotion.
 2. **Inside the PC2 container on the robot.** Use the site’s acceptance procedure after confirming the handoff requirements. Add `--plan` to preview startup. See [keyboard controls](usage-examples.md#2-keyboard-controls-and-modes).
 
    ```bash
@@ -297,13 +316,12 @@ Complete desktop closed-loop validation and the PC2 build and preflight in secti
 
 ## 8. Models required on PC2
 
-In whole-body teleoperation, Pico sends SMPL body data through XRoboToolkit for the SONIC 45K-dual Tracker to follow directly. In Pico Locomotion mode, KPlanner uses `x2_planner_template.onnx` to generate X2 motion references for the same Tracker. The four required ONNX files for both routes total approximately 1.53 GiB.
+Pico whole-body teleoperation still follows SMPL directly. Pico joystick and keyboard share the G1 Planner and retargeting; the three standard ONNX files total about 868 MiB. Closed-loop hardware validation is pending.
 
 | Route | Model | Purpose | Size |
 | --- | --- | --- | ---: |
-| Pico Locomotion | `x2_planner_template.onnx` | KPlanner generates motion references | 701.6 MiB |
 | Pico whole-body teleoperation and Locomotion | `x2_sonic_v16ft8_45000_dual.onnx` | SONIC 45K-dual Tracker computes joint targets by tracking either X2 motion references from the Planner or SMPL body data | 73.5 MiB |
-| Keyboard locomotion | `planner_sonic.onnx` | G1 Planner generates gait references | 738.1 MiB |
+| Pico joystick simulation / keyboard | `planner_sonic.onnx` | G1 Planner generates gait references | 738.1 MiB |
 | Keyboard locomotion | `x2_sonic_v16ft8_45000_g1.onnx` | Gait Tracker supports CPU and standard CUDA | 55.8 MiB |
 | Keyboard locomotion (optional) | `x2_sonic_v16ft8_45000_g1_cuda.onnx` | Tracker model for CUDA Graph | 55.8 MiB |
 

@@ -28,20 +28,26 @@ def sha(path):
 CUDA_GRAPH_MODEL = 'policies/x2_sonic_v16ft8_45000_g1_cuda.onnx'
 
 
-def entries(profile, *, bundle=None):
-    # The locked graph model is optional; the common model supports standard CUDA.
-    return [x for x in json.loads((ROOT/'resources.lock.json').read_text())['files']
-            if profile in x['profiles'] and (x['path'] != CUDA_GRAPH_MODEL
-                or (ROOT / CUDA_GRAPH_MODEL).exists()
-                or (bundle is not None and (bundle / CUDA_GRAPH_MODEL).exists()))]
+def entries(profile, *, bundle=None, planner_only=False):
+    # The CUDA Graph weight is optional; standard CUDA uses the common Tracker.
+    return [item for item in json.loads((ROOT/'resources.lock.json').read_text())['files']
+            if profile in item['profiles']
+            and (not planner_only or item.get('component') != 'tracker')
+            and (item['path'] != CUDA_GRAPH_MODEL or (ROOT / CUDA_GRAPH_MODEL).exists()
+                 or (bundle is not None and (bundle / CUDA_GRAPH_MODEL).exists()))]
+
+
+def target_path(item):
+    if item.get('install_path'):
+        return SONIC_ROOT / item['install_path']
+    return ROOT / item['path']
 
 
 def verify(profile, planner_only=False):
     failures = []
-    selected = [item for item in entries(profile)
-                if not planner_only or not item['path'].startswith('policies/')]
+    selected = entries(profile, planner_only=planner_only)
     for item in selected:
-        path = ROOT/item['path']
+        path = target_path(item)
         if not path.is_file() or path.stat().st_size != item['bytes'] or sha(path) != item['sha256']:
             failures.append(item['path'])
     print(json.dumps(dict(profile=profile, checked=len(selected), passed=not failures,
@@ -49,7 +55,7 @@ def verify(profile, planner_only=False):
     return int(bool(failures))
 
 
-def download(profile):
+def download(profile, planner_only=False):
     lock = json.loads((ROOT / 'resources.lock.json').read_text())
     bundle = SONIC_ROOT / 'offline-bundle'
     unresolved = []
@@ -62,16 +68,19 @@ def download(profile):
         app_lock, app_manifests = load_assets(SONIC_ROOT)
         operator_spec = app_lock['assets']['operator-resources']
         operator_manifest = app_manifests['operator-resources']
-        for item in entries(profile, bundle=bundle):
+        for item in entries(profile, bundle=bundle, planner_only=planner_only):
             relative = item['path']
-            target = ROOT / relative
-            if not target.resolve().is_relative_to(ROOT):
+            target = target_path(item)
+            if not target.resolve().is_relative_to(SONIC_ROOT):
                 raise ValueError(f'Resource path escapes the project: {relative}')
             if target.exists():
                 if target.is_file() and target.stat().st_size == item['bytes'] and sha(target) == item['sha256']:
                     continue
-                raise ValueError(f'Existing resource differs: {relative}')
+                hint = '; run git lfs pull' if item.get('install_path') else ''
+                raise ValueError(f'Existing resource differs: {target.relative_to(SONIC_ROOT)}{hint}')
             candidates = [bundle / relative, ROOT.parent / relative]
+            if item.get('legacy_path'):
+                candidates.extend((ROOT / item['legacy_path'], SONIC_ROOT.parent / 'x2-locomotion' / item['legacy_path']))
             extra = SONIC_ROOT.parent
             candidates.append(extra / 'x2-locomotion' / relative)
             if relative.startswith('x2_urdf/'):
@@ -98,6 +107,8 @@ def download(profile):
                     print(f'校验通过，开始解压步态资源包：{archive.name}', flush=True)
                     unpack_archive(archive, dict(architecture='app', files=packaged_files, symlinks={}), stage)
                 source = stage / 'app/locomotion' / relative
+            if source is None and item.get('install_path'):
+                raise ValueError(f'Missing LFS model: {item["install_path"]}; run git lfs pull in the SONIC checkout')
             if source is None:
                 url = lock['download_urls'].get(relative)
                 for prefix, base in lock['download_prefixes'].items():
@@ -125,7 +136,7 @@ def download(profile):
                 temporary.unlink(missing_ok=True)
     if unresolved:
         raise ValueError('Place matching files under offline-bundle/ in the SONIC root:\n  ' + '\n  '.join(unresolved))
-    return verify(profile)
+    return verify(profile, planner_only)
 
 
 def main():
@@ -134,22 +145,23 @@ def main():
     for name in ('download', 'import', 'verify'):
         p = sub.add_parser(name)
         p.add_argument('--profile', choices=('cpu', 'cuda'), default='cpu')
+        p.add_argument('--planner-only', action='store_true')
         if name == 'import':
             p.add_argument('bundle', type=Path, help='Unpacked approved bundle, same relative layout as the lock file')
     args = parser.parse_args()
     if args.command == 'verify':
-        return verify(args.profile)
+        return verify(args.profile, args.planner_only)
     if args.command == 'download':
         try:
-            return download(args.profile)
+            return download(args.profile, args.planner_only)
         except (OSError, ValueError, subprocess.CalledProcessError) as exc:
             parser.exit(1, f'{exc}\n')
     source_root = args.bundle.resolve(strict=True)
     plan = []
-    for item in entries(args.profile, bundle=source_root):
+    for item in entries(args.profile, bundle=source_root, planner_only=args.planner_only):
         source = (source_root/item['path']).resolve(strict=True)
-        target = ROOT/item['path']
-        if not source.is_relative_to(source_root) or not target.resolve().is_relative_to(ROOT):
+        target = target_path(item)
+        if not source.is_relative_to(source_root) or not target.resolve().is_relative_to(SONIC_ROOT):
             raise ValueError('Resource path escapes the bundle or repository')
         if source.stat().st_size != item['bytes'] or sha(source) != item['sha256']:
             raise ValueError('Resource checksum differs: '+item['path'])
@@ -171,7 +183,7 @@ def main():
             os.link(temporary, target)
         finally:
             temporary.unlink(missing_ok=True)
-    return verify(args.profile)
+    return verify(args.profile, args.planner_only)
 
 
 if __name__ == '__main__':

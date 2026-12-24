@@ -37,11 +37,9 @@ else:
 ROS = Path("/opt/ros/humble")
 TRACKER = WS / "install/lib/agi_x2_deploy_onnx_ref/x2_deploy_onnx_ref"
 PY = str(ROOT / "bin/python")
-DUAL = APP / "policies/x2_sonic_v16ft8_45000_dual.onnx"
+DUAL = APP / "models/x2_sonic_v16ft8_45000_dual.onnx"
 # Native dual-head mode ignores --model for inference; use the dual graph as bootstrap.
 MODEL = DUAL
-PLANNER = APP / "planner_stack/models/planner_onnx/x2_planner_template.onnx"
-ANCHOR = APP / "planner_stack/models/kplanner_idle_anchor_g1teleop_v3_roll0.pkl"
 TUNING = APP / "gear_sonic_deploy/configs/real_deploy_tuning/kp22_baseline.yaml"
 from assets import install_assets, sha, verify_assets
 from sonic_session_lock import replace_session
@@ -62,6 +60,13 @@ def caller_path(value):
 
 def prepare_assets(role, models_only=False):
     install_assets(ROOT, role, models_only=models_only)
+    shared_planner_resources('download')
+
+def shared_planner_resources(action):
+    subprocess.run([PY, str(APP / 'locomotion/scripts/import_assets.py'), action,
+                    '--profile', 'cuda' if ARCH == 'aarch64' and not CPU_PC2 else 'cpu',
+                    '--planner-only'], check=True)
+
 
 
 def config(path=None):
@@ -131,11 +136,9 @@ def baseline_env():
     e.update(
         PC2_PREFIX=str(APP),
         X2_REPO_ROOT=str(APP),
-        KPLANNER_PYTHON=PY,
         X2_RITUAL_MODEL=str(DUAL),
         X2_RITUAL_TUNING=str(TUNING),
         X2_TRACKER_ORT_ROOT=str(ORT),
-        KPLANNER_TAPE_DIR=str(ROOT / "logs/planner_tapes"),
     )
     e.pop("X2_WB_TOKEN_MODEL", None)
     e.pop("X2_WB_TOKENIZER", None)
@@ -228,6 +231,7 @@ def preflight(role):
         fail(f"{role} 需要 {expected}，当前为 {ARCH}")
     check_build()
     check_hashes()
+    shared_planner_resources("verify")
     env = runtime_env(sim=role == "operator", cfg=config() if role == "pc2" else None)
     linked = subprocess.run(["ldd", str(TRACKER)], env=env, check=True, text=True, capture_output=True)
     if "not found" in linked.stdout:
@@ -342,7 +346,7 @@ def reclaim_old_pico_stack(commands, *, sim=False):
 
 def sim_component_markers():
     return [
-        str(APP / "gear_sonic/scripts/pc2_kplanner_onnx.py"),
+        str(APP / "locomotion/scripts/g1_reference_stream.py"),
         str(APP / "gear_sonic_deploy/scripts/x2_pose_watchdog.py"),
         str(APP / "gear_sonic_deploy/scripts/x2_mujoco_ros_bridge.py"),
         str(TRACKER),
@@ -634,48 +638,13 @@ def tracker_command(log, plan=False):
     return cmd
 
 
-def planner_command(sim):
-    cmd = [
-        PY,
-        str(APP / "gear_sonic/scripts/pc2_kplanner_onnx.py"),
-        "--onnx",
-        str(PLANNER),
-        "--planner-mode",
-        "slow_walk",
-        "--cmd-bind",
-        "--replan-threshold-frames",
-        "48",
-        "--warmup-qpos",
-        str(ANCHOR),
-        "--primitives-pkl",
-        str(APP / "planner_stack/models/x2_planner_primitives.pkl"),
-        "--dances-dir",
-        str(APP / "planner_stack/models/dances_x2m2"),
-        "--playing-yaw-resync-dps",
-        "10",
-    ]
-    if sim:
-        cmd += [
-            "--pub-host",
-            "127.0.0.1",
-            "--pub-port",
-            "5656",
-            "--cmd-port",
-            "5663",
-            "--arm-port",
-            "5672",
-            "--clip-cmd-port",
-            "5668",
-            "--clip-bind-host",
-            "127.0.0.1",
-            "--scan-guard-port",
-            "0",
-            "--x2-debug-port",
-            "5657",
-        ]
-    elif not CPU_PC2:
-        cmd += ["--ort-gpu"]
-    return cmd
+def planner_command(sim, log):
+    return [PY, str(APP / 'locomotion/scripts/g1_reference_stream.py'),
+            '--pico-input', '--estop-on-exit', '--command-port', '5663' if sim else '5563',
+            '--pico-hand-port', '5672' if sim else '5572', '--port', '5656' if sim else '5556',
+            '--operator-support', 'simulation' if sim else 'hardware', '--mode', '1',
+            '--provider', 'cpu' if sim or CPU_PC2 else 'cuda',
+            '--g1-horizon-policy', 'natural', '--output', str(log / 'planner')]
 
 
 def watchdog_command(sim):
@@ -706,10 +675,10 @@ def watchdog_command(sim):
         str(5657 if sim else 5557),
         "--downstream-host",
         "127.0.0.1",
-    ]
+    ] + ([] if sim else ["--require-live-upstream"])
 
 
-def wait_listener(port, processes, check_stop, timeout=60):
+def wait_listener(port, processes, check_stop, timeout=60, ready_log=None):
     end = time.monotonic() + timeout
     while time.monotonic() < end:
         check_stop()
@@ -721,7 +690,7 @@ def wait_listener(port, processes, check_stop, timeout=60):
             ln.split()[3].endswith(":" + str(port))
             for ln in r.stdout.splitlines()
             if len(ln.split()) > 3
-        ):
+        ) and (ready_log is None or '50 Hz reference; source=' in ready_log.read_text(errors='replace')):
             return
         time.sleep(0.25)
     fail(f"等待端口 {port} 超时，检查本次日志")
@@ -862,7 +831,7 @@ def _stack(sim, headless=False, plan=False):
     group = "sim_" if sim else cfg["ROBOT_NAME"] + "_"
     # Tracker needs the path when rendering --plan; do not make directories there.
     log = run_log_path(group)
-    cmds = [("planner", planner_command(sim)), ("watchdog", watchdog_command(sim))]
+    cmds = [("planner", planner_command(sim, log)), ("watchdog", watchdog_command(sim))]
     if sim:
         b = [
             PY,
@@ -913,6 +882,7 @@ def _stack(sim, headless=False, plan=False):
         return
     check_build()
     check_hashes()
+    shared_planner_resources("verify")
     if sim and not headless and not os.environ.get("DISPLAY"):
         fail("没有 DISPLAY，无法显示窗口；在桌面终端启动或使用 --headless")
     ports = (
@@ -1026,7 +996,8 @@ def supervise_stack(cmds, env, log, sim):
                 report(f"{name} PID {p.pid} -> {path}")
                 check_stop()
                 if name == "planner":
-                    wait_listener(5656 if sim else 5556, procs, check_stop)
+                    wait_listener(5656 if sim else 5556, procs, check_stop,
+                                  timeout=240, ready_log=path)
                 elif name == "watchdog":
                     wait_listener(5658 if sim else 5558, procs, check_stop)
                 elif name == "bridge":
@@ -1232,7 +1203,7 @@ def main():
     a.add_argument("--role", choices=["operator", "pc2"], required=True)
     a.add_argument("--full", action="store_true", help="保留兼容参数，始终执行完整预检")
     sub.add_parser("verify")
-    sub.add_parser("models", help="准备 KPlanner 并校验 SONIC 模型")
+    sub.add_parser("models", help="准备 Pico Tracker 和共享 G1 Planner")
     sub.add_parser("prepare-assets", help="准备本端资源")
     for name in ["sim", "stack"]:
         a = sub.add_parser(name)
@@ -1254,6 +1225,7 @@ def main():
         preflight(args.role)
     elif args.cmd == "verify":
         check_hashes()
+        shared_planner_resources("verify")
     elif args.cmd in ("models", "prepare-assets"):
         role = "operator" if ARCH == "x86_64" else "pc2"
         prepare_assets(role, args.cmd == "models")

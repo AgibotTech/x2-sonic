@@ -2,7 +2,7 @@
   "version": "1.0.2",
   "files": {
     ".gitattributes": {
-      "sha256": "cb5fe327bd4a4bfccb6f9c3bd6f6b3c23d2f352d2d00e0768b8342cfec9c1ea9",
+      "sha256": "214e291952e46952b20f490f5711d2f1624565279e8c021adba5d0dbe35d8a14",
       "roles": [
         "operator",
         "pc2"
@@ -10,7 +10,7 @@
       "executable": false
     },
     ".gitignore": {
-      "sha256": "129f699d6f77361881857c11afe5b12cee3e9490c9056564165da40f3eaca09c",
+      "sha256": "991c9636a8a1e6699f40905f33df1b7fa7f6d1bddf86db0e98cef628b71aa678",
       "roles": [
         "operator",
         "pc2"
@@ -34,7 +34,7 @@
       "executable": false
     },
     "ASSETS.lock.json": {
-      "sha256": "4a3483e8f72813022576a864c9018794c99de7a2a3a2452184da1310f6ff889b",
+      "sha256": "cfe0f7ce92f209997145813dd011ddf22d2fe370af7afaa40126170b80d630f0",
       "roles": [
         "operator",
         "pc2"
@@ -50,7 +50,7 @@
       "executable": false
     },
     "README-cn.md": {
-      "sha256": "688c46e46ce7cd59ddd395f7c9bbcf5325feb9572d47f7a465be30c79d7b03a1",
+      "sha256": "ef6e973d14d17271394f25402ed5952075daa3359dcec8930482e7e86a8af98d",
       "roles": [
         "operator",
         "pc2"
@@ -58,7 +58,7 @@
       "executable": false
     },
     "README.md": {
-      "sha256": "b46d62509d6fcda3d800be2f3fcafb877c18fe724903cfe5756147afdeb4a6b2",
+      "sha256": "f02591b94db54527908f6e952a7d20c9e8cd495e0559a77cecd81013e65d0bd2",
       "roles": [
         "operator",
         "pc2"
@@ -74,7 +74,7 @@
       "executable": false
     },
     "THIRD_PARTY_NOTICES-cn.md": {
-      "sha256": "22490ebda9e59a07e20499621711688b607761aa81c578f50c7821c647784991",
+      "sha256": "ac8a699bec243e8bafe825e6059fa0df179368922cc78c6aac0d1fdf928468f7",
       "roles": [
         "operator",
         "pc2"
@@ -82,7 +82,7 @@
       "executable": false
     },
     "THIRD_PARTY_NOTICES.md": {
-      "sha256": "501cdbebac2efe27ce199a7874cd983f4707bbe092edb39ee8dbc3f59af3b12b",
+      "sha256": "5b310110518d4486b42649b4d2044716a602dc550ece4b27c83c24723208959a",
       "roles": [
         "operator",
         "pc2"
@@ -304,8 +304,16 @@
       ],
       "executable": false
     },
+    "app/gear_sonic/scripts/pico_g1_commands.py": {
+      "sha256": "01253af96204cd2fb2ab5e7f92405d27c2de67f46f942146a3936a731b86bdbb",
+      "roles": [
+        "operator",
+        "pc2"
+      ],
+      "executable": false
+    },
     "app/gear_sonic/scripts/pico_intent_sender.py": {
-      "sha256": "b1ac89b962ac462de2c4525266931c7c835afe40879e4150b16d565f0c44cc07",
+      "sha256": "27ee7131ddbf371b3240905393d8a4e4bded15cea1556de82e6410494fed5809",
       "roles": [
         "operator",
         "pc2"
@@ -520,7 +528,7 @@
       "executable": false
     },
     "app/gear_sonic_deploy/container/build.sh": {
-      "sha256": "9eaf3507c71f7ca257252f17db42d93931080ea161f2e1061bd2b16809840318",
+      "sha256": "0dd448facb94209698a91c5587d53a8c50b8d4024613e9c5f56e9869222b8739",
       "roles": [
         "pc2"
       ],
@@ -612,7 +620,7 @@
       "executable": false
     },
     "app/gear_sonic_deploy/scripts/x2_pose_watchdog.py": {
-      "sha256": "69b8b3ddf77d044f5528f50bb6f77d56affe90dc923befc0f0e50c15ab761375",
+      "sha256": "6cc67265822cff4f5adba7bd6fcdb294842e833e149bd3849674c6736b92df4e",
       "roles": [
         "operator",
         "pc2"
@@ -1308,7 +1316,7 @@
       "executable": false
     },
     "app/gear_sonic_deploy/start_x2_deploy_ritual.sh": {
-      "sha256": "d2c7b527fd3ca64b301bc4c0ff0241a3dae212bfdbf520b48ff6f1775cff7c1c",
+      "sha256": "009be6dbcec3eef3dd7d5ec3b350bdc4c77f8495b7d474af68cec4e6d498174b",
       "roles": [
         "operator",
         "pc2"
@@ -1412,7 +1420,7 @@
       "executable": false
     },
     "app/locomotion/resources.lock.json": {
-      "sha256": "f2b8e9ce11ce8206617354fbee80578fca9f2a5716f3c72f38604d6129cf465d",
+      "sha256": "111a54194abdcc641efc4addd5fcf42e40cbd6db826021fce05c6b1a08822671",
       "roles": [
         "operator",
         "pc2"
@@ -1444,7 +1452,7 @@
       "executable": false
     },
     "app/locomotion/scripts/g1_reference_stream.py": {
-      "sha256": "a2988b7f9c7eb817050305796ba3efa079cc9ed344e38e6408c7b2dccca219e3",
+      "sha256": "89e414fc6dfbfa3ebfdd162eec483d9b65bfe20f4c2a19a91faca3630a6fd317",
       "roles": [
         "operator",
         "pc2"
@@ -1452,7 +1460,7 @@
       "executable": false
     },
     "app/locomotion/scripts/import_assets.py": {
-      "sha256": "da43b02526d0372f716725690fc8e9d077a144027af01333a2e577113cefb8cf",
+      "sha256": "c83768971cd389bc40971b0b577f67d4237b8e21ec8645f8d6d554e23ee96f73",
       "roles": [
         "operator",
         "pc2"
@@ -1596,7 +1604,7 @@
       "executable": false
     },
     "app/locomotion/scripts/sonic.py": {
-      "sha256": "63aa2aa97ff49140de35c3ed08d75c92ec90e507ca642a7bcb50aa7624531ead",
+      "sha256": "33ed96652e10cd461087d674af4fc461bd7cc109fb4562a6894a808ffca93565",
       "roles": [
         "operator",
         "pc2"
@@ -1652,7 +1660,7 @@
       "executable": false
     },
     "app/locomotion/tools/sonic_g1_retarget_x2_planner.py": {
-      "sha256": "1935e92bd11048b519d026be2dbe73cbf5a5131e00f23b7efc62e5dff12203f6",
+      "sha256": "f76dd6183a5d9108152f67cf85ae4b8ba5024ff96550a6168164f52c680ca89b",
       "roles": [
         "operator",
         "pc2"
@@ -1676,7 +1684,7 @@
       "executable": false
     },
     "app/locomotion/tools/sonic_planner_probe.py": {
-      "sha256": "bf5a0180895c851bdc356573fc1bc31dfd3a34f53f8490250ddb98b0e69a34dc",
+      "sha256": "dc434fb7ca3d401c8154e7eb2e7bbae117db5076ebf376c58546f474ef3e71a1",
       "roles": [
         "operator",
         "pc2"
@@ -1868,7 +1876,7 @@
       "executable": false
     },
     "app/locomotion/x2_deploy_pkg/sonic_deploy_planner.py": {
-      "sha256": "135d92986076830548704c3a1cb56f6fdae7002a4204e80ee4878afd68076ec4",
+      "sha256": "fe1dc7c8dce376410b42206ae50303400cf91b651800e3c049839ac818301451",
       "roles": [
         "operator",
         "pc2"
@@ -1933,22 +1941,6 @@
     },
     "app/locomotion/x2_deploy_pkg/sonic_standing_pose.py": {
       "sha256": "5c244f6a9f40374ac5a694500a0a6ca72cabe91ec48c24e37d19c64d610e16f9",
-      "roles": [
-        "operator",
-        "pc2"
-      ],
-      "executable": false
-    },
-    "app/planner_stack/models/kplanner_idle_anchor_g1teleop_v3_roll0.pkl": {
-      "sha256": "9a78cec8101496c634f0e0d798a64253adc6bb0eac3c68ae708eb73cadbc0fe6",
-      "roles": [
-        "operator",
-        "pc2"
-      ],
-      "executable": false
-    },
-    "app/planner_stack/models/x2_planner_primitives.pkl": {
-      "sha256": "2b96f880b8e73ccea4e835331af6f383abb922b689d0ef252b09db2bb2fb2c57",
       "roles": [
         "operator",
         "pc2"
@@ -2043,7 +2035,7 @@
       "executable": false
     },
     "bin/assets.py": {
-      "sha256": "9bdb27b3a9dc757a6a6b7eb9b1357b19577159cdadba869197d4f7b91d9dadc4",
+      "sha256": "695458acf1ccf48fe65141736aace0c1a81abd4cd425823bd615fce226c7b223",
       "roles": [
         "operator",
         "pc2"
@@ -2075,7 +2067,7 @@
       "executable": true
     },
     "bin/sonic.py": {
-      "sha256": "b8b8728ee61f0a658e43481b97578b780d06c1d7489336577b48eecec1273abd",
+      "sha256": "28aefb453649de847b7e45871a0a36425d579a18c423c5a2558a3735fde947f6",
       "roles": [
         "operator",
         "pc2"
@@ -2083,7 +2075,7 @@
       "executable": false
     },
     "config/effective_env.json": {
-      "sha256": "5f570b108987801c43d31eff7c694a5db221c8563d1932d1099bb852e28fa476",
+      "sha256": "e81b7c54b6128243077cf9624c5cc2a44b965e55ddeb6055e94f36a8d33a6f5a",
       "roles": [
         "operator",
         "pc2"
@@ -2091,7 +2083,7 @@
       "executable": false
     },
     "docs/cn/architecture.md": {
-      "sha256": "2c3db78fb3378f1eeefadf2de0c213851431e551f195e8a4402e43104edba613",
+      "sha256": "621cc7e3aed85f7e66290edac6d95656b57993d68ba1a05409cf96660c34a33e",
       "roles": [
         "operator",
         "pc2"
@@ -2099,7 +2091,7 @@
       "executable": false
     },
     "docs/cn/faq.md": {
-      "sha256": "4d41b9d8e425830cc916908faafb83ebe5201dd4cffd6a279e45792bfc5480ac",
+      "sha256": "df054405603544bd4e11aebdbc1094df11e19831224252df6e70ec0e0aada470",
       "roles": [
         "operator",
         "pc2"
@@ -2107,7 +2099,7 @@
       "executable": false
     },
     "docs/cn/getting-started.md": {
-      "sha256": "f374eb53076f1310f3ec96416748108c4cd1842619ac24e3d48665fc78747f3c",
+      "sha256": "1119a93fb4406b12d37bc164fe4761629757caf9395d7dee3aebe5091a238ccb",
       "roles": [
         "operator",
         "pc2"
@@ -2115,7 +2107,7 @@
       "executable": false
     },
     "docs/cn/interfaces.md": {
-      "sha256": "51741548321934ee73cdcc27502f04316c2ecae4fd527eb8f88dc11ea15b2759",
+      "sha256": "fbaad865403f0b9e7207451aa8b7be9637560cc79d897c439488a76cf9deafbe",
       "roles": [
         "operator",
         "pc2"
@@ -2123,7 +2115,7 @@
       "executable": false
     },
     "docs/cn/usage-examples.md": {
-      "sha256": "c5cb41545003602b6c7dadc9803a1d6ebe0c0d5e2c0939c564a39fcdae7c6fe3",
+      "sha256": "3c171c9b192fdaafa8596a1f1a9491e4238b48ffbe54637cedd0cf8b39f8f5e4",
       "roles": [
         "operator",
         "pc2"
@@ -2131,7 +2123,7 @@
       "executable": false
     },
     "docs/en/architecture.md": {
-      "sha256": "3fb01cac1e8c7f214214f81150215c2690d16247b0a3a77adfcee212e04246ca",
+      "sha256": "56e65cf1253818795d0a05484dbc12295baf0459f2b3f9bf1bb1e98f63528f19",
       "roles": [
         "operator",
         "pc2"
@@ -2139,7 +2131,7 @@
       "executable": false
     },
     "docs/en/faq.md": {
-      "sha256": "d1ddc44263ee315e5e80368fbfe939f76b0199fab0c01c765865845df4b5cbf9",
+      "sha256": "ee1e1b5001cf58296cb2bb800a0ecfdf56354a4823b266a0ca743a3eb4ceef72",
       "roles": [
         "operator",
         "pc2"
@@ -2147,7 +2139,7 @@
       "executable": false
     },
     "docs/en/getting-started.md": {
-      "sha256": "adef8ddc2af7c8a41144c8227d0f2f7363762c4be24fa9a30eee0cdf7710d010",
+      "sha256": "c85317c2d423b692c51b2193f66a9773c6b073f9356a7e831ae137a8e715213f",
       "roles": [
         "operator",
         "pc2"
@@ -2155,7 +2147,7 @@
       "executable": false
     },
     "docs/en/interfaces.md": {
-      "sha256": "b848044d705a91da40f99bdf34bd76cc253536f21337bac577bd6188e4b7257c",
+      "sha256": "78a1825302a7d5cd08016e460e46166d00cba962b3b9b2f976bfb19723ada515",
       "roles": [
         "operator",
         "pc2"
@@ -2163,7 +2155,7 @@
       "executable": false
     },
     "docs/en/usage-examples.md": {
-      "sha256": "d8ff892fa311f3e12fd0344e345df41fe42c189874e8e424155a27dc3686622e",
+      "sha256": "b10ee6e3c510deb7cda127a4a7dfb6fbc949d348ca1beadd231f7e945a8327d5",
       "roles": [
         "operator",
         "pc2"
@@ -2442,8 +2434,15 @@
       ],
       "executable": false
     },
+    "tests/test_pico_g1_commands.py": {
+      "sha256": "01f433155f547a9fa3b43a70b0899606837f4dcba11e3ee0cfe4e125c00352e6",
+      "roles": [
+        "operator"
+      ],
+      "executable": false
+    },
     "tools/build-pc.sh": {
-      "sha256": "f958f96ec75a6d38c9c6b448ef560c8a878f7ac5dc0c26c728fb2d6c74e14688",
+      "sha256": "2659b2a4b3fc69995e72c20d2fdffd407b2cd2036025b74702f60c593228ec20",
       "roles": [
         "operator"
       ],
@@ -2457,7 +2456,7 @@
       "executable": false
     },
     "tools/copy-robot.sh": {
-      "sha256": "7e8f2af3f9cbea171d765cd01689d4aae218d548ae8e96887ace03327aeeb968",
+      "sha256": "dcaba99158a782f5c417af6bef3022301f41ae3d17fea3bdd5251ae5c0d38994",
       "roles": [
         "operator"
       ],

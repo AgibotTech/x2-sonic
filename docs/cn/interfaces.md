@@ -19,7 +19,7 @@ Pico 通过 XRoboToolkit 向操作电脑发送头显、手柄和身体追踪数�
 | 配置项 | 填写内容 |
 | --- | --- |
 | `ROBOT_NAME` | 设备名称，用于标识日志，例如 `x2` |
-| `SOC1_HOST` | 机器人 PC2 的局域网 IP，操作电脑须能访问该地址 |
+| `SOC1_HOST` | 机器人端 PC2 的 IP 地址，操作电脑须能访问该地址 |
 | `SOC1_USER` | PC2 的 SSH 用户名，默认 `agi` |
 | `SOC0_HOST` | AimDK 运控计算单元 PC1 的 IP，由设备网络配置确定；不同机器人地址可能不同，请在 PC2 上核对路由和 PC1 地址，不要假设固定默认值 |
 | `SOC0_EM_PORT` | PC1 上 MC 的环境管理器（EM）HTTP 端口（脚本内部保留 PC1 兼容别名），默认 `50080`，以设备配置为准 |
@@ -30,6 +30,14 @@ Pico 通过 XRoboToolkit 向操作电脑发送头显、手柄和身体追踪数�
 运行工具 1.0.2 的消息子集与 AimDK `dev-v1.2.0` 对齐，包含 21 个消息和 2 个服务。机器人 HAL 与两端运行环境须使用匹配版本。
 
 PC2 接收操作电脑的遥操作意图，通过 ROS 2 与厂商 HAL/MC 交换状态和控制数据。`SOC1_HOST` 对应 PC2，`SOC0_HOST` 对应 PC1；`SOC0`、`SOC1` 是脚本配置前缀，不是 AimDK 的 PC 编号。
+
+### 1.4 Pico 指令新鲜度
+
+移动指令经 ZMQ PUB/SUB 的 `planner_cmd` 通道发送到 PC2 的 `5563`（仿真 `5663`），两帧为 `[topic, JSON]`。保留 `source=vr`、`sent_at`、`intent`、`magnitude` 与摇杆字段；当前发送器增加 `robot_monotonic_s`，原样回传最近 `x2_debug.ros_timestamp` 的 Tracker 单调时钟值。该字段虽然在调试帧中名为 `ros_timestamp`，实际由 C++ `steady_clock` 产生。Tracker 与 Planner 必须运行在同一台 PC2；不要填写操作电脑自己的单调时钟。
+
+Planner 用本机单调时钟减去回传值，得到包含反馈往返和排队的保守包龄；移动包允许最多 350 ms，剩余控制 TTL 为 `450 ms − 包龄`。手指消息同样回传该值，允许最多 450 ms。系统墙钟偏差不再影响当前协议。反馈缺失、过期或来自未来时拒收，不会放宽为到达即新鲜。显式设置 `--x2-debug-port 0` 时使用旧墙钟校验，仍要求时钟同步。
+
+`planner.log` 中的 `[pico_rx]` 每秒最多输出一行：`rx`、`decoded`、`applied`、`rejected`、`blocked` 分别统计收到、解码通过、实际应用、协议/时间拒绝和门控阻断。`state` 会指出 `no_packets`、`waiting_robot_feedback`、`wait_tracker_ready`、`release_left_trigger` 等原因；退出后的 `planner/planner_timing.json` 在 `pico_input` 中保留分类计数。真机就绪后，或 Planner 自动回零恢复后，须先松开左扳机，再按住操作；旧的持续摇杆指令不会自动恢复运动。
 
 ## 2. 步态 ROS 话题、服务和消息
 

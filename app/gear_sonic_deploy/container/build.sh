@@ -94,12 +94,12 @@ fi
 if [[ $route != --locomotion ]]; then
     "$ROOT/bin/sonic" models
 fi
+profile=cpu
+if [[ $SONIC_PC2_BACKEND == gpu ]]; then profile=cuda; fi
 if [[ $route != --pico-only ]]; then
-    profile=cpu
-    if [[ $SONIC_PC2_BACKEND == gpu ]]; then profile=cuda; fi
     "$ROOT/bin/sonic" locomotion assets download --profile "$profile"
-    "$ROOT/bin/sonic" locomotion build-native
 fi
+"$ROOT/bin/sonic" locomotion build-native
 "$ROOT/runtime/scripts/build.sh" "${build_args[@]}"
 if [[ $route != --locomotion ]]; then
     "$ROOT/bin/sonic" preflight --role pc2 --full

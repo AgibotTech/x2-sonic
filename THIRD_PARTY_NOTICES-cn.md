@@ -28,7 +28,15 @@ PC2 CPU 依赖包含 [ONNX Runtime](https://github.com/microsoft/onnxruntime) �
 
 ## 2. 模型权重
 
-SONIC 45k 和 KPlanner 的 ONNX 权重不随源码分发，也不适用本项目的木兰宽松许可证第 2 版。`./bin/sonic models` 从上游 [GitHub 仓库](https://github.com/meetsitaram/GR00T-WholeBodyControl-X2/tree/29066c7ca41126ad5299f0515fbb01d9f982bb65/gear_sonic_deploy/models)的固定提交下载 SONIC 45k，从 Hugging Face 的 [TinkerBuggy 模型页](https://huggingface.co/tinkerbuggy/sonic-x2)按固定修订下载 KPlanner，并校验 SHA-256。版本与校验值见 [`ASSETS.lock.json`](ASSETS.lock.json)。模型权重的授权仍待核实；公开可下载不代表已获授权，使用或再分发前需取得适用授权。
+模型权重不适用本项目的木兰宽松许可证第 2 版。下列权重的使用、托管及再分发授权需分别核实；可公开下载并不代表可上传到 Git LFS 或公开仓库。
+
+| 文件 | 上游固定版本 | 用途 |
+| --- | --- | --- |
+| `app/models/planner_sonic.onnx` | [NVIDIA GEAR-SONIC `6733128`](https://huggingface.co/nvidia/GEAR-SONIC/tree/6733128a3d8a523b1418b06bca3cdf61c8b0987f) | Pico 摇杆和键盘共用的 G1 Planner |
+| `app/models/x2_sonic_v16ft8_45000_dual.onnx` | [GR00T-WholeBodyControl-X2 `29066c7`](https://github.com/meetsitaram/GR00T-WholeBodyControl-X2/tree/29066c7ca41126ad5299f0515fbb01d9f982bb65/gear_sonic_deploy/models) | Pico 双头 Tracker（全身 SMPL／姿态参考） |
+| `app/models/x2_sonic_v16ft8_45000_g1.onnx` | [GR00T-WholeBodyControl-X2 `29066c7`](https://github.com/meetsitaram/GR00T-WholeBodyControl-X2/tree/29066c7ca41126ad5299f0515fbb01d9f982bb65/gear_sonic_deploy/models) | 键盘步态的 X2 Tracker，不是 G1 Planner |
+
+大小和 SHA-256 见 `ASSETS.lock.json` 和 `app/locomotion/resources.lock.json`。
 
 ## 3. cnpy MIT 许可
 

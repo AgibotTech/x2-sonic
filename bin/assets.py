@@ -320,6 +320,9 @@ def install_assets(root, role, offline=False, archives=None, models_only=False):
             else:
                 print(f"Resource {name}: already verified", flush=True)
                 continue
+            if spec.get('repository_model'):
+                raise ValueError('Missing or invalid LFS model: '
+                                 + next(iter(manifest['files'])) + '; run git lfs pull')
             downloaded = resource_download(name, spec, lock, root, offline, archives)
             with tempfile.TemporaryDirectory(prefix=".asset-stage-", dir=root) as temporary:
                 stage = Path(temporary)

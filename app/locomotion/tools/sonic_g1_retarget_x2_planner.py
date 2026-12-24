@@ -364,6 +364,44 @@ class Planner:
         self.calls: list[dict] = []
         self.retargets: list[dict] = []
 
+    def context_with_x2_standing_arms(self, context: np.ndarray, x2_pose: np.ndarray) -> np.ndarray:
+        """Match X2 upper-arm and forearm directions in the G1 torso frame."""
+        from scipy.optimize import least_squares
+
+        src, dst = self.engine.src, self.engine.dst
+        result = context.copy()
+        pose = result[0].astype(np.float64, copy=True)
+        dst.set(x2_pose)
+
+        def arm_directions(robot, side, wrist):
+            p = robot.data.xpos
+            torso = robot.data.xmat[robot.body('torso_link')].reshape(3, 3)
+            shoulder = p[robot.body(side + '_shoulder_pitch_link')]
+            elbow = p[robot.body(side + '_elbow_link')]
+            hand = p[robot.body(wrist)]
+            segments = np.stack((elbow - shoulder, hand - elbow))
+            return (segments / np.linalg.norm(segments, axis=1, keepdims=True)) @ torso
+
+        for side, src_wrist, dst_wrist in zip(
+                ('left', 'right'), self.engine.source_wrists, self.engine.target_wrists):
+            target = arm_directions(dst, side, dst_wrist)
+            joints = [src.joint_names.index(f'{side}_{name}_joint') for name in
+                      ('shoulder_pitch', 'shoulder_roll', 'shoulder_yaw', 'elbow')]
+            indices = src.qadr[joints]
+            bounds = src.limits[joints].T
+            start = np.clip(pose[indices], *bounds)
+
+            def error(angles):
+                pose[indices] = angles
+                src.set(pose)
+                return np.r_[(arm_directions(src, side, src_wrist) - target).ravel(),
+                             .005 * (angles - start)]
+
+            fit = least_squares(error, start, bounds=bounds, max_nfev=20)
+            pose[indices] = fit.x
+            result[:, indices] = fit.x
+        return result
+
     def predict(self, context: np.ndarray, intent: G1Intent, *, min_tokens: int = 6) -> np.ndarray:
         if not isinstance(min_tokens, int) or not 6 <= min_tokens <= self.max_tokens:
             raise ValueError("min_tokens must be an integer in [6, max_tokens]")
@@ -427,16 +465,8 @@ class Planner:
         # output cannot cover the horizon, retain bounded continuation below.
         # Length also conditions the learned motion. Keep the original policy
         # by default: forcing longer segments can reduce locomotion speed.
-        # Pure lateral commands are the real-time-sensitive case on X2:
-        # natural token selection often returns a short segment, causing two
-        # or three full ONNX continuations before the next replan boundary.
-        # Ask for the complete horizon in the first call only for mode-1
-        # pure lateral translation; preserve the configured policy otherwise.
-        lateral_only = (intent.command.motion_mode == 1
-                        and abs(intent.command.vy) > 1e-6
-                        and abs(intent.command.vx) <= 1e-6)
         min_tokens = (min(self.max_tokens, max(6, math.ceil(required_frames / 4)))
-                      if self.horizon_policy == "minimum" or lateral_only else 6)
+                      if self.horizon_policy == "minimum" else 6)
         result = self.predict(context, intent, min_tokens=min_tokens)
         for _ in range(6):
             if (len(result) - 1) / RAW_FPS >= required:
@@ -505,6 +535,7 @@ class Reference:
         zombie_motion_policy: str = 'legacy',
         zombie_backward_speed_scale: float = 1.0,
         zombie_backward_lean_rad: float = 0.0,
+        seed_arms_from_x2_stand: bool = False,
     ):
         context = _validate_qpos(context, 38).astype(np.float32)
         if context.shape != (4, 38):
@@ -553,16 +584,17 @@ class Reference:
             raise ValueError('reference offsets require a joint-limit postprocessor')
         self.qpos_fps = 50.0 if postprocessor is not None else RAW_FPS
         self.constraint_reports: list[dict] = []
-        self.heading = FacingTarget(
-            _qpos_yaw(planner.initial_g1_context[0]), command, heading_gain
-        )
+        g1_context = planner.initial_g1_context
+        if seed_arms_from_x2_stand and command.motion_mode == 1:
+            g1_context = planner.context_with_x2_standing_arms(g1_context, context[0])
+        self.heading = FacingTarget(_qpos_yaw(g1_context[0]), command, heading_gain)
         self.heading_hold = bool(heading_hold)
         if heading_hold:
-            intent, _ = self.heading.intent(planner.initial_g1_context, command)
+            intent, _ = self.heading.intent(g1_context, command)
         else:
-            intent = G1Intent(command, _qpos_yaw(planner.initial_g1_context[-1]))
+            intent = G1Intent(command, _qpos_yaw(g1_context[-1]))
         intent = self._motion_intent(intent)
-        g1 = planner.horizon(planner.initial_g1_context, intent)
+        g1 = planner.horizon(g1_context, intent)
         self.g1_qpos, x2, retarget = planner.retarget(g1)
         x2 = self._style_reference(x2, intent)
         x2 = self._offset_reference(x2)

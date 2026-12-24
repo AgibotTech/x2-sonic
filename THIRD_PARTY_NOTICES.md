@@ -28,7 +28,15 @@ The PC2 CPU bundle includes official [ONNX Runtime](https://github.com/microsoft
 
 ## 2. Model weights
 
-The SONIC 45k and KPlanner ONNX weights are not distributed with the source and are not licensed under the project's Mulan PSL v2. `./bin/sonic models` downloads SONIC 45k from a pinned commit in the upstream [GitHub repository](https://github.com/meetsitaram/GR00T-WholeBodyControl-X2/tree/29066c7ca41126ad5299f0515fbb01d9f982bb65/gear_sonic_deploy/models) and KPlanner from a pinned revision on the [TinkerBuggy model page](https://huggingface.co/tinkerbuggy/sonic-x2) on Hugging Face. The command verifies both against the SHA-256 values in [`ASSETS.lock.json`](ASSETS.lock.json). The weights' licensing remains unconfirmed; public availability does not grant permission to use or redistribute them. Obtain the applicable authorization first.
+Model weights are not covered by this project’s Mulan PSL v2. Verify use, hosting, and redistribution rights separately; public availability does not authorize uploading to Git LFS or a public repository.
+
+| File | Pinned upstream revision | Role |
+| --- | --- | --- |
+| `app/models/planner_sonic.onnx` | [NVIDIA GEAR-SONIC `6733128`](https://huggingface.co/nvidia/GEAR-SONIC/tree/6733128a3d8a523b1418b06bca3cdf61c8b0987f) | G1 Planner shared by Pico joystick and keyboard |
+| `app/models/x2_sonic_v16ft8_45000_dual.onnx` | [GR00T-WholeBodyControl-X2 `29066c7`](https://github.com/meetsitaram/GR00T-WholeBodyControl-X2/tree/29066c7ca41126ad5299f0515fbb01d9f982bb65/gear_sonic_deploy/models) | Pico dual-head Tracker (whole-body SMPL / pose reference) |
+| `app/models/x2_sonic_v16ft8_45000_g1.onnx` | [GR00T-WholeBodyControl-X2 `29066c7`](https://github.com/meetsitaram/GR00T-WholeBodyControl-X2/tree/29066c7ca41126ad5299f0515fbb01d9f982bb65/gear_sonic_deploy/models) | X2 keyboard Tracker, not the G1 Planner |
+
+Sizes and SHA-256 values are recorded in `ASSETS.lock.json` and `app/locomotion/resources.lock.json`.
 
 ## 3. cnpy MIT license
 

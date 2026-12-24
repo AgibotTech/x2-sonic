@@ -113,32 +113,10 @@ fi
 # the LAPTOP's pico_token_sender.py and adds --whole-body-teleop. The binary
 # refuses a non-token model in this mode (and a token model outside it), so a
 # half-flipped env fails loudly at start, before the robot moves. The
-# pose-ref starvation watchdog is FORCED ON here -- stream loss -> SAFE_IDLE
-# is the whole-body safety story; the pad session keeps its legacy disable.
-# HYBRID (2026-08-29): pad/kplanner stays PRIMARY in every mode — same
-# localhost pose chain, same watchdog posture as every demo to date. The
-# whole-body flag only ARMS the overlay: token graph loaded alongside,
-# deploy connects to the laptop sender, and the token drives ONLY while
-# its stream is fresh AND the operator is engaged (grips). Stream loss or
-# disengage = pad has authority again, no SAFE_IDLE theatrics.
+# The stack supervisor checks for a live G1 reference before starting deploy.
+# Keep Tracker starvation protection enabled; PC2 forwards only live references.
 VLA_HOST=localhost
 VLA_PORT=5558
-WATCHDOG_ARGS=(--deploy-extra-arg --disable-pose-ref-watchdog)
-# IGNITION GATE (2026-08-30 battery-pull incident): the deploy must never
-# ignite while the kplanner is dead. The kplanner's pose PUB binds :5556;
-# no listener there = kplanner crashed or still loading = pad chain AND the
-# pad e-stop chord are dead. The old pose-frame gate passed on the
-# watchdog's idle fallback, hiding exactly this. Wait for the bind (ONNX
-# load takes ~5 s), then refuse loudly.
-KP_OK=""
-for _ in $(seq 1 30); do
-    if ss -tln 2>/dev/null | grep -q ':5556 '; then KP_OK=1; break; fi
-    sleep 1
-done
-if [ -z "${KP_OK}" ]; then
-    echo "[ritual-launch] FATAL: kplanner pose PUB (:5556) never bound — kplanner dead or crashed. REFUSING IGNITION (pad + pad-e-stop would be dead). Check log/pc2_kplanner.log"
-    exit 1
-fi
 
 WB="${X2_WHOLE_BODY_TELEOP:-0}"
 DUAL_MODEL=""
@@ -181,7 +159,7 @@ if [ -n "${DUAL_MODEL}" ]; then
         WB_ARGS+=(--deploy-extra-arg --operator-root-level --deploy-extra-arg "$X2_WB_OPERATOR_ROOT_LEVEL")
     fi
     pkill -f "pc2_pico_token_servic[e]" 2>/dev/null || true
-    echo "[ritual-launch] WHOLE-BODY DUAL-HEAD armed: ${DUAL_MODEL} (deploy binds the SMPL intent stream on :5573; no token service); pad remains primary"
+    echo "[ritual-launch] WHOLE-BODY DUAL-HEAD armed: ${DUAL_MODEL} (deploy binds the SMPL intent stream on :5573; no token service); G1 pose references remain available"
 elif [ "${WB}" = "1" ]; then
     # QUEST-SPLIT (2026-08-29): the token service runs HERE on PC2 —
     # local debug echo, local token publish; the laptop streams only
@@ -270,7 +248,7 @@ PYEOF
         sed 's/^/    | /' "${PREFIX}/log/pico_token_service.log"
         exit 1
     fi
-    echo "[ritual-launch] WHOLE-BODY OVERLAY armed: token service pid ${WB_SVC_PID} (intent :5573, tokens localhost:5574); pad remains primary"
+    echo "[ritual-launch] WHOLE-BODY OVERLAY armed: token service pid ${WB_SVC_PID} (intent :5573, tokens localhost:5574); G1 pose references remain available"
 else
     WB_ARGS=()
 fi
@@ -311,6 +289,6 @@ fi
         --onbot-venv "${SONIC_PC2_VENV:?}" \
         --onbot-onnxruntime "${TRACKER_ORT_ROOT}" \
         --onbot-aimdk-prefix "${PC2_AIMDK_PREFIX:?}" \
-        "${WATCHDOG_ARGS[@]}" "${WB_ARGS[@]}" \
+        "${WB_ARGS[@]}" \
         --tuning-config "${TUNING}" \
         --max-target-dev-head "${HEAD_DEV}"

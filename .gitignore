@@ -2,6 +2,10 @@
 *.STL
 *.stl
 /app/policies/*.onnx
+/app/models/*.onnx
+!/app/models/planner_sonic.onnx
+!/app/models/x2_sonic_v16ft8_45000_dual.onnx
+!/app/models/x2_sonic_v16ft8_45000_g1.onnx
 /app/locomotion/**/*.onnx
 /app/locomotion/assets/
 /app/locomotion/x2_urdf/

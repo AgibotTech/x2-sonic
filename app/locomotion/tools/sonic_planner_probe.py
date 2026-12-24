@@ -127,7 +127,7 @@ def make_inputs(
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model", type=Path, default=Path("third_party/gear_sonic_planner/planner_sonic.onnx"))
+    ap.add_argument("--model", type=Path, default=Path(__file__).resolve().parents[2] / "models/planner_sonic.onnx")
     ap.add_argument("--speed", type=float, default=0.3)
     ap.add_argument("--mode", type=int, default=1, help="1=SLOW_WALK, 2=WALK, 3=RUN")
     ap.add_argument("--seed", type=int, default=1234)

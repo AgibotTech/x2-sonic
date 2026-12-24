@@ -154,7 +154,7 @@ def resolve_paths(args, root, development=False):
     vendor = root/'third_party/sonic_x2_validation'
     if args.planner is None:
         if args.planner_backend == 'g1-retarget':
-            args.planner = (root/'third_party/gear_sonic_planner/planner_sonic.onnx'
+            args.planner = (root.parent/'models/planner_sonic.onnx'
                             if development else root/'models/g1_planner.onnx')
         else:
             args.planner = (vendor/'models/kplanner_g1core/x2_planner_frozen_g1core_v1.onnx'
@@ -275,6 +275,7 @@ class G1DeployPipeline:
                                zombie_backward_policy=self.metadata['options'].get('g1_zombie_backward_policy', 'mode24'),
                                zombie_motion_policy=self.metadata['options'].get('g1_zombie_motion_policy', 'legacy'),
                                zombie_backward_speed_scale=self.metadata['options'].get('g1_zombie_backward_speed_scale', 1.),
+                               seed_arms_from_x2_stand=self.metadata['options'].get('simulation_g1_seed_arms_from_stand', False),
                                zombie_backward_lean_rad=self.metadata['options'].get('g1_zombie_backward_lean_rad', 0.))
         result.next_update = self.replan_seconds
         return result

@@ -93,6 +93,8 @@ def main():
     p.add_argument('--pose-transport',choices=('zmq','ros2'),default='zmq')
     p.add_argument('--pose-topic',default='/sonic/reference/pose')
     p.add_argument('--command-port',type=int,default=5553)
+    p.add_argument('--pico-input', action='store_true', help='Use Pico planner_cmd input for mode 1')
+    p.add_argument('--pico-hand-port',type=int)
     p.add_argument('--command-transport',choices=('zmq','ros2'),default='zmq')
     p.add_argument('--velocity-topic',default='/sonic/cmd_vel')
     p.add_argument('--cancel-action-service',default='/sonic/cancel_action')
@@ -154,6 +156,29 @@ def main():
     p.add_argument('--estop-on-exit',action='store_true',help='独立 Planner 退出时通过 pose 发布软件急停')
     p.add_argument('--output',type=Path,required=True)
     add_mode_argument(p,allow_stealth=True);args=p.parse_args()
+    pico_diagnostics = None
+    if args.pico_input:
+        if (args.command_transport != 'zmq' or args.pose_transport != 'zmq'
+                or args.operator_state or args.mode != 1 or args.supermimic_bundle):
+            p.error('Pico G1 input requires mode 1 and ZMQ')
+        if args.operator_support == 'hardware' and not args.offline and (
+                platform.machine() != 'aarch64' or os.environ.get('SONIC_PC2_LAUNCH') != '1'
+                or not args.estop_on_exit):
+            p.error('Pico hardware input requires the PC2 stack supervisor')
+        from pico_g1_commands import PicoInputDiagnostics, decode_hands, translate
+
+        pico_diagnostics = PicoInputDiagnostics()
+        from gear_sonic.utils.teleop.x2_hand_retarget import (
+            HAND_JOINT_LIMITS_LEFT_RAD, HAND_JOINT_LIMITS_RIGHT_RAD, grasp_command_from_ratio)
+        hand_limits = np.asarray((HAND_JOINT_LIMITS_LEFT_RAD, HAND_JOINT_LIMITS_RIGHT_RAD))
+        hand_current = np.asarray([grasp_command_from_ratio(side, 1.) for side in ('left', 'right')], dtype=np.float32)
+        hand_target = hand_current.copy()
+    hand_sub = debug_sub = None
+    pico_soft_stop = False
+    pico_ready = False
+    pico_neutral = False
+    pico_recovery_id = 0
+    debug_at = -1.
     original_sim=(args.operator_support=='simulation' and not args.supermimic_bundle
                   and args.command_transport=='zmq' and args.pose_transport=='zmq')
     if not math.isfinite(args.step_pause_seconds) or not 0.<=args.step_pause_seconds<=5.4:
@@ -239,6 +264,8 @@ def main():
             fields=dense_payload(reference,frame,estop=estop,
                 previous=dense_previous if dense_tick is not None and frame==dense_tick+1 else None)
         else:fields=payload(reference,frame,estop=estop)
+        if args.pico_input and hand_sub is not None:
+            fields.update(left_hand_joints=hand_current[0], right_hand_joints=hand_current[1])
         return fields if args.pose_transport=='ros2' else pack_pose_message(fields,version=5)
     if args.g1_horizon_policy not in ('natural','minimum'):p.error('无效的 G1 horizon policy')
     if 'ros2' in (args.pose_transport,args.command_transport):
@@ -314,14 +341,16 @@ def main():
         hit_writer=LatestJsonWriter(args.hit_state)
         hit_writer.submit(dict(active=False,event_id=0))
     reverse_history=ReverseHistory()
-    initialize=dict(model=ROOT/'third_party/gear_sonic_planner/planner_sonic.onnx',
+    initialize=dict(model=ROOT.parent/'models/planner_sonic.onnx',
         seed=1234,tracker_bounds=bounds,options=make_options(
             args.provider,args.g1_horizon_policy,args.g1_zombie_arm_profile,args.g1_zombie_backward_policy,
             args.g1_zombie_motion_policy,args.g1_zombie_backward_speed_scale,args.g1_onnx_threads,args.g1_planner_cpus,
             zombie_backward_lean_rad=args.g1_zombie_backward_lean_rad))
     initialize['options']['enable_blocked_step']=args.enable_blocked_step
     if authored:initialize['options']['simulation_w3_mode1_legs']=True
-    if original_sim:initialize['options']['simulation_zombie_left_arm_relaxed']=True
+    if original_sim:
+        initialize['options']['simulation_zombie_left_arm_relaxed']=True
+        initialize['options']['simulation_g1_seed_arms_from_stand']=True
     if stance_enabled:
         initialize['options']['simulation_zombie_stance']=dict(
             drop_m=args.zombie_stance_drop_m,widen_m=args.zombie_stance_widen_m)
@@ -417,7 +446,26 @@ def main():
                 cancel_service=args.cancel_action_service if args.enable_brief_stop or args.enable_blocked_step or args.enable_hit else None,
                 hit_service=args.hit_service if args.enable_hit else None)
         else:
-            commands=ctx.socket(zmq.PULL);commands.setsockopt(zmq.LINGER,0);commands.bind(f'tcp://127.0.0.1:{args.command_port}')
+            commands=ctx.socket(zmq.SUB if args.pico_input else zmq.PULL)
+            commands.setsockopt(zmq.LINGER,0)
+            if args.pico_input:
+                commands.setsockopt(zmq.RCVHWM, 4)
+                commands.setsockopt(zmq.SUBSCRIBE, b'planner_cmd')
+            bind_host = '*' if args.pico_input and args.operator_support == 'hardware' else '127.0.0.1'
+            commands.bind(f'tcp://{bind_host}:{args.command_port}')
+            if args.pico_input and args.pico_hand_port:
+                hand_sub = ctx.socket(zmq.SUB)
+                hand_sub.setsockopt(zmq.LINGER, 0)
+                hand_sub.setsockopt(zmq.RCVHWM, 4)
+                hand_sub.setsockopt(zmq.SUBSCRIBE, b'hand_finger_cmd')
+                hand_sub.bind(f'tcp://{bind_host}:{args.pico_hand_port}')
+            if args.pico_input and args.operator_support == 'hardware':
+                from gear_sonic.utils.pose_pipeline.wire import decode_x2_debug_fields
+                debug_sub = ctx.socket(zmq.SUB)
+                debug_sub.setsockopt(zmq.LINGER, 0)
+                debug_sub.setsockopt(zmq.CONFLATE, 1)
+                debug_sub.setsockopt(zmq.SUBSCRIBE, b'x2_debug')
+                debug_sub.connect('tcp://127.0.0.1:5557')
         if args.navigation_velocity_topic:
             from simulation_navigation import NavigationAuthority,RosNavigationSubscriber
             navigation=RosNavigationSubscriber(args.navigation_velocity_topic,args.mode,args.command_timeout)
@@ -575,6 +623,21 @@ def main():
                 window=zero_pose[None,:].repeat(46,axis=0)
                 heading=yaw(zero_pose)
             gate_open=not args.operator_state or state.get('phase')==4
+            if debug_sub is not None:
+                if debug_sub.poll(0):
+                    fields = decode_x2_debug_fields(debug_sub.recv(), ('ramp_alpha', 'in_safe_idle', 'in_recover', 'tilt_trip', 'dry_run', 'wb_engaged')) or {}
+                    pico_ready = (fields.get('ramp_alpha', [0.])[0] >= .999
+                                  and fields.get('in_safe_idle', [1])[0] == 0
+                                  and fields.get('in_recover', [1])[0] == 0
+                                  and fields.get('tilt_trip', [1])[0] == 0
+                                  and fields.get('dry_run', [1])[0] == 0
+                                  and fields.get('wb_engaged', [1])[0] == 0)
+                    debug_at = wall
+                gate_open = pico_ready and wall - debug_at < .25
+                if not gate_open:
+                    pico_neutral = False
+            if args.pico_input and (recovery.active or pico_recovery_id != recovery.recovery_id):
+                pico_neutral = False
             if gate_open and not previous_gate:event('operator_active',monotonic_time=wall)
             previous_gate=gate_open
             if (phase not in ('HIT_STOP','AUTHORED_HIT','RAISE_ARMS')
@@ -614,7 +677,30 @@ def main():
                     message=ros_message;ros_message=None
                 else:
                     if not commands.poll(0):break
-                    message=commands.recv_json()
+                    if args.pico_input:
+                        message=translate(commands.recv_multipart(), time.time(),
+                            now_mono=time.monotonic(),diagnostics=pico_diagnostics)
+                        if message is None:continue
+                        if message.get('estop') is True:
+                            pico_diagnostics.applied()
+                            stopped=True;break
+                        if message.get('soft_stop'):
+                            pico_soft_stop = True
+                            pico_neutral = False
+                        elif message['pico_stop']:
+                            if message.get('deadman_released') and gate_open and not recovery.active:
+                                pico_soft_stop = False
+                                pico_neutral = True
+                                pico_recovery_id = recovery.recovery_id
+                        elif (pico_soft_stop or (debug_sub is not None and not pico_neutral)
+                              or pico_recovery_id != recovery.recovery_id):
+                            pico_diagnostics.block('soft_stop' if pico_soft_stop else 'release_left_trigger')
+                            continue
+                        # Only a fresh trigger release AFTER recovery can adopt
+                        # the new epoch; buffered/held motion cannot auto-resume.
+                        message['planner_recovery_id'] = pico_recovery_id
+                    else:
+                        message=commands.recv_json()
                     if (navigation_authority is not None and
                             not navigation_authority.keyboard(message,wall,turn_cancel_event)):
                         if (authored_hit and gate_open and recovery.allows(message)
@@ -625,7 +711,10 @@ def main():
                         continue
                 if args.estop_on_exit and message.get('estop') is True:
                     stopped=True;break
-                if not gate_open or not recovery.allows(message):continue
+                if not gate_open or not recovery.allows(message):
+                    if args.pico_input and not from_navigation:
+                        pico_diagnostics.block('wait_tracker_ready' if not gate_open else 'planner_recovery')
+                    continue
                 try:
                     incoming=(dict(message,ttl=max(.1,message['ttl']))
                         if args.command_transport=='ros2' or from_navigation else message)
@@ -667,7 +756,11 @@ def main():
                             if args.command_transport=='ros2':cancel_blocked=True
                             event('brief_resume_requested',event_id=pulse,
                                   reason=message.get('brief_stop_end_reason',''))
+                    if args.pico_input and message['pico_stop']:
+                        heading=yaw(window[0])
                     cmd=candidate;cmd_expiry=wall+ttl
+                    if args.pico_input and not from_navigation:
+                        pico_diagnostics.applied()
                     if hit_enabled:
                         request_stumble(message.get('stumble_event',stumble_event))
                     if args.enable_blocked_step:
@@ -685,13 +778,17 @@ def main():
                             else:event('blocked_step_ignored',reason='need 0.3s forward history, mode24 standing/straight forward, and idle action')
                             blocked_event=trigger
                 except (ValueError,TypeError,OverflowError) as exc:
-                    print('Rejected command: '+str(exc),flush=True)
+                    if args.pico_input and not from_navigation:
+                        pico_diagnostics.block('invalid_command')
+                    else:
+                        print('Rejected command: '+str(exc),flush=True)
+            if stopped:break
             if not gate_open or wall>=cmd_expiry:
                 candidate=stopped_command(cmd)
                 if candidate!=cmd:
                     command_events.append(dict(time=now,vx=0.,vy=0.,yaw_rate=0.,selected_mode=cmd.motion_mode,reason='command_timeout'))
                 cmd=candidate
-                if args.command_transport=='ros2':heading=yaw(window[0])
+                if args.command_transport=='ros2' or args.pico_input:heading=yaw(window[0])
             explicit_motion=any(abs(float(getattr(cmd,k)))>1e-6 for k in ('vx','vy','yaw_rate'))
             heading_error=wrapped(heading-yaw(window[0]))
             wants_motion=gate_open and not recovery.active and (explicit_motion or abs(heading_error)>math.radians(3.))
@@ -1029,6 +1126,15 @@ def main():
             arm_speed_scale=(packet.get('arm_reference_speed_scale') if phase=='G1' else None)
             if arm_speed_scale is not None:arm_speed_scale=arm_speed_scale[idx:idx+46]
             window=arm_limiter.preview(window,speed_scale=arm_speed_scale)
+            if hand_sub is not None:
+                for _ in range(8):
+                    if not hand_sub.poll(0):break
+                    angles = decode_hands(hand_sub.recv_multipart(), time.time(),
+                        now_mono=time.monotonic(),diagnostics=pico_diagnostics)
+                    if angles is not None and not pico_soft_stop:
+                        hand_target[:] = np.clip(angles, hand_limits[..., 0], hand_limits[..., 1])
+                if not pico_soft_stop:
+                    hand_current[:] += np.clip(hand_target - hand_current, -.15, .15)
             encoded=encode_pose(window,tick,estop=state.get('phase')==5)
             sending=time.monotonic()
             if (clock.send_gap(sending)>clock.soft_gap+1e-9 and not publication_recovered) or sending-due>clock.soft_gap+1e-9:
@@ -1079,6 +1185,10 @@ def main():
                 window[0,:19].copy() if publication_recovered else native_lower,
                 authored_hit.phase if authored_hit else 'IDLE',authored_hit.event_id if authored_hit else 0,phase))
             arm_limiter.current=window[0,arm_limiter.indices].copy()
+            if pico_diagnostics is not None:
+                pico_diagnostics.log(time.monotonic(),gate_open=gate_open,
+                    neutral_ready=(debug_sub is None or pico_neutral) and pico_recovery_id==recovery.recovery_id,
+                    soft_stop=pico_soft_stop,recovering=recovery.active)
             if tick%250==0:print(f'{now:7.2f}s 50 Hz reference; source={source}; vx={cmd.vx:.2f} vy={cmd.vy:.2f}; selected_mode={cmd.motion_mode}',flush=True)
     except BaseException as exc:
         fault=f'{type(exc).__name__}: {exc}'
@@ -1100,6 +1210,7 @@ def main():
             simulation_hit_io=hit_writer.status() if hit_writer else None,
             diagnostics=worker.stage_diagnostics(),planner_mode_counts=dict(mode_counts),
             planner_recovery=dict(recovery_id=recovery.recovery_id,state=recovery.state,events=recovery.events),
+            pico_input=pico_diagnostics.snapshot() if pico_diagnostics is not None else None,
             command_events=command_events,heading_events=heading_events,reference_events=reference_events,
             blocked_step_replays=blocked_records,
             reference_source_counts=dict(source_counts),zero_reference=zero_metadata,
@@ -1121,6 +1232,8 @@ def main():
         worker.close(grace_seconds=2.)
         if pub:pub.close()
         if commands:commands.close()
+        if hand_sub is not None:hand_sub.close()
+        if debug_sub is not None:debug_sub.close()
         if navigation:navigation.close()
 
 

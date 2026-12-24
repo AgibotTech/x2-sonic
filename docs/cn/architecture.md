@@ -4,15 +4,15 @@
 
 ## 目录
 
-1. [Pico 与 KPlanner](#1-pico-与-kplanner)
+1. [Pico 与步态 Planner](#1-pico-与步态-planner)
 2. [键盘、ROS 与 G1 Planner](#2-键盘ros-与-g1-planner)
 3. [共用 Tracker、仿真桥和 PC2 部署](#3-共用-tracker仿真桥和-pc2-部署)
 
-## 1. Pico 与 KPlanner
+## 1. Pico 与步态 Planner
 
 ### 1.1 运行流程
 
-全身遥操作时，Pico 通过 XRoboToolkit 发送 SMPL 人体数据，由 SONIC 45K-dual 双头 Tracker 直接跟踪。切换到 Pico 的 Locomotion 模式后，KPlanner 使用 `x2_planner_template.onnx` 生成 X2 参考动作，再交给同一个 Tracker。
+全身遥操作时，Pico 通过 XRoboToolkit 发送 SMPL 人体数据，由 SONIC 45K-dual 双头 Tracker 直接跟踪。仿真和真机的摇杆模式复用键盘的 G1 Planner（`app/models/planner_sonic.onnx`）和 G1→X2 重定向，再将姿态交给 Pico Tracker。新链路尚未完成真机闭环验收。
 
 ```mermaid
 flowchart TB
@@ -20,12 +20,12 @@ flowchart TB
     subgraph Operator["操作电脑"]
         Receiver["接收服务 / XRoboToolkit SDK"] --> Sender["Intent Sender：校准与模式"]
         Sender -->|全身遥操作| LocalSMPL["SMPL 人体数据"] --> Local["双头 Tracker：CPU 推理"]
-        Sender -->|Locomotion| LocalPlanner["本地 KPlanner"] -->|X2 参考动作| Local
+        Sender -->|Locomotion| LocalPlanner["本地 G1 Planner + G1→X2 重定向"] -->|X2 参考动作| LocalWatchdog["本地 Pose Watchdog"] --> Local
         Local -->|ROS 2 关节命令| Sim["MuJoCo ROS Bridge：Domain 77"]
         Sim -->|ROS 2 关节状态| Local
     end
     subgraph Robot["实机"]
-        Planner["PC2：KPlanner"] -->|X2 参考动作| Watchdog["PC2：Pose Watchdog"]
+        Planner["PC2：G1 Planner + G1→X2 重定向"] -->|X2 参考动作| Watchdog["PC2：Pose Watchdog"]
         Watchdog -->|检查后的动作参考| Tracker["PC2：45K-dual 双头 Tracker"]
         RobotSMPL["SMPL 人体数据"] --> Tracker
         Tracker -->|跟踪命令| PC1["PC1：HAL / MC"]
@@ -46,8 +46,9 @@ flowchart TB
 | app/gear_sonic/scripts/live_pico_smpl_teleop.py | 通过 XRoboToolkit SDK 读取并转换 Pico 身体姿态 |
 | app/gear_sonic/scripts/pico_intent_sender.py | 模式状态机、摇杆输入、全身 intent 发布、头部和手腕映射、记录与日志 |
 | app/gear_sonic/utils/teleop/vr/intent_decoder.py | Pico 控制器按键、扳机、摇杆和模式切换规则 |
+| `app/gear_sonic/scripts/pico_g1_commands.py` | 把本地摇杆指令转换为 G1 速度指令，丢弃过期消息 |
 | app/gear_sonic/utils/teleop/zmq/zmq_planner_sender.py | ZMQ pose 消息打包和发送辅助代码 |
-| app/gear_sonic/scripts/pc2_kplanner_onnx.py | KPlanner ONNX 推理、Locomotion 调度和 pose 发布 |
+| app/locomotion/scripts/g1_reference_stream.py | 共享 G1 推理、重定向和姿态发布 |
 | app/gear_sonic_deploy/scripts/x2_mujoco_ros_bridge.py | 本地 MuJoCo 仿真与 ROS 2 关节状态/命令桥接 |
 
 ## 2. 键盘、ROS 与 G1 Planner
@@ -84,13 +85,15 @@ W/S/A/D 每按一次累计调整目标速度，松开按键后仍保持运动；
 
 Pico 接收、发送和实机部署的终端输出同时落盘；原有 `logs/pico_tapes/` 录制及 Tracker 数据文件保留。摇杆诊断按至少 1 秒的间隔汇总，避免逐帧打印。PC2 日志需在 PC2 上查看，操作电脑日志在本机查看；日志文件不自动上传。
 
+`[planner_tx]` 显示发送计数和机器人时钟反馈状态；`[pico_rx]` 区分收包、解码、应用和阻断原因。退出时 `planner/planner_timing.json` 的 `pico_input` 保存分类计数，避免仅从零速站立误判为未收到指令。新鲜度协议见[接口说明](interfaces.md#14-pico-指令新鲜度)。
+
 ## 3. 共用 Tracker、仿真桥和 PC2 部署
 
 两条路线共用 `app/gear_sonic_deploy/` 的 C++ Tracker 和 MuJoCo 桥，步态与 Pico 的模型、配置和会话各自独立。步态设计复用 PC2 镜像与挂载。目标 PC2 运行仍待验收。[PC2 部署](getting-started.md#5-pc2-实机部署与预检)
 
 ### 3.1 Pico 的 PC2 运行流程
 
-实机全身遥操作和 Locomotion 都由 PC2 的双头 Tracker 生成跟踪指令，再交给 PC1 的 HAL/MC。Locomotion 模式的 KPlanner 参考动作先经过 Pose Watchdog。
+实机全身遥操作和 Locomotion 都由 PC2 的双头 Tracker 生成跟踪指令，再交给 PC1 的 HAL/MC。Locomotion 模式的 G1 重定向参考动作先经过 Pose Watchdog。
 
 PC2 预检通过后，按 PC2 部署页确认 PC1 上的 HAL 和 MC 状态。运行期间，PC1 提供实机状态，PC2 根据状态和动作参考计算跟踪指令。结束后确认 MC 已接管。
 
@@ -98,7 +101,7 @@ PC2 预检通过后，按 PC2 部署页确认 PC1 上的 HAL 和 MC 状态。运
 
 | 路径 | 用途 |
 | --- | --- |
-| app/gear_sonic/scripts/pc2_kplanner_onnx.py | KPlanner ONNX 推理、Locomotion 调度和 pose 发布 |
+| app/locomotion/scripts/g1_reference_stream.py | 共享 G1 推理、重定向和姿态发布 |
 | app/gear_sonic_deploy/scripts/x2_pose_watchdog.py | 检查规划参考数据新鲜度并进行超时回退 |
 | `app/gear_sonic_deploy/start_x2_deploy_ritual.sh` | 实机启动环境模板和运行入口；由统一 stack 命令调用 |
 | app/gear_sonic_deploy/deploy_x2.sh | 实机部署流程、gantry-aware 预检（吊装状态感知：检测到机器人被吊起时采用更保守的检查项）和 MC 交接 |
