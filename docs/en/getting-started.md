@@ -70,6 +70,7 @@ To download or verify only the Pico models, run this from the SONIC root:
 ```
 
 **Model location:** All three standard ONNX weights are under `app/models/`. Pico and keyboard use different Trackers; Pico joystick and keyboard locomotion share the G1 Planner. The optional keyboard CUDA Graph model is not included.
+
 ## 3. Keyboard locomotion simulation
 
 **Operator PC only.** No Pico headset, PC2, or robot configuration is required. Keyboard and ROS locomotion are internal release candidates.
