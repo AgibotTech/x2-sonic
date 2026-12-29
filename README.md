@@ -11,6 +11,7 @@
 5. [Licenses](#5-licenses)
 6. [Upstream dependencies and bundled assets](#6-upstream-dependencies-and-bundled-assets)
 7. [Hardware safety and disclaimer](#7-hardware-safety-and-disclaimer)
+8. [Acknowledgments](#8-acknowledgments)
 
 ## 1. Project overview
 
@@ -116,3 +117,7 @@ and are recorded under the `common-resources` entry in `ASSETS.lock.json`.
 ## 7. Hardware safety and disclaimer
 
 The robot may move unexpectedly, lose balance, or fall when SONIC takes control. Before takeover, suspend it securely with fall protection as required by the manufacturer, clear the hazard zone, and have someone outside the zone ready at the hardware emergency stop. Only if the manufacturer permits, trained personnel may steady the robot by the handle behind its neck from a safe position. Users must assess site-specific risks and assume the risks and consequences of operating the robot, subject to applicable law. See [hardware deployment and preflight](docs/en/getting-started.md#5-pc2-deployment-and-preflight).
+
+## 8. Acknowledgments
+
+Thanks to Qirong for contributing to the SONIC project.
